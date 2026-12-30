@@ -727,35 +727,26 @@
   margin-top: 1.2mm;
 }
 
-/* ---------- Impressão: o PDF sai daqui ---------- */
-
-@page {
-  size: A4;
-  margin: 0;
-}
+/* ---------- Impressão: o PDF sai daqui ----------
+   A regra @page (A4, margem zero) fica em editor.css, que só o editor e os geradores carregam.
+   As regras de página cheia valem só para a área de impressão do editor (#impressao), para que
+   imprimir uma página de conteúdo com um exemplo não saia sem margens nem com faixa repetida. */
 
 @media print {
-  html,
-  body {
-    background: #fff !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
   .cv {
     min-height: 0;
     box-shadow: none !important;
   }
 
   /* Uma página cheia mesmo quando o texto é curto, para a coluna e a faixa de cor irem até o fim. */
-  .cv--moderno,
-  .cv--criativo {
+  #impressao .cv--moderno,
+  #impressao .cv--criativo {
     min-height: 296.5mm;
   }
 
   /* Da segunda página em diante, a coluna lateral continua pintada. */
-  .cv--moderno::before,
-  .cv--criativo .cv-colunas::before {
+  #impressao .cv--moderno::before,
+  #impressao .cv--criativo .cv-colunas::before {
     content: "";
     position: fixed;
     top: 0;
@@ -763,13 +754,13 @@
     z-index: -1;
   }
 
-  .cv--moderno::before {
+  #impressao .cv--moderno::before {
     left: 0;
     width: 66mm;
     background: var(--cor);
   }
 
-  .cv--criativo .cv-colunas::before {
+  #impressao .cv--criativo .cv-colunas::before {
     right: 0;
     width: 62mm;
     background: var(--cor-suave);

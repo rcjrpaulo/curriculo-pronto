@@ -148,7 +148,8 @@ const navegador = await puppeteer.launch({
   executablePath: caminhoDoChrome(),
   headless: true,
   userDataDir: path.join(tmp, 'perfil'),
-  args: ['--disable-gpu'],
+  // CP_SEM_SANDBOX=1 para ambientes (contêiner, CI) em que o Chrome não consegue criar a própria sandbox.
+  args: ['--disable-gpu', ...(process.env.CP_SEM_SANDBOX === '1' ? ['--no-sandbox'] : [])],
 });
 
 try {

@@ -1440,6 +1440,10 @@ html[data-anuncios="1"] .ad-slot::before {
   }
 }
 
+@page {
+  margin: 15mm;
+}
+
 @media print {
   .topo,
   .rodape,
