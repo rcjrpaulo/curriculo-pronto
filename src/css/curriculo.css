@@ -1,0 +1,768 @@
+/* Folha do currículo (A4) e os 6 modelos.
+   Medidas em mm e pt para a tela e a impressão baterem. A folha é sempre branca, mesmo no tema escuro. */
+
+.cv {
+  --cor: #1f4e79;
+  --tinta: #1c2126;
+  --tinta-2: #4b545e;
+  --linha: #d5dadf;
+  --cor-suave: #eef2f6;
+  --cor-suave: color-mix(in srgb, var(--cor) 9%, #fff);
+  --mx: 16mm;
+  --my: 14mm;
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  color: var(--tinta);
+  font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", "Noto Sans", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.42;
+  text-align: left;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cv *,
+.cv *::before,
+.cv *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* A folha não herda a tipografia de títulos do site (h1, h2, h3): o currículo tem de sair igual
+   na pré-visualização, nas páginas de exemplo e no PDF, qualquer que seja o nível do título. */
+.cv * {
+  font-family: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-wrap: inherit;
+}
+
+.cv a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cv ul {
+  list-style: none;
+}
+
+.cv-nome {
+  font-size: 22pt;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.cv-cargo {
+  font-size: 12pt;
+  color: var(--cor);
+  font-weight: 600;
+  margin-top: 1.2mm;
+}
+
+.cv-contato {
+  margin-top: 2.2mm;
+  font-size: 9.8pt;
+  color: var(--tinta-2);
+}
+
+.cv-contato__item {
+  white-space: nowrap;
+}
+
+.cv-sec {
+  margin-top: 5.2mm;
+}
+
+.cv-tit {
+  font-size: 10.5pt;
+  line-height: 1.2;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cor);
+  margin-bottom: 2mm;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.cv-sec p + p {
+  margin-top: 1.4mm;
+}
+
+.cv-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-item + .cv-item {
+  margin-top: 3.4mm;
+}
+
+.cv-item__cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+}
+
+.cv-item__tit {
+  font-size: 10.8pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cv-item__per {
+  flex: none;
+  font-size: 9.5pt;
+  color: var(--tinta-2);
+  white-space: nowrap;
+}
+
+.cv-item__sub {
+  color: var(--tinta-2);
+  font-size: 10pt;
+}
+
+.cv-item__det {
+  margin-top: 0.8mm;
+  font-size: 10pt;
+}
+
+.cv-lista {
+  margin-top: 1.1mm;
+}
+
+.cv-lista > li {
+  list-style: disc outside;
+  margin-left: 4.4mm;
+  padding-left: 0.2mm;
+  break-inside: avoid;
+}
+
+.cv-lista > li + li {
+  margin-top: 0.7mm;
+}
+
+.cv-lista > li::marker {
+  color: var(--cor);
+}
+
+.cv-curso__extra,
+.cv-idioma__nivel {
+  color: var(--tinta-2);
+}
+
+.cv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4mm 1.8mm;
+}
+
+.cv-tags > li {
+  break-inside: avoid;
+}
+
+.cv-foto {
+  display: block;
+  width: 30mm;
+  height: 30mm;
+  object-fit: cover;
+  border-radius: 50%;
+  flex: none;
+}
+
+.cv-vazio {
+  color: #a3abb4 !important;
+}
+
+.cv-dica-vazio {
+  margin-top: 12mm;
+  padding: 6mm;
+  border: 0.4mm dashed #c5ccd3;
+  border-radius: 2mm;
+  color: #7a838d;
+  text-align: center;
+  font-size: 11pt;
+}
+
+/* ---------- 1. Clássico: uma coluna, sem recursos que confundam ATS ---------- */
+
+.cv--classico {
+  padding: var(--my) var(--mx);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--classico .cv-topo {
+  padding-bottom: 3.5mm;
+  border-bottom: 0.6mm solid var(--cor);
+}
+
+.cv--classico .cv-cargo {
+  color: var(--tinta);
+}
+
+.cv--classico .cv-tit {
+  padding-bottom: 1mm;
+  border-bottom: 0.25mm solid var(--linha);
+}
+
+.cv--classico .cv-tags {
+  display: block;
+  columns: 2;
+  column-gap: 8mm;
+}
+
+.cv--classico .cv-tags > li {
+  list-style: disc outside;
+  margin-left: 4.4mm;
+  padding-left: 0.2mm;
+  margin-bottom: 0.7mm;
+}
+
+.cv--classico .cv-tags > li::marker {
+  color: var(--cor);
+}
+
+/* ---------- 2. Moderno: coluna lateral colorida ---------- */
+
+.cv--moderno {
+  display: grid;
+  grid-template-columns: 66mm minmax(0, 1fr);
+}
+
+.cv--moderno .cv-lado {
+  grid-column: 1;
+  grid-row: 1;
+  background: var(--cor);
+  color: #fff;
+  padding: var(--my) 8mm;
+  font-size: 9.6pt;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--moderno .cv-corpo {
+  grid-column: 2;
+  grid-row: 1;
+  padding: var(--my) 13mm var(--my) 10mm;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--moderno .cv-foto {
+  width: 36mm;
+  height: 36mm;
+  margin: 0 auto 2mm;
+  border: 0.8mm solid rgba(255, 255, 255, 0.85);
+}
+
+.cv--moderno .cv-lado .cv-sec:first-child {
+  margin-top: 0;
+}
+
+.cv--moderno .cv-lado .cv-tit {
+  color: #fff;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.25mm solid rgba(255, 255, 255, 0.45);
+}
+
+.cv--moderno .cv-contatos__item + .cv-contatos__item {
+  margin-top: 1.8mm;
+}
+
+.cv--moderno .cv-rot {
+  display: block;
+  font-size: 7.8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cv--moderno .cv-tags {
+  display: block;
+}
+
+.cv--moderno .cv-tags > li {
+  list-style: square outside;
+  margin-left: 4mm;
+  margin-bottom: 1mm;
+}
+
+.cv--moderno .cv-tags > li::marker {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cv--moderno .cv-idiomas > li + li {
+  margin-top: 0.8mm;
+}
+
+.cv--moderno .cv-idioma__nivel {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.cv--moderno .cv-nome {
+  font-size: 24pt;
+}
+
+.cv--moderno .cv-topo {
+  padding-bottom: 1mm;
+}
+
+.cv--moderno .cv-corpo .cv-tit {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+}
+
+.cv--moderno .cv-corpo .cv-tit::after {
+  content: "";
+  flex: 1;
+  height: 0.25mm;
+  background: var(--linha);
+}
+
+/* ---------- 3. Compacto: tudo em uma página ---------- */
+
+.cv--compacto {
+  --mx: 13mm;
+  --my: 11mm;
+  padding: var(--my) var(--mx);
+  font-size: 9.2pt;
+  line-height: 1.34;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--compacto .cv-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8mm;
+  padding-bottom: 2.6mm;
+  border-bottom: 0.5mm solid var(--tinta);
+}
+
+.cv--compacto .cv-nome {
+  font-size: 18pt;
+}
+
+.cv--compacto .cv-cargo {
+  font-size: 10.5pt;
+  margin-top: 0.6mm;
+}
+
+.cv--compacto .cv-contatos {
+  text-align: right;
+  font-size: 8.8pt;
+  color: var(--tinta-2);
+  flex: none;
+  max-width: 52%;
+}
+
+.cv--compacto .cv-sec {
+  display: grid;
+  grid-template-columns: 30mm minmax(0, 1fr);
+  column-gap: 4mm;
+  margin-top: 0;
+  padding: 2.5mm 0;
+  border-bottom: 0.2mm solid var(--linha);
+}
+
+.cv--compacto .cv-sec:last-child {
+  border-bottom: 0;
+}
+
+.cv--compacto .cv-tit {
+  font-size: 8.6pt;
+  margin: 0.4mm 0 0;
+}
+
+.cv--compacto .cv-sec > :not(.cv-tit) {
+  grid-column: 2;
+}
+
+.cv--compacto .cv-item + .cv-item {
+  margin-top: 2.2mm;
+}
+
+.cv--compacto .cv-item__tit {
+  font-size: 9.6pt;
+}
+
+.cv--compacto .cv-item__sub,
+.cv--compacto .cv-item__det {
+  font-size: 9pt;
+}
+
+.cv--compacto .cv-item__per {
+  font-size: 8.6pt;
+}
+
+.cv--compacto .cv-lista {
+  margin-top: 0.6mm;
+}
+
+.cv--compacto .cv-lista > li + li {
+  margin-top: 0.3mm;
+}
+
+.cv--compacto .cv-tags {
+  display: block;
+}
+
+.cv--compacto .cv-tags > li {
+  display: inline;
+}
+
+.cv--compacto .cv-tags > li + li::before {
+  content: " · ";
+  color: var(--cor);
+  font-weight: 700;
+}
+
+.cv--compacto .cv-idiomas > li {
+  display: inline;
+}
+
+.cv--compacto .cv-idiomas > li + li::before {
+  content: " · ";
+  color: var(--cor);
+  font-weight: 700;
+}
+
+/* ---------- 4. Primeiro Emprego: formação e cursos no topo, letra maior ---------- */
+
+.cv--primeiro-emprego {
+  --mx: 17mm;
+  padding: var(--my) var(--mx);
+  font-size: 11.2pt;
+  line-height: 1.5;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--primeiro-emprego .cv-topo {
+  display: flex;
+  align-items: center;
+  gap: 7mm;
+  padding: 7mm 8mm;
+  background: var(--cor-suave);
+  border-left: 2mm solid var(--cor);
+  border-radius: 0 3mm 3mm 0;
+}
+
+.cv--primeiro-emprego .cv-topo__id {
+  min-width: 0;
+}
+
+.cv--primeiro-emprego .cv-nome {
+  font-size: 23pt;
+}
+
+.cv--primeiro-emprego .cv-contato {
+  font-size: 10.4pt;
+}
+
+.cv--primeiro-emprego .cv-foto {
+  width: 32mm;
+  height: 32mm;
+  border-radius: 3mm;
+}
+
+.cv--primeiro-emprego .cv-sec {
+  margin-top: 6.5mm;
+}
+
+.cv--primeiro-emprego .cv-tit {
+  font-size: 11.5pt;
+  text-transform: none;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  margin-bottom: 2.4mm;
+}
+
+.cv--primeiro-emprego .cv-tit::before {
+  content: "";
+  width: 3mm;
+  height: 3mm;
+  border-radius: 0.8mm;
+  background: var(--cor);
+  flex: none;
+}
+
+.cv--primeiro-emprego .cv-item__tit {
+  font-size: 11.4pt;
+}
+
+.cv--primeiro-emprego .cv-item__sub,
+.cv--primeiro-emprego .cv-item__det {
+  font-size: 10.6pt;
+}
+
+.cv--primeiro-emprego .cv-tags > li {
+  padding: 0.9mm 3mm;
+  border-radius: 10mm;
+  background: var(--cor-suave);
+  border: 0.25mm solid color-mix(in srgb, var(--cor) 28%, #fff);
+  font-size: 10.4pt;
+}
+
+.cv--primeiro-emprego .cv-idiomas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 7mm;
+}
+
+/* ---------- 5. Executivo: serifado e sóbrio ---------- */
+
+.cv--executivo {
+  --mx: 19mm;
+  --my: 16mm;
+  padding: var(--my) var(--mx);
+  font-family: Georgia, "Times New Roman", "Liberation Serif", "Noto Serif", serif;
+  font-size: 10.6pt;
+  line-height: 1.46;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--executivo .cv-topo {
+  text-align: center;
+  padding-bottom: 4mm;
+  border-bottom: 1mm double var(--tinta);
+}
+
+.cv--executivo .cv-nome {
+  font-size: 23pt;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cv--executivo .cv-cargo {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 12.5pt;
+  color: var(--cor);
+}
+
+.cv--executivo .cv-contato {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 9.2pt;
+}
+
+.cv--executivo .cv-sec {
+  margin-top: 6mm;
+}
+
+.cv--executivo .cv-tit {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 9pt;
+  letter-spacing: 0.16em;
+  color: var(--cor);
+  padding-bottom: 1.2mm;
+  border-bottom: 0.25mm solid var(--linha);
+  margin-bottom: 2.6mm;
+}
+
+.cv--executivo .cv-item__tit {
+  font-size: 11.2pt;
+}
+
+.cv--executivo .cv-item__sub {
+  font-style: italic;
+}
+
+.cv--executivo .cv-item__per {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 9pt;
+}
+
+.cv--executivo .cv-lista > li {
+  list-style-type: "–  ";
+}
+
+.cv--executivo .cv-lista > li::marker {
+  color: var(--tinta-2);
+}
+
+.cv--executivo .cv-tags {
+  display: block;
+  columns: 3;
+  column-gap: 7mm;
+}
+
+.cv--executivo .cv-tags > li {
+  margin-bottom: 0.8mm;
+}
+
+.cv--executivo .cv-idiomas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 8mm;
+}
+
+/* ---------- 6. Criativo: faixa de cor no topo e coluna de apoio ---------- */
+
+.cv--criativo {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv--criativo .cv-topo {
+  display: flex;
+  align-items: center;
+  gap: 8mm;
+  background: var(--cor);
+  color: #fff;
+  padding: 12mm 15mm 10mm;
+}
+
+.cv--criativo .cv-topo__id {
+  min-width: 0;
+}
+
+.cv--criativo .cv-nome {
+  color: #fff;
+  font-size: 26pt;
+  letter-spacing: -0.015em;
+}
+
+.cv--criativo .cv-cargo {
+  color: #fff;
+  font-weight: 400;
+  font-size: 13pt;
+}
+
+.cv--criativo .cv-contato {
+  color: #fff;
+  margin-top: 3mm;
+}
+
+.cv--criativo .cv-foto {
+  width: 32mm;
+  height: 32mm;
+  border-radius: 4mm;
+  border: 0.8mm solid rgba(255, 255, 255, 0.9);
+}
+
+.cv--criativo .cv-colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 62mm;
+  flex: 1;
+}
+
+.cv--criativo .cv-corpo {
+  padding: 9mm 9mm 12mm 15mm;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--criativo .cv-lado {
+  padding: 9mm 10mm 12mm 8mm;
+  background: var(--cor-suave);
+  font-size: 9.8pt;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--criativo .cv-tit {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5pt;
+  color: var(--tinta);
+  margin-bottom: 2.4mm;
+}
+
+.cv--criativo .cv-tit::after {
+  content: "";
+  display: block;
+  width: 9mm;
+  height: 0.9mm;
+  margin-top: 1.2mm;
+  background: var(--cor);
+}
+
+.cv--criativo .cv-sec {
+  margin-top: 6mm;
+}
+
+.cv--criativo .cv-corpo > .cv-sec:first-child,
+.cv--criativo .cv-lado > .cv-sec:first-child {
+  margin-top: 0;
+}
+
+.cv--criativo .cv-tags > li {
+  padding: 0.7mm 2.4mm;
+  border-radius: 1.2mm;
+  background: #fff;
+  border: 0.25mm solid color-mix(in srgb, var(--cor) 30%, #fff);
+}
+
+.cv--criativo .cv-idiomas > li + li {
+  margin-top: 0.8mm;
+}
+
+.cv--criativo .cv-lado .cv-lista > li + li {
+  margin-top: 1.2mm;
+}
+
+/* ---------- Impressão: o PDF sai daqui ---------- */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cv {
+    min-height: 0;
+    box-shadow: none !important;
+  }
+
+  /* Uma página cheia mesmo quando o texto é curto, para a coluna e a faixa de cor irem até o fim. */
+  .cv--moderno,
+  .cv--criativo {
+    min-height: 296.5mm;
+  }
+
+  /* Da segunda página em diante, a coluna lateral continua pintada. */
+  .cv--moderno::before,
+  .cv--criativo .cv-colunas::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: -1;
+  }
+
+  .cv--moderno::before {
+    left: 0;
+    width: 66mm;
+    background: var(--cor);
+  }
+
+  .cv--criativo .cv-colunas::before {
+    right: 0;
+    width: 62mm;
+    background: var(--cor-suave);
+  }
+}
