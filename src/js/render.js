@@ -33,24 +33,31 @@ function semProtocolo(valor) {
 const REL_EXTERNO = 'rel="noopener noreferrer"';
 
 // Lista de contatos já em HTML: [{ tipo, rotulo, html }]
+// E-mail e links compridos ganham letra menor nas colunas estreitas, para não quebrar no meio
+// (um e-mail partido em duas linhas pode ser lido errado por sistemas de triagem).
+function classeDeTamanho(n) {
+  if (!n || n <= 25) return '';
+  return n <= 31 ? ' cv-val--longo' : ' cv-val--longo2';
+}
+
 function contatos(p) {
   const itens = [];
   if (p.telefone.trim()) itens.push({ tipo: 'telefone', rotulo: 'Telefone', html: esc(p.telefone.trim()) });
   if (p.email.trim()) {
     const e = p.email.trim();
     const ok = /^[^\s@]+@[^\s@]+$/.test(e);
-    itens.push({ tipo: 'email', rotulo: 'E-mail', html: ok ? `<a href="mailto:${esc(e)}">${esc(e)}</a>` : esc(e) });
+    itens.push({ tipo: 'email', rotulo: 'E-mail', n: e.length, html: ok ? `<a href="mailto:${esc(e)}">${esc(e)}</a>` : esc(e) });
   }
   if (p.cidade.trim()) itens.push({ tipo: 'cidade', rotulo: 'Cidade', html: esc(p.cidade.trim()) });
   if (p.linkedin.trim()) {
     const href = urlSegura(p.linkedin);
     const txt = esc(semProtocolo(p.linkedin));
-    itens.push({ tipo: 'linkedin', rotulo: 'LinkedIn', html: href ? `<a href="${esc(href)}" ${REL_EXTERNO}>${txt}</a>` : txt });
+    itens.push({ tipo: 'linkedin', rotulo: 'LinkedIn', n: semProtocolo(p.linkedin).length, html: href ? `<a href="${esc(href)}" ${REL_EXTERNO}>${txt}</a>` : txt });
   }
   if (p.site.trim()) {
     const href = urlSegura(p.site);
     const txt = esc(semProtocolo(p.site));
-    itens.push({ tipo: 'site', rotulo: 'Link', html: href ? `<a href="${esc(href)}" ${REL_EXTERNO}>${txt}</a>` : txt });
+    itens.push({ tipo: 'site', rotulo: 'Link', n: semProtocolo(p.site).length, html: href ? `<a href="${esc(href)}" ${REL_EXTERNO}>${txt}</a>` : txt });
   }
   if (p.idade.trim()) itens.push({ tipo: 'idade', rotulo: 'Idade', html: esc(p.idade.trim()) });
   return itens;
@@ -110,7 +117,7 @@ function criarContexto(documento, opcoes) {
       const itens = contatos(c.pessoal);
       if (!itens.length) return '';
       return `<ul class="cv-contatos">${itens
-        .map((i) => `<li class="cv-contatos__item">${comRotulo ? `<span class="cv-rot">${i.rotulo}</span> ` : ''}<span class="cv-val">${i.html}</span></li>`)
+        .map((i) => `<li class="cv-contatos__item">${comRotulo ? `<span class="cv-rot">${i.rotulo}</span> ` : ''}<span class="cv-val${classeDeTamanho(i.n)}">${i.html}</span></li>`)
         .join('')}</ul>`;
     },
     objetivo(titulo = 'Objetivo') {

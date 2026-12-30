@@ -1,7 +1,12 @@
 {
   "slug": "estagiario-de-administracao",
   "profissao": "Estagiário de Administração",
-  "sinonimos": ["estagiária de administração", "estágio em administração", "estagiário administrativo", "estágio em gestão"],
+  "sinonimos": [
+    "estagiária de administração",
+    "estágio em administração",
+    "estagiário administrativo",
+    "estágio em gestão"
+  ],
   "area": "inicio-de-carreira",
   "descricao": "Currículo de estagiário de Administração sem experiência: exemplo preenchido, objetivos por área, o que colocar no lugar de empregos e erros a evitar.",
   "intro": "Ninguém espera experiência de quem procura estágio, mas todo mundo espera que o currículo responda rápido a quatro perguntas: qual curso e semestre, em que turno você estuda, quando se forma e o que já sabe fazer. Com isso o recrutador calcula se o horário encaixa e por quanto tempo você pode ficar. O que separa um estudante de Administração do outro são as provas de iniciativa: empresa júnior, monitoria, projeto de extensão, um trabalho de disciplina feito com dados de verdade, Excel acima do básico. Meia página com isso bem explicado vale mais do que uma página inteira de adjetivos.",
@@ -91,7 +96,13 @@
       "r": "Use o espaço de experiência para atividades com começo, meio e fim: projeto da empresa júnior, monitoria, organização de evento, voluntariado, trabalho de disciplina feito com uma empresa real. Para cada item, diga o que você fez e o que saiu dali."
     }
   ],
-  "relacionadas": ["auxiliar-administrativo", "jovem-aprendiz", "estagiario-de-direito", "assistente-financeiro", "analista-de-rh"],
+  "relacionadas": [
+    "auxiliar-administrativo",
+    "jovem-aprendiz",
+    "estagiario-de-direito",
+    "assistente-financeiro",
+    "analista-de-rh"
+  ],
   "fontes": [
     {
       "titulo": "Lei nº 11.788/2008 (Lei do Estágio), arts. 3º, 10 e 11",
@@ -123,7 +134,7 @@
           "inicio": "11/2025",
           "fim": "",
           "atual": true,
-          "descricao": "Participação em 3 projetos de consultoria para pequenos negócios da cidade\nPlanilha de fluxo de caixa de 12 meses para uma padaria\nOrganização do processo seletivo da empresa júnior, com 64 inscritos\nApresentação dos resultados aos clientes"
+          "descricao": "Participação em 3 projetos de consultoria para pequenos negócios da cidade\nPlanilha de fluxo de caixa de 12 meses para uma padaria\nOrganização do processo seletivo da empresa júnior, com 64 inscritos"
         }
       ],
       "formacao": [
@@ -134,14 +145,6 @@
           "fim": "2028",
           "situacao": "Cursando",
           "detalhe": "4º semestre concluído, período noturno"
-        },
-        {
-          "curso": "Ensino Médio completo",
-          "instituicao": "Colégio Estadual Rio das Pedras (fictícia)",
-          "inicio": "",
-          "fim": "2024",
-          "situacao": "Concluído",
-          "detalhe": ""
         }
       ],
       "cursos": [
@@ -150,12 +153,6 @@
           "instituicao": "Curso livre on-line",
           "ano": "2026",
           "carga": "12h"
-        },
-        {
-          "nome": "Excel Intermediário",
-          "instituicao": "Curso livre on-line",
-          "ano": "2025",
-          "carga": "30h"
         }
       ],
       "idiomas": [

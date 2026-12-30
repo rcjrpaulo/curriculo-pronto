@@ -8,9 +8,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dist = path.join(raiz, 'dist');
 const cfg = JSON.parse(await readFile(path.join(raiz, 'site.config.json'), 'utf8'));
-const base = String(cfg.basePath || '').replace(/\/$/, '');
+const distPadrao = path.join(raiz, 'dist');
+const basePadrao = String(cfg.basePath || '').replace(/\/$/, '');
 
 const TIPOS = {
   '.html': 'text/html; charset=utf-8',
@@ -25,7 +25,7 @@ const TIPOS = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-export function criarServidor() {
+export function criarServidor({ dist = distPadrao, base = basePadrao } = {}) {
   return createServer(async (req, res) => {
     const enviar = (codigo, corpo, tipo = 'text/plain; charset=utf-8') => {
       res.writeHead(codigo, { 'Content-Type': tipo, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
@@ -66,6 +66,6 @@ export function criarServidor() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const porta = Number(process.env.PORTA || 8103);
   criarServidor().listen(porta, '127.0.0.1', () => {
-    console.log(`Servindo dist/ em http://localhost:${porta}${base}/ (Ctrl+C para parar, PID ${process.pid})`);
+    console.log(`Servindo dist/ em http://localhost:${porta}${basePadrao}/ (Ctrl+C para parar, PID ${process.pid})`);
   });
 }

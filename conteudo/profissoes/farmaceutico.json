@@ -1,7 +1,13 @@
 {
   "slug": "farmaceutico",
   "profissao": "Farmacêutico",
-  "sinonimos": ["farmacêutica", "farmacêutico responsável técnico", "farmacêutico hospitalar", "farmacêutico clínico", "farmacêutico de drogaria"],
+  "sinonimos": [
+    "farmacêutica",
+    "farmacêutico responsável técnico",
+    "farmacêutico hospitalar",
+    "farmacêutico clínico",
+    "farmacêutico de drogaria"
+  ],
   "area": "saude",
   "descricao": "Currículo de farmacêutico com exemplo pronto, objetivos para drogaria, hospital e indústria, onde informar o CRF e como mostrar a responsabilidade técnica.",
   "intro": "O mercado farmacêutico é dividido em mundos que quase não se falam: drogaria, farmácia de manipulação, hospital, indústria, análises clínicas. O recrutador quer ver de imediato em qual deles você atuou, se já assumiu responsabilidade técnica e se o seu CRF está ativo no estado da vaga. Em drogaria, pesam também a rotina com medicamentos controlados e o resultado da loja. Em hospital, a farmácia clínica e o controle de estoque. Na indústria, as boas práticas e a área em que você trabalhou, como garantia da qualidade ou assuntos regulatórios. Escreva para um desses leitores, não para todos.",
@@ -94,7 +100,13 @@
       "r": "Mude o foco. Tire o peso de metas de venda e destaque o que conversa com a nova área: procedimentos escritos, treinamentos, controle de temperatura e de estoque, notificações, atendimento a auditorias. Inclua a pós-graduação ou os cursos que você fez para a transição e o nível real de inglês. No objetivo, diga a área pretendida e que aceita posição de entrada."
     }
   ],
-  "relacionadas": ["tecnico-de-enfermagem", "enfermeiro", "nutricionista", "atendente", "vendedor"],
+  "relacionadas": [
+    "tecnico-de-enfermagem",
+    "enfermeiro",
+    "nutricionista",
+    "atendente",
+    "vendedor"
+  ],
   "fontes": [
     {
       "titulo": "Lei nº 3.820/1960, que cria os Conselhos Federal e Regionais de Farmácia (art. 13)",
@@ -167,12 +179,6 @@
           "instituicao": "Curso de capacitação",
           "ano": "2023",
           "carga": "40h"
-        },
-        {
-          "nome": "Gestão de Farmácias e Drogarias",
-          "instituicao": "Curso livre on-line",
-          "ano": "2022",
-          "carga": "30h"
         }
       ],
       "idiomas": [
@@ -191,7 +197,7 @@
         "Treinamento de equipe",
         "Farmácia clínica"
       ],
-      "adicionais": "CRF-PB 00000 (número fictício), inscrição ativa\nDisponibilidade para escala de fins de semana e feriados"
+      "adicionais": "CRF-PB 00000 (número fictício), inscrição ativa"
     }
   }
 }

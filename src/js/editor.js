@@ -758,6 +758,7 @@ function ajustarEscala() {
 
   const { paginas, margem } = medirPaginas(cv);
   paginasEstimadas = paginas;
+  el.folha.dataset.paginas = String(paginas);
   // marcas de quebra de página (aproximadas)
   $$('.quebra', el.folha).forEach((q) => q.remove());
   const total = Math.ceil(paginas - 0.001);

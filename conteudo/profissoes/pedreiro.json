@@ -1,7 +1,13 @@
 {
   "slug": "pedreiro",
   "profissao": "Pedreiro",
-  "sinonimos": ["pedreiro de acabamento", "pedreiro de alvenaria", "oficial pedreiro", "meio-oficial de pedreiro", "azulejista"],
+  "sinonimos": [
+    "pedreiro de acabamento",
+    "pedreiro de alvenaria",
+    "oficial pedreiro",
+    "meio-oficial de pedreiro",
+    "azulejista"
+  ],
   "area": "construcao-e-manutencao",
   "descricao": "Currículo de pedreiro com exemplo pronto, objetivos por especialidade, como listar obras e serviços feitos por conta própria e os erros que custam a vaga.",
   "intro": "Mestre de obras e engenheiro não leem currículo de pedreiro atrás de texto bonito. Eles procuram a sua especialidade (alvenaria, reboco, contrapiso, assentamento de piso e revestimento, estrutura), o porte das obras em que trabalhou e se você é oficial ou meio-oficial. Construtora ainda confere os treinamentos de segurança, como o de trabalho em altura. Como muita experiência do pedreiro é por empreitada ou por conta própria, o segredo é registrar isso de forma organizada: tipo de obra, serviço executado, metragem e período.",
@@ -94,7 +100,12 @@
       "r": "No currículo em si, não, para manter uma página limpa. Tenha as fotos organizadas no celular ou em um álbum on-line e avise que pode mostrar. Para vagas em construtora, o que decide é o teste prático. Para reformas e clientes particulares, as fotos de antes e depois fazem diferença."
     }
   ],
-  "relacionadas": ["eletricista", "engenheiro-civil", "mecanico", "auxiliar-de-producao"],
+  "relacionadas": [
+    "eletricista",
+    "engenheiro-civil",
+    "mecanico",
+    "auxiliar-de-producao"
+  ],
   "fontes": [
     {
       "titulo": "NR-35: Trabalho em Altura (Ministério do Trabalho e Emprego)",
@@ -126,7 +137,7 @@
           "inicio": "03/2022",
           "fim": "",
           "atual": true,
-          "descricao": "Reboco interno e contrapiso em edifício residencial de 15 pavimentos\nAssentamento de porcelanato, média de 25 m² por dia, com retrabalho abaixo de 2%\nLeitura de paginação e conferência de nível com laser\nOrientação de um meio-oficial e de um servente na frente de serviço"
+          "descricao": "Reboco interno e contrapiso em edifício residencial de 15 pavimentos\nAssentamento de porcelanato, média de 25 m² por dia, com retrabalho abaixo de 2%\nOrientação de um meio-oficial e de um servente na frente de serviço"
         },
         {
           "cargo": "Pedreiro autônomo",
@@ -144,7 +155,7 @@
           "inicio": "06/2014",
           "fim": "12/2017",
           "atual": false,
-          "descricao": "Início como servente e promoção a pedreiro de alvenaria em 2016\nAlvenaria de vedação, cerca de 15 m² por dia, e chapisco\nMontagem de fôrmas simples e apoio na concretagem de lajes"
+          "descricao": "Início como servente e promoção a pedreiro de alvenaria em 2016\nAlvenaria de vedação, cerca de 15 m² por dia, e chapisco"
         }
       ],
       "formacao": [
@@ -182,7 +193,7 @@
         "Impermeabilização",
         "Reforma de banheiros"
       ],
-      "adicionais": "Treinamento de trabalho em altura (NR-35) em dia\nFerramentas próprias e CNH categoria A"
+      "adicionais": "Ferramentas próprias e CNH categoria A"
     }
   }
 }

@@ -1,7 +1,12 @@
 {
   "slug": "auxiliar-administrativo",
   "profissao": "Auxiliar Administrativo",
-  "sinonimos": ["auxiliar administrativa", "assistente administrativo", "auxiliar de escritório", "auxiliar adm"],
+  "sinonimos": [
+    "auxiliar administrativa",
+    "assistente administrativo",
+    "auxiliar de escritório",
+    "auxiliar adm"
+  ],
   "area": "administrativo",
   "descricao": "Modelo de currículo de auxiliar administrativo com exemplo preenchido, objetivos por setor, habilidades de escritório e erros que eliminam na triagem.",
   "intro": "Vaga de auxiliar administrativo recebe centenas de currículos parecidos, e quem faz a triagem separa primeiro pelo setor: financeiro, compras, faturamento, departamento pessoal, almoxarifado. Depois confere se você cita as ferramentas que a empresa usa, principalmente Excel e sistema de gestão (ERP), e se há sinal de que o seu trabalho sai sem erro. Um currículo que diz \"rotinas administrativas\" e para aí não passa dessa fase. Funciona dizer quais rotinas, em que volume e com qual ferramenta: quantas notas você lançava por dia, quantos contratos arquivou, que planilha mantinha.",
@@ -89,7 +94,13 @@
       "r": "Tudo o que envolveu controle e papel: fechamento de caixa, planilha de estoque, organização de documentos em outro trabalho, tesouraria de igreja ou de grêmio estudantil, projeto do curso técnico. Curso de Excel e de rotinas administrativas ajuda, desde que você diga o que aprendeu a fazer."
     }
   ],
-  "relacionadas": ["recepcionista", "assistente-financeiro", "analista-de-rh", "estagiario-de-administracao", "atendente"],
+  "relacionadas": [
+    "recepcionista",
+    "assistente-financeiro",
+    "analista-de-rh",
+    "estagiario-de-administracao",
+    "atendente"
+  ],
   "exemplo": {
     "modelo": "classico",
     "cor": "#1f4e79",
@@ -114,7 +125,7 @@
           "inicio": "05/2023",
           "fim": "",
           "atual": true,
-          "descricao": "Lançamento de cerca de 60 notas fiscais de entrada por dia no ERP\nConciliação diária de 4 contas bancárias e controle de contas a pagar\nPlanilha com alerta de vencimento que zerou os juros por atraso em 2025\nCadastro e atualização de fornecedores e clientes"
+          "descricao": "Lançamento de cerca de 60 notas fiscais de entrada por dia no ERP\nConciliação diária de 4 contas bancárias e controle de contas a pagar\nPlanilha com alerta de vencimento que zerou os juros por atraso em 2025"
         },
         {
           "cargo": "Auxiliar de escritório",
@@ -169,7 +180,7 @@
         "Arquivo físico e digital",
         "Atendimento por telefone e e-mail"
       ],
-      "adicionais": "Disponibilidade para horário comercial e para início imediato\nDigitação de 55 palavras por minuto"
+      "adicionais": "Disponibilidade para horário comercial e para início imediato"
     }
   }
 }

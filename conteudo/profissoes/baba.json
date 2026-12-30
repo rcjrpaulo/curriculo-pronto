@@ -1,7 +1,12 @@
 {
   "slug": "baba",
   "profissao": "Babá",
-  "sinonimos": ["babá folguista", "babá noturna", "babá mensalista", "cuidadora infantil"],
+  "sinonimos": [
+    "babá folguista",
+    "babá noturna",
+    "babá mensalista",
+    "cuidadora infantil"
+  ],
   "area": "educacao-e-cuidado",
   "descricao": "Currículo de babá com exemplo preenchido, objetivos por faixa etária e horário, como tratar as referências e erros que tiram a confiança da família.",
   "intro": "A família que contrata babá está entregando o filho a uma pessoa de fora e lê o currículo procurando motivos para confiar. Os primeiros são o tempo que você ficou em cada casa e a existência de referências que possam ser consultadas. Depois vêm as idades das crianças de quem já cuidou, porque recém-nascido, bebê que engatinha e criança em idade escolar pedem cuidados diferentes, e o horário que você aceita: mensalista, diarista, folguista, noturna, com ou sem dormir no emprego. Cursos de primeiros socorros e de cuidados com bebês pesam bastante. Agência usa o currículo como ficha; família contratando direto quer um texto simples e verdadeiro.",
@@ -98,7 +103,11 @@
       "r": "Diga com clareza o que aceita. O usual é a babá cuidar do que é da criança: refeições, roupas, quarto e brinquedos. Se você também topa cozinhar para a família ou arrumar a casa, escreva; se não, deixar isso claro no currículo evita desencontro na entrevista."
     }
   ],
-  "relacionadas": ["cuidador-de-idosos", "professor", "auxiliar-de-limpeza"],
+  "relacionadas": [
+    "cuidador-de-idosos",
+    "professor",
+    "auxiliar-de-limpeza"
+  ],
   "exemplo": {
     "modelo": "primeiro-emprego",
     "cor": "#7a2e3b",
@@ -132,7 +141,7 @@
           "inicio": "11/2019",
           "fim": "11/2023",
           "atual": false,
-          "descricao": "Cuidado de duas crianças, de 1 e 4 anos no início, por 4 anos\nDesfralde da mais nova em cerca de 3 semanas, em combinação com a escola\nRefeições para criança com alergia a leite e a ovo, sem episódio de reação\nSaída por mudança da família para outra cidade"
+          "descricao": "Cuidado de duas crianças, de 1 e 4 anos no início, por 4 anos\nDesfralde da mais nova em cerca de 3 semanas, em combinação com a escola\nRefeições para criança com alergia a leite e a ovo, sem episódio de reação"
         }
       ],
       "formacao": [
@@ -157,12 +166,6 @@
           "instituicao": "Curso livre on-line",
           "ano": "2024",
           "carga": "6h"
-        },
-        {
-          "nome": "Cuidados com o Recém-nascido",
-          "instituicao": "Curso presencial",
-          "ano": "2023",
-          "carga": "20h"
         }
       ],
       "idiomas": [],
@@ -176,7 +179,7 @@
         "Brincadeiras por faixa etária",
         "Registro diário para os pais"
       ],
-      "adicionais": "Referências das duas famílias disponíveis quando solicitadas\nDisponibilidade para dormir no emprego e para viagens combinadas com antecedência"
+      "adicionais": "Referências das duas famílias disponíveis quando solicitadas"
     }
   }
 }

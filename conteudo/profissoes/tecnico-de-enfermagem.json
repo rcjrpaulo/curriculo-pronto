@@ -1,7 +1,12 @@
 {
   "slug": "tecnico-de-enfermagem",
   "profissao": "Técnico de Enfermagem",
-  "sinonimos": ["técnica de enfermagem", "técnico em enfermagem", "técnico de enfermagem do trabalho", "técnico de enfermagem em home care"],
+  "sinonimos": [
+    "técnica de enfermagem",
+    "técnico em enfermagem",
+    "técnico de enfermagem do trabalho",
+    "técnico de enfermagem em home care"
+  ],
   "area": "saude",
   "descricao": "Currículo de técnico de enfermagem com exemplo pronto, objetivos por setor e plantão, onde pôr o COREN e como apresentar estágio e primeira experiência.",
   "intro": "A triagem de técnico de enfermagem começa pelo COREN: sem o número da inscrição ativa visível, o currículo costuma ser descartado antes da leitura. Em seguida a coordenação de enfermagem procura o setor em que você atuou, porque UTI, pronto-socorro, centro cirúrgico, clínica médica e home care exigem rotinas diferentes, e a escala que você aceita. Só depois entram os procedimentos que você domina e os cursos. Monte o currículo nessa mesma ordem e seja exato com os nomes dos setores e os períodos.",
@@ -98,7 +103,13 @@
       "r": "Sim, na formação, com o semestre e a previsão de conclusão. Para a maioria das instituições isso é ponto a favor. Só deixe claro no objetivo que a vaga pretendida é de técnico, para o recrutador não achar que você procura estágio de graduação, e informe os horários das aulas se eles limitarem os plantões."
     }
   ],
-  "relacionadas": ["enfermeiro", "cuidador-de-idosos", "farmaceutico", "fisioterapeuta", "recepcionista"],
+  "relacionadas": [
+    "enfermeiro",
+    "cuidador-de-idosos",
+    "farmaceutico",
+    "fisioterapeuta",
+    "recepcionista"
+  ],
   "fontes": [
     {
       "titulo": "Lei nº 7.498/1986, sobre a regulamentação do exercício da enfermagem (arts. 2º e 15)",
@@ -130,7 +141,7 @@
           "inicio": "11/2022",
           "fim": "",
           "atual": true,
-          "descricao": "Cuidados integrais a 2 pacientes críticos por plantão em UTI de 20 leitos, escala 12x36 noturna\nMonitorização, medicações, balanço hídrico e apoio em intubação e passagem de cateter\nGrupo de prevenção de lesão por pressão, com queda de cerca de 30% dos casos em um ano\nAcompanhamento de 5 técnicos recém-admitidos na integração da unidade"
+          "descricao": "Cuidados integrais a 2 pacientes críticos por plantão em UTI de 20 leitos, escala 12x36 noturna\nMonitorização, medicações, balanço hídrico e apoio em intubação e passagem de cateter\nGrupo de prevenção de lesão por pressão, com queda de cerca de 30% dos casos em um ano"
         },
         {
           "cargo": "Técnica de enfermagem (clínica médica)",
@@ -139,7 +150,7 @@
           "inicio": "09/2020",
           "fim": "10/2022",
           "atual": false,
-          "descricao": "Assistência a cerca de 8 pacientes por plantão em enfermaria de clínica médica\nPunção venosa, administração de medicamentos, curativos e coleta de exames\nPreparo de pacientes para exames e passagem de plantão com registro em prontuário"
+          "descricao": "Assistência a cerca de 8 pacientes por plantão em enfermaria de clínica médica\nPunção venosa, administração de medicamentos, curativos e coleta de exames"
         }
       ],
       "formacao": [

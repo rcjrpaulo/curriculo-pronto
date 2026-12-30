@@ -1,7 +1,13 @@
 {
   "slug": "engenheiro-civil",
   "profissao": "Engenheiro Civil",
-  "sinonimos": ["engenheira civil", "engenheiro de obras", "engenheiro residente", "engenheiro de planejamento", "engenheiro orçamentista"],
+  "sinonimos": [
+    "engenheira civil",
+    "engenheiro de obras",
+    "engenheiro residente",
+    "engenheiro de planejamento",
+    "engenheiro orçamentista"
+  ],
   "area": "construcao-e-manutencao",
   "descricao": "Currículo de engenheiro civil com exemplo, objetivos para obra, projeto e orçamento, como citar CREA, porte das obras e indicadores de prazo e custo.",
   "intro": "Construtora contrata engenheiro civil pelo que ele já entregou. O recrutador vai direto ao porte e ao tipo das obras (residencial vertical, industrial, infraestrutura, saneamento, reformas corporativas), ao seu papel em cada uma (residente, planejamento, orçamento, qualidade, projetos) e aos números: área construída, valor do contrato, tamanho da equipe, prazo cumprido. O registro no CREA vem no topo, e os softwares entram como apoio. Currículo de engenheiro que descreve atribuições genéricas e não cita nenhuma obra perde para o de quem lista três empreendimentos com metragem e resultado.",
@@ -100,7 +106,11 @@
       "r": "Liste as mais relevantes para a vaga, de três a seis, com tipo, porte, sua função e período. Obras menores podem ser agrupadas em uma linha, como \"outras cinco reformas comerciais de até 800 m²\". Um anexo com o histórico completo pode ser oferecido na entrevista."
     }
   ],
-  "relacionadas": ["pedreiro", "eletricista", "mecanico"],
+  "relacionadas": [
+    "pedreiro",
+    "eletricista",
+    "mecanico"
+  ],
   "fontes": [
     {
       "titulo": "Lei nº 5.194/1966, que regula o exercício das profissões de engenheiro e engenheiro-agrônomo (art. 55)",
@@ -198,7 +208,7 @@
         "Revit",
         "Compatibilização de projetos"
       ],
-      "adicionais": "CREA-PR 000000/D (número fictício), registro ativo\nCNH B e disponibilidade para residir em outra cidade durante a obra"
+      "adicionais": "CREA-PR 000000/D (número fictício), registro ativo"
     }
   }
 }

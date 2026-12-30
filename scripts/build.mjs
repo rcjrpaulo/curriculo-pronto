@@ -4,6 +4,7 @@
 // pelo editor, o sitemap, o robots.txt e o manifest. Sem dependências além do Node.
 
 import { createHash } from 'node:crypto';
+import { existsSync, readdirSync } from 'node:fs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +18,10 @@ import { criarPaginas } from './lib/paginas.mjs';
 import { arquivoHeaders, arquivoSecurityTxt, validarConfig } from './lib/seguranca.mjs';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dist = path.join(raiz, 'dist');
+// CP_CONFIG e CP_DIST existem para os testes gerarem uma variante do site (por exemplo, com anúncios
+// ligados) em outra pasta, sem tocar no site.config.json nem em dist/.
+const dist = process.env.CP_DIST ? path.resolve(process.env.CP_DIST) : path.join(raiz, 'dist');
+const arquivoConfig = process.env.CP_CONFIG ? path.resolve(process.env.CP_CONFIG) : path.join(raiz, 'site.config.json');
 const inicio = Date.now();
 
 async function arquivosDe(dir) {
@@ -37,7 +41,7 @@ async function escrever(relativo, conteudo) {
 }
 
 async function principal() {
-  const cfg = JSON.parse(await readFile(path.join(raiz, 'site.config.json'), 'utf8'));
+  const cfg = JSON.parse(await readFile(arquivoConfig, 'utf8'));
   if (cfg.basePath && /\/$/.test(cfg.basePath)) throw new Error('site.config.json: "basePath" não deve terminar com / (ou fique vazio)');
   const conferencia = validarConfig(cfg);
   if (conferencia.erros.length) throw new Error(`site.config.json:\n  - ${conferencia.erros.join('\n  - ')}`);
@@ -60,6 +64,10 @@ async function principal() {
   hash.update(JSON.stringify(cfg));
   const versao = hash.digest('hex').slice(0, 10);
 
+  // Proteção: com CP_DIST, só limpa a pasta se ela estiver vazia ou for mesmo uma saída deste build.
+  if (process.env.CP_DIST && existsSync(dist) && readdirSync(dist).length > 0 && !existsSync(path.join(dist, '.nojekyll'))) {
+    throw new Error(`CP_DIST aponta para uma pasta que não é uma saída deste build: ${dist}`);
+  }
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
 
@@ -180,7 +188,7 @@ async function principal() {
 
   const segundos = ((Date.now() - inicio) / 1000).toFixed(1);
   console.log(
-    `Site gerado em dist/: ${paginas.length} páginas + 404 (${conteudo.profissoes.length} profissões, ${conteudo.situacoes.length} situações, ${conteudo.guias.length} guias). ` +
+    `Site gerado em ${path.relative(raiz, dist) || '.'}/: ${paginas.length} páginas + 404 (${conteudo.profissoes.length} profissões, ${conteudo.situacoes.length} situações, ${conteudo.guias.length} guias). ` +
       `basePath "${cfg.basePath || '/'}", versão ${versao}, ${segundos}s.`,
   );
   if (conferencia.avisos.length) {

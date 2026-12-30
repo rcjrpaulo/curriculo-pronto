@@ -1,7 +1,13 @@
 {
   "slug": "enfermeiro",
   "profissao": "Enfermeiro",
-  "sinonimos": ["enfermeira", "enfermeiro assistencial", "enfermeiro intensivista", "enfermeiro da família", "enfermeira obstetra"],
+  "sinonimos": [
+    "enfermeira",
+    "enfermeiro assistencial",
+    "enfermeiro intensivista",
+    "enfermeiro da família",
+    "enfermeira obstetra"
+  ],
   "area": "saude",
   "descricao": "Currículo de enfermeiro com exemplo, objetivos para assistência e coordenação, como citar COREN, especialização e indicadores da unidade que você liderou.",
   "intro": "Do enfermeiro se espera assistência e gestão ao mesmo tempo, e é assim que o currículo é lido. Quem contrata confere o COREN, a especialização e o setor de atuação, mas decide pela liderança: tamanho da equipe de técnicos que você supervisionava, número de leitos, escalas que montava, protocolos que implantou e indicadores que acompanhava. Um currículo de enfermeiro que só lista procedimentos parece o de um técnico. Mostre a unidade que estava sob sua responsabilidade e o que mudou nela enquanto você esteve lá.",
@@ -95,7 +101,13 @@
       "r": "O número do COREN vai no topo do currículo, com a sigla do estado, porque a enfermagem só pode ser exercida por quem está inscrito no Conselho Regional. Certificados e diploma não precisam ir junto: basta listar curso, instituição e ano. A instituição pede as cópias na contratação. Em concursos e processos seletivos públicos, siga o edital, que costuma exigir os documentos já na inscrição."
     }
   ],
-  "relacionadas": ["tecnico-de-enfermagem", "fisioterapeuta", "nutricionista", "farmaceutico", "cuidador-de-idosos"],
+  "relacionadas": [
+    "tecnico-de-enfermagem",
+    "fisioterapeuta",
+    "nutricionista",
+    "farmaceutico",
+    "cuidador-de-idosos"
+  ],
   "fontes": [
     {
       "titulo": "Lei nº 7.498/1986, sobre a regulamentação do exercício da enfermagem (art. 2º)",
@@ -163,12 +175,6 @@
           "instituicao": "Centro de treinamento credenciado",
           "ano": "2025",
           "carga": "16h"
-        },
-        {
-          "nome": "Prevenção e Controle de Infecção Hospitalar",
-          "instituicao": "Curso de extensão",
-          "ano": "2024",
-          "carga": "40h"
         }
       ],
       "idiomas": [
@@ -188,7 +194,7 @@
         "Prontuário eletrônico",
         "Treinamento de equipe"
       ],
-      "adicionais": "COREN-PR 000.000-ENF (número fictício), inscrição ativa\nDisponibilidade para escala 12x36 diurna ou noturna"
+      "adicionais": "COREN-PR 000.000-ENF (número fictício), inscrição ativa"
     }
   }
 }

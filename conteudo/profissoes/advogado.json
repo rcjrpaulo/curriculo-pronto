@@ -1,7 +1,13 @@
 {
   "slug": "advogado",
   "profissao": "Advogado",
-  "sinonimos": ["advogada", "advogado júnior", "advogado pleno", "advogado trabalhista", "advogado cível"],
+  "sinonimos": [
+    "advogada",
+    "advogado júnior",
+    "advogado pleno",
+    "advogado trabalhista",
+    "advogado cível"
+  ],
   "area": "financeiro-e-juridico",
   "descricao": "Exemplo de currículo de advogado com OAB em destaque, objetivos por área do direito, resultados que respeitam o sigilo profissional e erros comuns.",
   "intro": "Sócio de escritório e gerente jurídico leem currículo depressa e com olhar de revisor. Procuram primeiro a inscrição na OAB e a seccional, a área de atuação (cível, trabalhista, tributário, contratos, família, criminal) e se a sua prática é contenciosa ou consultiva. Em seguida, o tipo de casa em que você trabalhou, porque contencioso de massa, banca especializada e departamento jurídico de empresa formam advogados diferentes. Números ajudam mais do que parece: carteira de processos, audiências por mês, contratos revisados. E a redação do próprio currículo vale como amostra de peça.",
@@ -99,7 +105,12 @@
       "r": "Pode ter duas quando há experiência, pós-graduação e publicações relevantes para a vaga. Para advogado júnior, uma página basta. Corte eventos assistidos, cursos de poucas horas e a lista de disciplinas da faculdade."
     }
   ],
-  "relacionadas": ["estagiario-de-direito", "contador", "analista-de-rh", "assistente-financeiro"],
+  "relacionadas": [
+    "estagiario-de-direito",
+    "contador",
+    "analista-de-rh",
+    "assistente-financeiro"
+  ],
   "fontes": [
     {
       "titulo": "Lei nº 8.906/1994 (Estatuto da Advocacia e da OAB), arts. 3º e 8º",
@@ -140,7 +151,7 @@
           "inicio": "08/2019",
           "fim": "03/2022",
           "atual": false,
-          "descricao": "Redação de contestações, recursos ordinários e contrarrazões em contencioso de volume\nAudiências iniciais e de instrução em varas da região metropolitana\nAtendimento a prepostos e preparação de testemunhas"
+          "descricao": "Redação de contestações, recursos ordinários e contrarrazões em contencioso de volume\nAudiências iniciais e de instrução em varas da região metropolitana"
         }
       ],
       "formacao": [
@@ -192,7 +203,7 @@
         "Controle de prazos",
         "Relatórios de contingência"
       ],
-      "adicionais": "Inscrição ativa na OAB/RS desde 2019\nDisponibilidade para audiências presenciais na região metropolitana"
+      "adicionais": "Inscrição ativa na OAB/RS desde 2019"
     }
   }
 }
