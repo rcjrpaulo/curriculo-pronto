@@ -1,0 +1,192 @@
+# Currículo Pronto
+
+Gerador de currículo brasileiro, gratuito de verdade: a pessoa preenche, escolhe um dos 6 modelos e baixa em PDF ou Word sem cadastro e sem pagar. Tudo roda no navegador. O currículo, a foto e os rascunhos ficam só no aparelho de quem usa (localStorage); o site não tem servidor, banco de dados nem login.
+
+Além do editor, o site traz conteúdo de apoio: 40 páginas "Currículo de <profissão>" com exemplo completo, 10 páginas por situação (primeiro emprego, jovem aprendiz, PCD etc.), 11 guias, páginas de objetivos, resumos e habilidades, um gerador de carta de apresentação e um gerador de mensagem para enviar o currículo por e-mail ou WhatsApp.
+
+É um site 100% estático, gerado por `npm run build` na pasta `dist/`.
+
+## Como rodar
+
+Precisa de Node 22.12 ou mais novo. Para as capturas de tela e o teste de ponta a ponta, precisa também do Google Chrome instalado (não baixamos navegador).
+
+```bash
+npm ci            # instala a única dependência (puppeteer-core, só para testes)
+npm run build     # valida o conteúdo e gera dist/
+npm run servir    # serve dist/ em http://localhost:8103/curriculo-pronto/ (PORTA=xxxx muda a porta)
+```
+
+Outros comandos:
+
+| Comando | O que faz |
+| --- | --- |
+| `npm test` | Testes de unidade e de segurança (`node --test`). |
+| `npm run validar` | Valida todo o conteúdo de `conteudo/` sem gerar o site. |
+| `npm run check` | Confere `dist/`: links internos e âncoras, recursos, basePath, título e descrição únicos, canonical, Open Graph, CSP em todas as páginas, nenhum script/estilo embutido, `rel` dos links externos, sitemap. |
+| `npm run e2e` | Sobe o próprio servidor e usa o site no Chrome: preenche um currículo no celular, troca de modelo, recarrega, gera PDF e Word, importa arquivo malicioso, mede se os exemplos cabem em uma página e **falha se alguma requisição sair da origem do site**. Rode depois de `npm run build`. |
+| `npm run capturas` | Capturas de tela (celular 390x844 e desktop 1280x900) em `capturas/`. Precisa do `npm run servir` em outro terminal. |
+| `npm run imagens` | Gera de novo os ícones e a imagem de compartilhamento em `src/estatico/`. |
+
+Variáveis úteis: `CHROME_PATH` (caminho do Chrome), `PORTA`, `CP_TMP` (pasta temporária dos testes), `CP_SEM_SANDBOX=1` (Chrome em contêiner).
+
+## Estrutura
+
+```
+site.config.json        configuração do site (ver abaixo)
+conteudo/               todo o texto do site (JSON e Markdown)
+src/js, src/css         código do navegador, sem framework e sem biblioteca de terceiros
+src/estatico            ícones e imagem de compartilhamento
+scripts/build.mjs       gerador do site; scripts/lib/ tem o layout, as páginas e a CSP
+testes/                 testes com node --test
+.github/                workflow de publicação e Dependabot
+```
+
+## Como publicar (GitHub Pages)
+
+1. Crie o repositório `curriculo-pronto` na conta e envie a branch `main`.
+2. No repositório: Settings > Pages > Build and deployment > Source: **GitHub Actions**.
+3. A cada push na `main` (ou em "Run workflow"), o workflow `.github/workflows/deploy.yml` instala com `npm ci`, roda `npm audit`, valida o conteúdo, roda os testes, gera o site, roda o `npm run check` e publica.
+
+O site sai em `https://<usuario>.github.io/curriculo-pronto/`. Se o usuário ou o nome do repositório forem outros, ajuste `baseUrl` e `basePath` em `site.config.json`.
+
+Antes de cada push, rode na sua máquina: `npm test && npm run build && npm run check && npm run e2e`.
+
+## Configuração e monetização (`site.config.json`)
+
+Tudo vem desligado. Cada campo liga uma coisa:
+
+| Campo | Para que serve |
+| --- | --- |
+| `nome` | Nome do site. |
+| `baseUrl` | Endereço completo, sem barra no fim. Usado em canonical, sitemap e Open Graph. |
+| `basePath` | Caminho em que o site é servido (`/curriculo-pronto`). Com domínio próprio, deixe `""`. |
+| `emailContato` | E-mail de contato e canal do controlador na Política de Privacidade. Com ele preenchido, a página de contato mostra o e-mail e o build gera `/.well-known/security.txt`. **Obrigatório antes de ligar anúncios ou estatísticas** (o build para com erro se faltar). Use um e-mail criado para o site, não o pessoal. |
+| `adsenseClient` | Código do AdSense (`ca-pub-...`). Com ele, aparecem os espaços `.ad-slot`, a faixa de consentimento e o `ads.txt`, e os domínios do Google entram na CSP. O script do AdSense só carrega depois que a pessoa aceita anúncios. Os anúncios são sempre não personalizados. |
+| `ga4Id` | Código do Google Analytics 4 (`G-...`). Só carrega depois que a pessoa aceita estatísticas. |
+| `afiliados` | Objeto com indicações: `{ "chave": { "rotulo": "Curso X", "url": "https://...", "descricao": "opcional" } }`. Aparecem em uma caixa rotulada "link de afiliado", com `rel="sponsored"`. |
+| `pixChave` | Chave Pix. Com ela, aparece a caixa "Apoie o projeto". |
+
+Sem `adsenseClient` e sem `ga4Id`, o site não carrega nada de terceiros e não mostra faixa de consentimento (não há o que consentir).
+
+Avisos sobre o AdSense: o arquivo `ads.txt` só é lido na raiz do domínio, então em `usuario.github.io/curriculo-pronto/` ele não vale; para anúncios, use domínio próprio. Depois de ligar, teste a CSP com anúncios de verdade (veja NOTAS.md).
+
+## Domínio próprio
+
+1. Em `site.config.json`: `baseUrl` = `https://seudominio.com.br` e `basePath` = `""`.
+2. Crie o arquivo `src/estatico/CNAME` com o domínio (uma linha) e configure o DNS conforme a documentação do GitHub Pages.
+3. Rode `npm run build && npm run check && npm run e2e`.
+
+Com domínio próprio, o armazenamento do navegador deixa de ser dividido com outros sites publicados em `usuario.github.io` (veja "Segurança e privacidade"), e o `ads.txt` passa a valer. Se for hospedar em Cloudflare Pages ou Netlify, o arquivo `dist/_headers` já entrega os cabeçalhos de segurança (CSP, HSTS, X-Frame-Options etc.).
+
+## Conteúdo: como ampliar
+
+Todo conteúdo novo passa pelo validador (`npm run validar`, que também roda no build). Se algo estiver fora do formato, ele diz o arquivo, o campo e o motivo.
+
+### Profissões: `conteudo/profissoes/<slug>.json`
+
+Um arquivo por profissão. O nome do arquivo é o `slug` e a página sai em `/curriculo-de-<slug>/`. Para criar uma profissão nova, copie `conteudo/profissoes/vendedor.json` e troque o conteúdo. Campos (todos obrigatórios, salvo indicação):
+
+| Campo | Tipo e limites |
+| --- | --- |
+| `slug` | minúsculas, números e hífen, sem acento; igual ao nome do arquivo. |
+| `profissao` | nome para o título, 3 a 60 caracteres ("Vendedor"). |
+| `area` | um `slug` de `conteudo/areas.json`. |
+| `descricao` | meta description, 110 a 165 caracteres. |
+| `intro` | parágrafo de abertura, 250 a 750 caracteres. |
+| `recrutador` | o que o recrutador procura: 4 a 7 itens de 40 a 240 caracteres. |
+| `objetivos` | 3 a 5 objetivos prontos, 50 a 260 caracteres cada. |
+| `resumos` | 1 a 3 resumos profissionais, 200 a 650 caracteres. |
+| `habilidadesTecnicas` | 8 a 14 itens, 3 a 70 caracteres. |
+| `habilidadesComportamentais` | 5 a 9 itens, 3 a 60 caracteres. |
+| `verbos` | 8 a 14 verbos de ação, 3 a 30 caracteres. |
+| `realizacoes` | 4 a 7 frases de realização, 50 a 240 caracteres. |
+| `erros` | 4 a 7 erros comuns, 50 a 260 caracteres. |
+| `perguntas` | 2 a 5 objetos `{ "p": "Pergunta?", "r": "Resposta" }` (p: 15 a 140, termina com "?"; r: 80 a 650). Viram FAQ e JSON-LD. |
+| `relacionadas` | 2 a 5 slugs de outras profissões que existem. |
+| `exemplo` | `{ "modelo", "cor", "curriculo" }`, descrito abaixo. |
+| `sinonimos` (opcional) | 1 a 6 nomes alternativos do cargo. |
+| `fontes` (opcional) | lista de `{ "titulo", "url" (https), "consultadoEm": "AAAA-MM-DD" }`. Obrigatório na prática sempre que o texto citar lei, norma ou conselho profissional. |
+
+`exemplo.modelo` é um de `classico`, `moderno`, `compacto`, `primeiro-emprego`, `executivo`, `criativo`; `exemplo.cor` é `#rrggbb` (as do editor: `#2b3440 #1f4e79 #1f6f54 #7a2e3b #4b3f8f #a4502b #17616e`).
+
+`exemplo.curriculo` usa exatamente o formato do editor (`curriculoVazio()` em `src/js/modelo.js`), com todos os campos presentes e nesta ordem, mesmo vazios:
+
+```json
+{
+  "pessoal": { "nome": "", "cargo": "", "telefone": "", "email": "", "cidade": "", "linkedin": "", "site": "", "idade": "" },
+  "objetivo": "",
+  "resumo": "",
+  "experiencias": [{ "cargo": "", "empresa": "", "local": "", "inicio": "MM/AAAA", "fim": "MM/AAAA", "atual": false, "descricao": "uma realização por linha" }],
+  "formacao": [{ "curso": "", "instituicao": "", "inicio": "", "fim": "AAAA", "situacao": "Concluído", "detalhe": "" }],
+  "cursos": [{ "nome": "", "instituicao": "", "ano": "", "carga": "" }],
+  "idiomas": [{ "idioma": "", "nivel": "Intermediário" }],
+  "habilidades": ["de 6 a 12 itens"],
+  "adicionais": "uma informação por linha"
+}
+```
+
+Regras do exemplo (o validador confere quase todas; a marca de empresa fictícia depende de quem escreve, e o tamanho na página é medido pelo e2e):
+
+- Pessoa e empresas fictícias e marcadas como tal: telefone no formato `(DD) 9XXXX-0000`, e-mail terminado em `@exemplo.com`, LinkedIn vazio ou `linkedin.com/in/nome-exemplo`, empresas com "(empresa fictícia)" ou equivalente no nome. O nome da pessoa não pode repetir o de outro exemplo.
+- `situacao`: `Concluído`, `Cursando`, `Incompleto` ou `Trancado`. `nivel`: `Básico`, `Intermediário`, `Avançado`, `Fluente` ou `Nativo`. Se `atual` é `true`, `fim` fica vazio.
+- O exemplo tem de passar limpo no verificador do próprio site (sem itens "corrigir" nem "melhorar", salvo os tolerados).
+- Nada de HTML, "lorem ipsum" ou marcações de pendência nos textos. Objetivos, resumos, realizações e `intro` não podem repetir os de outra profissão.
+- O exemplo deve caber em **uma página A4** no modelo escolhido. Isso é medido no navegador pelo `npm run e2e` (passo "os exemplos de profissão cabem em 1 página"). Referência que cabe: 2 experiências com 3 ou 4 linhas cada, 2 formações, 2 cursos, 8 ou 9 habilidades e 1 ou 2 linhas de informações adicionais.
+
+As páginas de objetivos, resumos e habilidades por área e os exemplos de um toque do editor são montados a partir desses mesmos arquivos; não há mais nada a atualizar.
+
+### Áreas: `conteudo/areas.json`
+
+Lista de `{ "slug", "nome", "nomeCurto", "intro" }`. Cada área precisa ter ao menos uma profissão. Geram as páginas `/objetivo-para-curriculo/<area>/`.
+
+### Guias, situações e páginas: Markdown com cabeçalho JSON
+
+`conteudo/guias/<slug>.md` sai em `/guias/<slug>/`; `conteudo/situacoes/<slug>.md` sai em `/<slug>/`; `conteudo/paginas/<slug>.md` são os textos das páginas de apoio (modelos, objetivos, geradores etc.) e têm slugs fixos.
+
+O arquivo começa com um bloco JSON entre duas linhas `---`:
+
+```
+---
+{
+  "titulo": "de 20 a 90 caracteres",
+  "tituloCurto": "nome para menus e migalhas",
+  "descricao": "meta description, 110 a 165 caracteres",
+  "resumo": "frase de abertura da página",
+  "atualizadoEm": "AAAA-MM-DD",
+  "ordem": 1,
+  "exemplo": "slug de profissão cujo exemplo aparece na página (opcional)",
+  "modelo": "modelo em que o exemplo aparece (opcional)",
+  "perguntas": [{ "p": "Pergunta?", "r": "Resposta com pelo menos 60 caracteres." }],
+  "fontes": [{ "titulo": "Lei nº ...", "url": "https://...", "consultadoEm": "AAAA-MM-DD" }]
+}
+---
+## Primeiro subtítulo
+Texto...
+```
+
+Guias e situações precisam de pelo menos 450 palavras e 3 subtítulos `##`. O Markdown aceito é pequeno de propósito: `##` e `###`, parágrafos, listas com `-` ou `1.`, citação com `>`, tabelas, `**negrito**`, `*itálico*`, `[texto](destino)` e os blocos `:::exemplo Título`, `:::bom`, `:::ruim` e `:::nota`, fechados por `:::`. Links internos são escritos a partir da raiz (`/guias/foto-no-curriculo/`); o build acrescenta o basePath. Links externos só com `http(s)://`. HTML dentro do Markdown é mostrado como texto.
+
+### Modelos de currículo
+
+Os 6 modelos são definidos em três lugares: a lista `MODELOS` em `src/js/modelo.js`, a montagem em `src/js/render.js` e o visual em `src/css/curriculo.css`. O texto de cada um nas páginas está em `conteudo/modelos.json`. Regras que mantêm o PDF legível por sistemas de triagem: o texto fica na ordem de leitura no HTML, sem `position`, `transform` ou texto em imagem, e o espaçamento entre letras dos títulos não passa de 0,08em (acima disso o leitor de PDF separa as letras).
+
+## Segurança e privacidade
+
+- **Sem backend**: nenhum dado digitado sai do aparelho. Com a configuração padrão, o site não faz nenhuma requisição a terceiros (o `npm run e2e` falha se fizer).
+- **CSP restritiva** em todas as páginas, por `<meta>`: `default-src 'self'`, sem script nem estilo embutidos, `object-src 'none'`. Os domínios do Google só entram quando `adsenseClient` ou `ga4Id` estão preenchidos. Regra para quem for mexer no código: nada de `<script>` ou `style=""` no HTML, nada de `onclick=""`; JavaScript só em arquivo.
+- **Dados não confiáveis**: o que vem do localStorage, de arquivo `.json` importado ou de parâmetro de URL é validado (tipo, tamanho, lista de valores permitidos) antes de usar, e todo texto passa pelo escapador único `esc()` de `src/js/render.js` antes de virar HTML.
+- **Origem compartilhada no GitHub Pages**: em `usuario.github.io/<repo>`, todos os sites da mesma conta dividem o mesmo localStorage. Por isso todas as chaves usam o prefixo `curriculo-pronto:`, o "apagar" remove só essas chaves e o site não registra service worker. Domínio próprio elimina essa limitação.
+- **Consentimento**: com anúncios ou estatísticas ligados, nada do Google carrega antes do aceite (Consent Mode v2, tudo negado por padrão); a escolha pode ser mudada no link "Preferências de privacidade" do rodapé.
+- **Para relatar um problema de segurança**: use o e-mail de contato do site (com `emailContato` preenchido, ele também aparece em `/.well-known/security.txt`).
+
+## Manutenção
+
+- **Leis e regras citadas**: as páginas com base legal trazem a lista de fontes e a data da consulta (30/12/2026). Revise ao menos uma vez por ano e sempre que houver mudança. Pendência conhecida: o Estatuto do Aprendiz (PL 6.461/2019) aguardava sanção nessa data; quando virar lei, atualize `conteudo/situacoes/curriculo-para-jovem-aprendiz.md` e `conteudo/profissoes/jovem-aprendiz.json`. Detalhes em NOTAS.md.
+- **Datas**: ao revisar um texto, atualize `atualizadoEm`. As datas do sitemap vêm daí.
+- **Dependências**: o Dependabot abre atualizações semanais da dependência de testes e das actions. `npm audit` roda no workflow e barra vulnerabilidade alta ou crítica.
+- **Antes de publicar qualquer mudança**: `npm test && npm run build && npm run check && npm run e2e`.
+- **Novas profissões**: siga "Conteúdo: como ampliar". O site aguenta centenas de arquivos sem mudança no código.
+
+## Licença e autoria
+
+Conteúdo e código próprios do projeto. Os textos são assinados por "Equipe Currículo Pronto". Pessoas e empresas dos exemplos são fictícias.
