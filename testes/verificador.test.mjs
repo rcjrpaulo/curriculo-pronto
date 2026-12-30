@@ -52,7 +52,8 @@ test('documentos e estado civil no currículo', () => {
 });
 
 test('objetivo e resumo', () => {
-  assert.ok(ids(com((c) => (c.objetivo = ''))).includes('objetivo-faltando'));
+  assert.ok(ids(com((c) => Object.assign(c, { objetivo: '' }) && (c.pessoal.cargo = ''))).includes('objetivo-faltando'));
+  assert.equal(ids(com((c) => (c.objetivo = ''))).includes('objetivo-faltando'), false, 'o cargo abaixo do nome já diz a vaga');
   assert.ok(ids(com((c) => (c.objetivo = 'Busco uma oportunidade em uma empresa sólida onde eu possa crescer profissionalmente.'))).includes('objetivo-generico'));
   assert.ok(ids(com((c) => (c.objetivo = 'Vendedor em loja de calçados. '.repeat(20)))).includes('objetivo-longo'));
   assert.ok(ids(com((c) => (c.resumo = 'Vendedor com experiência em lojas de rua e de shopping. '.repeat(30)))).includes('resumo-longo'));

@@ -187,8 +187,6 @@ export function validarConjuntoDeProfissoes(profissoes) {
   for (const prof of profissoes) {
     if (intros.has(prof.intro)) erros.push(`${prof.slug}: intro igual à de ${intros.get(prof.intro)}`);
     intros.set(prof.intro, prof.slug);
-    const nomes = new Map();
-    void nomes;
   }
   const nomesExemplo = new Map();
   for (const prof of profissoes) {

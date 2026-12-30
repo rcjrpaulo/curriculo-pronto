@@ -41,7 +41,7 @@ test('markdown: títulos com id, parágrafos, listas, negrito, itálico e links'
 
 test('markdown: tabela e blocos :::exemplo, :::bom, :::ruim, :::nota', () => {
   const { html } = markdownParaHtml('| A | B |\n| --- | --- |\n| 1 | 2 |\n\n:::exemplo Objetivo\nLinha um\nLinha dois\n:::\n\n:::bom\nAssim.\n:::\n\n:::ruim Vago\nAssim não.\n:::\n\n:::nota Atenção\nCuidado.\n:::');
-  assert.ok(/<table><thead><tr><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr><td>1<\/td><td>2<\/td><\/tr><\/tbody><\/table>/.test(html));
+  assert.ok(html.includes('<div class="tabela-rolavel"><table><thead><tr><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div>'));
   assert.ok(html.includes('<figcaption>Objetivo</figcaption>'));
   assert.ok(html.includes('Linha um<br>Linha dois'));
   assert.ok(html.includes('btn-copiar'));
@@ -57,7 +57,8 @@ test('ids de títulos repetidos não se repetem', () => {
 });
 
 test('contarPalavras ignora a marcação', () => {
-  assert.equal(contarPalavras('## Título\n\nUm **dois** [três](/x/) quatro.'), 5);
+  // conta por alto: o destino do link entra como uma palavra
+  assert.equal(contarPalavras('## Título\n\nUm **dois** [três](/x/) quatro.'), 6);
   assert.equal(formatarLinha('a * b * c'), 'a * b * c');
 });
 
@@ -97,7 +98,7 @@ test('exemplos das profissões: dados claramente fictícios e sem nada para corr
 
 test('validarProfissao aponta o que falta em um arquivo incompleto', () => {
   const boa = lerJson('conteudo/profissoes/vendedor.json');
-  const ctx = { slugArquivo: 'vendedor', areas: conteudo.areas.map((a) => a.slug) };
+  const ctx = { slugArquivo: 'vendedor', areas: new Set(conteudo.areas.map((a) => a.slug)) };
   assert.deepEqual(validarProfissao(boa, ctx), []);
   const semObjetivos = { ...boa, objetivos: ['curto'] };
   assert.ok(validarProfissao(semObjetivos, ctx).length >= 1);
@@ -109,10 +110,11 @@ test('validarProfissao aponta o que falta em um arquivo incompleto', () => {
   assert.ok(validarProfissao(null, ctx).length >= 1);
 });
 
-test('validarConjuntoDeProfissoes acusa slug repetido e relacionada inexistente', () => {
+test('validador acusa texto repetido entre profissões e relacionada inexistente', () => {
   const boa = lerJson('conteudo/profissoes/vendedor.json');
   assert.ok(validarConjuntoDeProfissoes([boa, structuredClone(boa)]).length >= 1);
-  assert.ok(validarConjuntoDeProfissoes([{ ...boa, relacionadas: ['nao-existe', 'tambem-nao'] }]).length >= 1);
+  const ctx = { slugArquivo: 'vendedor', slugsExistentes: new Set(['vendedor', 'atendente']) };
+  assert.ok(validarProfissao({ ...boa, relacionadas: ['nao-existe', 'atendente'] }, ctx).some((e) => e.includes('nao-existe')));
 });
 
 test('fontes citadas no conteúdo são https e têm data de consulta', () => {

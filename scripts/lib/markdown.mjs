@@ -34,7 +34,8 @@ export function formatarLinha(texto, resolverLink = (u) => u) {
     return externo ? `<a href="${href}" rel="noopener noreferrer external">${rotulo}</a>` : `<a href="${href}">${rotulo}</a>`;
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  s = s.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
+  // itálico: *texto*, sem espaço logo depois do primeiro asterisco nem antes do último
+  s = s.replace(/(^|[\s(])\*([^*\s](?:[^*\n]*[^*\s])?)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
   return s;
 }
 

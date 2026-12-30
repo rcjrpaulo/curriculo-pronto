@@ -28,6 +28,8 @@ const OBJETIVOS_GENERICOS = [
   /oportunidade de (trabalho|emprego)\.?$/i,
   /colocar em pr[aá]tica (os )?meus conhecimentos/i,
   /crescimento pessoal e profissional/i,
+  /empresa s[oó]lida/i,
+  /onde (eu )?possa (crescer|me desenvolver)/i,
   /contribuir para o crescimento da empresa/i,
   /^(a|à) disposi[cç][aã]o da empresa\.?$/i,
 ];
