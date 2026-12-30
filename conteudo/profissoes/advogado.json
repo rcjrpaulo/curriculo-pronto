@@ -1,0 +1,198 @@
+{
+  "slug": "advogado",
+  "profissao": "Advogado",
+  "sinonimos": ["advogada", "advogado júnior", "advogado pleno", "advogado trabalhista", "advogado cível"],
+  "area": "financeiro-e-juridico",
+  "descricao": "Exemplo de currículo de advogado com OAB em destaque, objetivos por área do direito, resultados que respeitam o sigilo profissional e erros comuns.",
+  "intro": "Sócio de escritório e gerente jurídico leem currículo depressa e com olhar de revisor. Procuram primeiro a inscrição na OAB e a seccional, a área de atuação (cível, trabalhista, tributário, contratos, família, criminal) e se a sua prática é contenciosa ou consultiva. Em seguida, o tipo de casa em que você trabalhou, porque contencioso de massa, banca especializada e departamento jurídico de empresa formam advogados diferentes. Números ajudam mais do que parece: carteira de processos, audiências por mês, contratos revisados. E a redação do próprio currículo vale como amostra de peça.",
+  "recrutador": [
+    "Número de inscrição na OAB e seccional, logo no cabeçalho. Inscrição suplementar em outros estados também conta.",
+    "Área de atuação e se a experiência é em contencioso, em consultivo ou nos dois.",
+    "Onde você atuou: contencioso de massa, escritório especializado, advocacia própria ou jurídico interno de empresa.",
+    "Volume e autonomia: tamanho da carteira, audiências e sustentações que fez sozinho, peças que redigia sem revisão.",
+    "Sistemas e rotina: processo eletrônico (PJe, e-SAJ, Projudi, eproc), software de gestão de processos e controle de prazos.",
+    "Pós-graduação, idiomas e publicações, que pesam mais em áreas como tributário, societário e contratos internacionais.",
+    "Qualidade da escrita. Erro de português ou texto prolixo no currículo conta contra."
+  ],
+  "objetivos": [
+    "Advogada trabalhista em escritório com atuação para empresas, com 5 anos de experiência em contencioso, audiências e cálculos de liquidação.",
+    "Advogado cível com foco em direito do consumidor e responsabilidade civil, com carteira de 400 processos e prática em audiências de conciliação e de instrução.",
+    "Advogado júnior recém-inscrito na OAB, com 2 anos de estágio em contencioso cível, em busca de posição em escritório de médio porte.",
+    "Advogada de contratos em departamento jurídico de empresa, com experiência em contratos comerciais e de tecnologia e em adequação à LGPD.",
+    "Advogado tributarista com atuação consultiva e em contencioso administrativo, pós-graduado em Direito Tributário."
+  ],
+  "resumos": [
+    "Advogada inscrita na OAB desde 2019, com 7 anos de atuação em direito do trabalho pelo lado das empresas. Conduzo carteira de cerca de 250 processos, da defesa ao cumprimento de sentença, e faço em média 12 audiências por mês. Além do contencioso, presto consultoria preventiva a áreas de RH sobre jornada, terceirização e desligamentos. Pós-graduada em Direito e Processo do Trabalho.",
+    "Advogado aprovado no Exame de Ordem em 2026, com inscrição recente na OAB. Durante a graduação estagiei por dois anos em escritório cível, onde redigi petições iniciais, contestações e recursos sob supervisão, acompanhei audiências e fiz o controle de prazos de cerca de 150 processos. Procuro vaga de advogado júnior em contencioso cível ou de consumo."
+  ],
+  "habilidadesTecnicas": [
+    "Redação de petições, contestações e recursos",
+    "Audiências de conciliação e de instrução",
+    "Sustentação oral",
+    "Elaboração e revisão de contratos",
+    "Pareceres e consultoria preventiva",
+    "Processo eletrônico (PJe, e-SAJ, eproc)",
+    "Controle de prazos e gestão de carteira",
+    "Negociação e acordos",
+    "Pesquisa de jurisprudência",
+    "Cálculos de liquidação trabalhista",
+    "Adequação à LGPD",
+    "Auditoria jurídica (due diligence)",
+    "Relatórios de contingência para clientes"
+  ],
+  "habilidadesComportamentais": [
+    "Escrita clara e objetiva",
+    "Rigor com prazos",
+    "Sigilo profissional",
+    "Argumentação oral",
+    "Raciocínio estratégico",
+    "Postura em audiência",
+    "Franqueza com o cliente sobre riscos"
+  ],
+  "verbos": [
+    "Redigi",
+    "Atuei",
+    "Conduzi",
+    "Negociei",
+    "Sustentei",
+    "Revisei",
+    "Elaborei",
+    "Assessorei",
+    "Recorri",
+    "Obtive",
+    "Padronizei",
+    "Estruturei",
+    "Despachei"
+  ],
+  "realizacoes": [
+    "Conduzi carteira de cerca de 250 processos trabalhistas sem perda de prazo em 4 anos.",
+    "Realizei em média 12 audiências por mês, entre iniciais, instruções e conciliações.",
+    "Fechei acordos em aproximadamente 40% dos processos com risco provável, reduzindo o valor provisionado pelo cliente.",
+    "Revisei cerca de 30 contratos comerciais por mês, com prazo médio de devolução de 2 dias úteis.",
+    "Obtive a reforma da sentença em 9 de 20 recursos ordinários interpostos em 2025.",
+    "Estruturei o relatório mensal de contingências usado pela diretoria financeira de um cliente com 600 funcionários.",
+    "Padronizei 14 modelos de contrato do departamento jurídico, encurtando o tempo de resposta às áreas internas."
+  ],
+  "erros": [
+    "Omitir o número da OAB ou deixá-lo no fim. Em seleção jurídica, é a primeira conferência.",
+    "Dizer que atua em \"todas as áreas do direito\". Escritórios contratam por especialidade e leem isso como falta de foco.",
+    "Citar nomes de clientes ou detalhes de casos. O sigilo profissional vale também para o currículo; fale de volume, área e tipo de resultado.",
+    "Escrever em juridiquês, com latim e frases de cinco linhas. Quem lê quer ver que você sabe ser direto.",
+    "Inflar a autonomia, dizendo que conduzia audiências ou sustentações que apenas acompanhava. A entrevista técnica expõe.",
+    "Ultrapassar duas páginas listando cada congresso e palestra assistida desde a faculdade."
+  ],
+  "perguntas": [
+    {
+      "p": "Como colocar a OAB no currículo?",
+      "r": "No cabeçalho, ao lado do nome ou logo abaixo, com a seccional e o número. Se tiver inscrição suplementar em outro estado, cite também. O exercício da advocacia e o título de advogado são privativos de quem está inscrito na OAB, então a vaga de advogado sempre confere esse dado."
+    },
+    {
+      "p": "Passei no Exame de Ordem mas ainda não tenho a carteira. O que escrevo?",
+      "r": "Escreva exatamente a situação: \"Aprovado no Exame de Ordem, inscrição na OAB em andamento\". Não use o título de advogado nem um número que ainda não existe. Enquanto isso, você pode se candidatar informando a previsão, e há escritórios que contratam como assistente jurídico até a inscrição sair."
+    },
+    {
+      "p": "Posso citar casos em que atuei?",
+      "r": "Pode descrever sem identificar: área, tipo de ação, sua função e o resultado em termos gerais, como \"defesa em ações de responsabilidade civil médica, com improcedência em primeira instância\". Nome de cliente, número de processo e valores ficam de fora."
+    },
+    {
+      "p": "Currículo de advogado pode ter mais de uma página?",
+      "r": "Pode ter duas quando há experiência, pós-graduação e publicações relevantes para a vaga. Para advogado júnior, uma página basta. Corte eventos assistidos, cursos de poucas horas e a lista de disciplinas da faculdade."
+    }
+  ],
+  "relacionadas": ["estagiario-de-direito", "contador", "analista-de-rh", "assistente-financeiro"],
+  "fontes": [
+    {
+      "titulo": "Lei nº 8.906/1994 (Estatuto da Advocacia e da OAB), arts. 3º e 8º",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8906.htm",
+      "consultadoEm": "2026-12-30"
+    }
+  ],
+  "exemplo": {
+    "modelo": "executivo",
+    "cor": "#7a2e3b",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Helena Castanho Vidal",
+        "cargo": "Advogada trabalhista | OAB/RS 00.000 (número fictício)",
+        "telefone": "(51) 90000-0000",
+        "email": "helena.vidal@exemplo.com",
+        "cidade": "Porto Alegre, RS",
+        "linkedin": "linkedin.com/in/helena-vidal-exemplo",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Advogada trabalhista em escritório com atuação para empresas ou em departamento jurídico, com foco em contencioso e consultoria preventiva.",
+      "resumo": "Advogada inscrita na OAB desde 2019, com 7 anos de atuação em direito do trabalho pelo lado das empresas. Conduzo carteira de cerca de 250 processos e faço em média 12 audiências por mês, além de consultoria preventiva para áreas de RH.",
+      "experiencias": [
+        {
+          "cargo": "Advogada trabalhista",
+          "empresa": "Brandão Linhares Advogados (empresa fictícia)",
+          "local": "Porto Alegre, RS",
+          "inicio": "04/2022",
+          "fim": "",
+          "atual": true,
+          "descricao": "Carteira de cerca de 250 processos, da defesa ao cumprimento de sentença, sem perda de prazo\nMédia de 12 audiências por mês, entre iniciais, instruções e conciliações\nAcordos em aproximadamente 40% dos processos com risco provável\nRelatório mensal de contingências para cliente com 600 funcionários"
+        },
+        {
+          "cargo": "Advogada júnior",
+          "empresa": "Souto Pacheco Advocacia (empresa fictícia)",
+          "local": "Canoas, RS",
+          "inicio": "08/2019",
+          "fim": "03/2022",
+          "atual": false,
+          "descricao": "Redação de contestações, recursos ordinários e contrarrazões em contencioso de volume\nAudiências iniciais e de instrução em varas da região metropolitana\nAtendimento a prepostos e preparação de testemunhas"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Pós-graduação em Direito e Processo do Trabalho",
+          "instituicao": "Escola Superior Jurídica do Sul (fictícia)",
+          "inicio": "2020",
+          "fim": "2021",
+          "situacao": "Concluído",
+          "detalhe": ""
+        },
+        {
+          "curso": "Bacharelado em Direito",
+          "instituicao": "Universidade do Vale do Guaíba (fictícia)",
+          "inicio": "2014",
+          "fim": "2018",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "LGPD nas Relações de Trabalho",
+          "instituicao": "Curso de atualização on-line",
+          "ano": "2024",
+          "carga": "12h"
+        },
+        {
+          "nome": "Cálculos Trabalhistas na Prática",
+          "instituicao": "Curso de atualização on-line",
+          "ano": "2023",
+          "carga": "30h"
+        }
+      ],
+      "idiomas": [
+        {
+          "idioma": "Inglês",
+          "nivel": "Intermediário"
+        }
+      ],
+      "habilidades": [
+        "Contencioso trabalhista",
+        "Audiências e instrução",
+        "Recursos ordinários e de revista",
+        "Consultoria preventiva",
+        "Negociação de acordos",
+        "Cálculos de liquidação",
+        "Processo eletrônico (PJe e eproc)",
+        "Controle de prazos",
+        "Relatórios de contingência"
+      ],
+      "adicionais": "Inscrição ativa na OAB/RS desde 2019\nDisponibilidade para audiências presenciais na região metropolitana"
+    }
+  }
+}

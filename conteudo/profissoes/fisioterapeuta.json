@@ -1,0 +1,187 @@
+{
+  "slug": "fisioterapeuta",
+  "profissao": "Fisioterapeuta",
+  "sinonimos": ["fisioterapeuta hospitalar", "fisioterapeuta respiratório", "fisioterapeuta ortopédico", "fisioterapeuta domiciliar", "instrutor de pilates"],
+  "area": "saude",
+  "descricao": "Currículo de fisioterapeuta com exemplo, objetivos por especialidade, onde informar o CREFITO e como mostrar volume de atendimentos e formações.",
+  "intro": "Clínicas e hospitais contratam fisioterapeuta pela especialidade. Antes de qualquer outra coisa, o recrutador procura a área em que você atende (ortopedia, respiratória e UTI, neurofuncional, pélvica, esportiva, pilates), a formação que sustenta essa área e o CREFITO ativo. Depois vem a rotina: quantos pacientes por dia, se o atendimento era individual ou em grupo, em clínica, hospital ou domicílio, com convênio ou particular. Método e técnica contam quando vêm com certificado e com prática. Uma lista de vinte cursos de fim de semana sem experiência correspondente pesa contra.",
+  "recrutador": [
+    "Registro ativo no CREFITO da região, informado no topo do currículo.",
+    "Especialidade e público: traumato-ortopedia, respiratória, terapia intensiva, neurologia adulto ou infantil, gerontologia, saúde da mulher.",
+    "Local de prática: clínica de convênio, consultório particular, hospital, UTI, home care, clube, estúdio de pilates.",
+    "Volume e formato: atendimentos por dia, tempo de sessão, atendimento individual ou simultâneo.",
+    "Formação complementar com carga horária de verdade: residência, especialização, formação completa em pilates, RPG, terapia manual, ventilação mecânica.",
+    "Resultados e vínculo: adesão ao tratamento, pacientes que voltam ou indicam, tempo de permanência na clínica.",
+    "Disponibilidade: plantões de 6 ou 12 horas em hospital, horários de pico na clínica (cedo e à noite), carro para atendimento domiciliar."
+  ],
+  "objetivos": [
+    "Fisioterapeuta em UTI adulto, especialista em terapia intensiva, com experiência em ventilação mecânica, desmame e mobilização precoce, disponível para plantões de 12 horas.",
+    "Fisioterapeuta traumato-ortopédico em clínica, com formação em terapia manual e experiência em reabilitação de pós-operatório de joelho e ombro.",
+    "Fisioterapeuta recém-formado, com CREFITO ativo e estágios em ortopedia, neurologia e hospitalar, em busca da primeira oportunidade em clínica ou hospital.",
+    "Fisioterapeuta com formação completa em pilates para atendimento em estúdio, turmas de até 3 alunos, com disponibilidade nos horários da manhã cedo e da noite.",
+    "Fisioterapeuta domiciliar para atendimento de idosos e pacientes neurológicos, com veículo próprio e agenda na zona sul."
+  ],
+  "resumos": [
+    "Fisioterapeuta com 7 anos de experiência, especialista em traumato-ortopedia e com formação em terapia manual. Atende cerca de 14 pacientes por dia em clínica de reabilitação, em sessões individuais de 50 minutos, com foco em pós-operatório de joelho, ombro e coluna. Criou o protocolo de reabilitação de ligamento cruzado anterior da clínica, usado hoje pelos 6 fisioterapeutas da equipe. Mantém agenda cheia, com a maior parte dos novos pacientes vinda de indicação.",
+    "Fisioterapeuta formado em 2026, com CREFITO ativo. Nos estágios supervisionados atendi em ambulatório de ortopedia, em enfermaria e UTI de hospital universitário e em centro de reabilitação neurológica infantil. Fui monitor de cinesioterapia e apresentei trabalho sobre mobilização precoce em congresso estudantil. Estou cursando formação em pilates e busco vaga em clínica ou hospital, com horários flexíveis."
+  ],
+  "habilidadesTecnicas": [
+    "Avaliação cinético-funcional",
+    "Cinesioterapia",
+    "Terapia manual",
+    "Reabilitação pós-operatória",
+    "Fisioterapia respiratória",
+    "Ventilação mecânica e desmame",
+    "Mobilização precoce em UTI",
+    "Reabilitação neurofuncional",
+    "Eletrotermofototerapia",
+    "Pilates clínico",
+    "Prescrição de exercícios domiciliares",
+    "Registro de evolução em prontuário",
+    "Treino de marcha e equilíbrio",
+    "Bandagens funcionais"
+  ],
+  "habilidadesComportamentais": [
+    "Paciência com evolução lenta",
+    "Capacidade de motivar o paciente",
+    "Explicação simples do tratamento",
+    "Observação atenta do movimento",
+    "Pontualidade com a agenda",
+    "Diálogo com médicos e equipe",
+    "Respeito aos limites e à dor do paciente"
+  ],
+  "verbos": [
+    "Atendi",
+    "Avaliei",
+    "Reabilitei",
+    "Elaborei",
+    "Apliquei",
+    "Conduzi",
+    "Orientei",
+    "Acompanhei",
+    "Implantei",
+    "Reduzi",
+    "Ministrei",
+    "Registrei"
+  ],
+  "realizacoes": [
+    "Atendi cerca de 14 pacientes por dia em sessões individuais de 50 minutos, com taxa de falta abaixo de 8%.",
+    "Elaborei o protocolo de reabilitação de ligamento cruzado anterior adotado pelos 6 fisioterapeutas da clínica.",
+    "Participei da implantação da mobilização precoce em UTI de 10 leitos, que reduziu o tempo médio de ventilação mecânica em cerca de um dia.",
+    "Conduzi 12 turmas semanais de pilates com até 3 alunos, mantendo permanência média de 14 meses por aluno.",
+    "Acompanhei 25 pacientes em atendimento domiciliar por mês, a maioria idosos em recuperação de fratura de fêmur.",
+    "Ministrei 4 treinamentos para a equipe de enfermagem sobre posicionamento no leito e prevenção de queda."
+  ],
+  "erros": [
+    "Não dizer a especialidade. \"Fisioterapeuta generalista\" raramente é o que a clínica procura.",
+    "Empilhar cursos curtos sem relação com a vaga. Três formações sólidas na área pretendida valem mais do que vinte certificados.",
+    "Chamar de especialização um curso livre de fim de semana. Use o nome correto: formação, curso de extensão, pós-graduação ou residência.",
+    "Deixar o CREFITO de fora ou não indicar a região do conselho ao lado do número.",
+    "Não informar o formato de atendimento. Quem só atendeu individualmente precisa dizer isso antes de entrar em clínica com atendimento simultâneo.",
+    "Usar depoimentos ou casos de pacientes identificáveis para provar resultado."
+  ],
+  "perguntas": [
+    {
+      "p": "Como informar o CREFITO e as especializações?",
+      "r": "O CREFITO vai abaixo do nome, com a região e o número de registro, porque o exercício da profissão depende do registro no Conselho Regional de Fisioterapia e Terapia Ocupacional. Na formação, separe graduação, pós-graduação e residência. Formações em métodos (pilates, RPG, terapia manual) entram em cursos, com instituição, ano e carga horária. Só use o título de especialista se você de fato o tiver."
+    },
+    {
+      "p": "Recém-formado deve escolher uma área ou se apresentar como generalista?",
+      "r": "Escolha uma ou duas áreas para cada candidatura e monte o currículo em torno delas, destacando o estágio correspondente. Isso não impede você de ter outra versão para outra área. O recrutador de um hospital quer ver respiratória e UTI no topo; o de uma clínica ortopédica, ambulatório e terapia manual."
+    },
+    {
+      "p": "Atendo como autônomo em domicílio. Como registrar isso?",
+      "r": "Como experiência, com o cargo \"Fisioterapeuta autônomo (atendimento domiciliar)\", o período e a cidade. Descreva o perfil dos pacientes, a quantidade média atendida por mês e de onde vinham as indicações (médicos, hospitais, outros pacientes). Não cite nomes de pacientes."
+    }
+  ],
+  "relacionadas": ["enfermeiro", "tecnico-de-enfermagem", "nutricionista", "cuidador-de-idosos"],
+  "fontes": [
+    {
+      "titulo": "Lei nº 6.316/1975, que cria os Conselhos Federal e Regionais de Fisioterapia e Terapia Ocupacional (art. 12)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/1970-1979/l6316.htm",
+      "consultadoEm": "2026-12-30"
+    }
+  ],
+  "exemplo": {
+    "modelo": "criativo",
+    "cor": "#4b3f8f",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Otávio Mendes Brandão",
+        "cargo": "Fisioterapeuta | CREFITO-4 000000-F (número fictício)",
+        "telefone": "(34) 90000-0000",
+        "email": "otavio.brandao@exemplo.com",
+        "cidade": "Uberlândia, MG (Santa Mônica)",
+        "linkedin": "",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Fisioterapeuta traumato-ortopédico em clínica de reabilitação ou clube esportivo, com atendimento individual.",
+      "resumo": "Fisioterapeuta com 7 anos de experiência, especialista em traumato-ortopedia e com formação em terapia manual. Atende cerca de 14 pacientes por dia em sessões individuais, com foco em pós-operatório de joelho, ombro e coluna. Autor do protocolo de reabilitação de ligamento cruzado anterior da clínica.",
+      "experiencias": [
+        {
+          "cargo": "Fisioterapeuta",
+          "empresa": "Clínica Movimento Triângulo (empresa fictícia)",
+          "local": "Uberlândia, MG",
+          "inicio": "03/2022",
+          "fim": "",
+          "atual": true,
+          "descricao": "Cerca de 14 atendimentos individuais de 50 minutos por dia, com falta abaixo de 8%\nReabilitação de pós-operatório de joelho, ombro e coluna\nProtocolo de ligamento cruzado anterior adotado pelos 6 fisioterapeutas da equipe\nSupervisão de 2 estagiários de fisioterapia por semestre"
+        },
+        {
+          "cargo": "Fisioterapeuta",
+          "empresa": "Centro de Reabilitação Cerrado Vivo (empresa fictícia)",
+          "local": "Araguari, MG",
+          "inicio": "08/2019",
+          "fim": "02/2022",
+          "atual": false,
+          "descricao": "Atendimento ambulatorial de ortopedia e reumatologia por convênio\n12 turmas semanais de pilates clínico com até 3 alunos\nAvaliação inicial e reavaliação mensal com registro em prontuário"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Especialização em Fisioterapia Traumato-Ortopédica",
+          "instituicao": "Faculdade do Triângulo (fictícia)",
+          "inicio": "2020",
+          "fim": "2021",
+          "situacao": "Concluído",
+          "detalhe": ""
+        },
+        {
+          "curso": "Bacharelado em Fisioterapia",
+          "instituicao": "Universidade do Cerrado Mineiro (fictícia)",
+          "inicio": "2014",
+          "fim": "2018",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Formação em Terapia Manual",
+          "instituicao": "Instituto de formação em fisioterapia",
+          "ano": "2022",
+          "carga": "180h"
+        },
+        {
+          "nome": "Formação Completa em Pilates",
+          "instituicao": "Escola de pilates",
+          "ano": "2019",
+          "carga": "120h"
+        }
+      ],
+      "idiomas": [],
+      "habilidades": [
+        "Avaliação funcional",
+        "Terapia manual",
+        "Reabilitação pós-operatória",
+        "Cinesioterapia",
+        "Pilates clínico",
+        "Bandagens funcionais",
+        "Prescrição de exercícios",
+        "Prontuário eletrônico"
+      ],
+      "adicionais": "CREFITO-4 000000-F (número fictício), registro ativo\nDisponibilidade para os primeiros horários da manhã e para a noite"
+    }
+  }
+}

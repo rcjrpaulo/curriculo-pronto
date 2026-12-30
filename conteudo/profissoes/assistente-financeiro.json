@@ -1,0 +1,179 @@
+{
+  "slug": "assistente-financeiro",
+  "profissao": "Assistente Financeiro",
+  "sinonimos": ["auxiliar financeiro", "assistente de contas a pagar", "assistente de contas a receber", "assistente de tesouraria"],
+  "area": "financeiro-e-juridico",
+  "descricao": "Exemplo de currículo de assistente financeiro com rotinas de contas a pagar, receber e conciliação, objetivos prontos, habilidades e erros comuns.",
+  "intro": "Quem contrata assistente financeiro lê o currículo procurando a rotina exata que precisa cobrir: contas a pagar, contas a receber, cobrança, conciliação bancária, faturamento ou tesouraria. Em seguida procura o volume (quantos títulos por mês, quantas contas bancárias) e as ferramentas, que quase sempre são um ERP e Excel. Como o cargo dá acesso a banco e a pagamentos, estabilidade nos empregos anteriores e cuidado com detalhes contam muito. Um currículo financeiro com data errada ou com número que não fecha entre o resumo e a experiência se elimina sozinho.",
+  "recrutador": [
+    "Rotina principal: contas a pagar, contas a receber, cobrança, conciliação, faturamento ou fluxo de caixa.",
+    "Volume e porte: títulos por mês, número de contas bancárias conciliadas, quantidade de clientes ou de fornecedores.",
+    "ERP utilizado e nível de Excel, com as funções que você usa de verdade.",
+    "Participação no fechamento mensal e relacionamento com a contabilidade e com a auditoria.",
+    "Noções fiscais ligadas ao pagamento: retenções na nota de serviço, conferência de impostos e de dados bancários.",
+    "Formação em curso ou concluída em Administração, Ciências Contábeis, Gestão Financeira ou técnico na área."
+  ],
+  "objetivos": [
+    "Assistente financeiro em contas a pagar, com 4 anos de experiência em programação de pagamentos, conferência de retenções e conciliação bancária.",
+    "Assistente de contas a receber e cobrança, com experiência em carteira de 800 clientes, emissão de boletos e redução de inadimplência.",
+    "Assistente financeiro generalista em empresa de pequeno ou médio porte, cuidando de pagamentos, recebimentos, fluxo de caixa e envio de documentos à contabilidade.",
+    "Primeira oportunidade como assistente financeiro, após 2 anos como auxiliar administrativo com rotinas de lançamento de notas e conciliação. Cursando Ciências Contábeis.",
+    "Assistente de tesouraria, com vivência em fluxo de caixa diário, aplicações de curto prazo e relacionamento com gerentes de banco."
+  ],
+  "resumos": [
+    "Assistente financeiro com 5 anos de experiência em indústria e em empresa de serviços. Respondo pela programação de cerca de 900 pagamentos por mês, com conferência de notas, retenções e dados bancários, e pela conciliação diária de 6 contas. Participo do fechamento mensal, que hoje entrego à contabilidade no terceiro dia útil. Uso ERP e Excel com PROCX, tabela dinâmica e Power Query.",
+    "Auxiliar administrativa há 2 anos em escritório de engenharia, onde assumi aos poucos as rotinas financeiras: lançamento de notas, controle de vencimentos, emissão de boletos e conciliação de 2 contas. Curso o quarto semestre de Ciências Contábeis e procuro uma vaga de assistente financeiro para me dedicar só à área."
+  ],
+  "habilidadesTecnicas": [
+    "Contas a pagar e programação de pagamentos",
+    "Contas a receber e cobrança",
+    "Conciliação bancária",
+    "Fluxo de caixa",
+    "Emissão de boletos e notas fiscais",
+    "Conferência de retenções (ISS, IRRF, INSS)",
+    "Arquivos de remessa e retorno bancário",
+    "ERP financeiro",
+    "Excel (PROCX, tabela dinâmica, Power Query)",
+    "Fechamento mensal",
+    "Relatórios de inadimplência por faixa de atraso",
+    "Cadastro de fornecedores e clientes",
+    "Reembolso de despesas e adiantamentos"
+  ],
+  "habilidadesComportamentais": [
+    "Exatidão",
+    "Sigilo com dados financeiros",
+    "Organização por prazos",
+    "Firmeza educada na cobrança",
+    "Desconfiança saudável com dado bancário alterado",
+    "Comunicação clara com outras áreas",
+    "Constância no fechamento"
+  ],
+  "verbos": [
+    "Programei",
+    "Conciliei",
+    "Lancei",
+    "Conferi",
+    "Cobrei",
+    "Negociei",
+    "Emiti",
+    "Reduzi",
+    "Antecipei",
+    "Automatizei",
+    "Apurei",
+    "Bloqueei",
+    "Elaborei"
+  ],
+  "realizacoes": [
+    "Programei cerca de 900 pagamentos por mês sem registro de pagamento em duplicidade nos últimos 2 anos.",
+    "Reduzi a inadimplência acima de 30 dias de 7,5% para 4,8% com régua de cobrança por e-mail e telefone.",
+    "Antecipei a entrega do fechamento financeiro à contabilidade do sétimo para o terceiro dia útil.",
+    "Automatizei a conciliação de 6 contas com Power Query, cortando o trabalho diário de 2 horas para 30 minutos.",
+    "Bloqueei 3 tentativas de fraude por boleto adulterado ao conferir beneficiário e dados bancários antes do pagamento.",
+    "Negociei prazo com 12 fornecedores recorrentes, alongando o prazo médio de pagamento em 9 dias."
+  ],
+  "erros": [
+    "Escrever \"rotinas financeiras\" sem especificar se era contas a pagar, receber, conciliação ou tudo junto.",
+    "Não informar volume nem porte. Controlar 50 títulos por mês e controlar 2 mil exigem métodos diferentes.",
+    "Citar \"Excel avançado\" e travar no teste. Liste as funções e, se for o caso, o que você automatizou com elas.",
+    "Revelar valores, saldos ou nomes de clientes do empregador anterior. Mostra o contrário do sigilo que a vaga exige.",
+    "Entregar currículo com datas incoerentes ou com números que não batem entre o resumo e as experiências."
+  ],
+  "perguntas": [
+    {
+      "p": "Preciso de faculdade para ser assistente financeiro?",
+      "r": "Depende da empresa. Muitas vagas aceitam ensino médio com experiência ou curso técnico, e outras pedem graduação em andamento em Administração, Ciências Contábeis, Economia ou Gestão Financeira. Leia o anúncio e, se estiver cursando, informe o semestre e a previsão de conclusão."
+    },
+    {
+      "p": "Como passar de auxiliar administrativo para assistente financeiro?",
+      "r": "Reorganize o currículo para que as tarefas financeiras apareçam primeiro: lançamentos, conciliação, controle de vencimentos, cobrança. Diga o volume de cada uma. Somando um curso de Excel e outro de rotinas financeiras, você mostra que a mudança de cargo é continuação do que já fazia."
+    },
+    {
+      "p": "Devo citar o nome do ERP que usei?",
+      "r": "Sim. Recrutadores buscam pelo nome do sistema, e quem já conhece a ferramenta da empresa começa a produzir mais cedo. Se usou um sistema pouco conhecido ou próprio, escreva o nome e, entre parênteses, os módulos em que trabalhava."
+    }
+  ],
+  "relacionadas": ["auxiliar-administrativo", "contador", "analista-de-rh", "estagiario-de-administracao"],
+  "exemplo": {
+    "modelo": "executivo",
+    "cor": "#2b3440",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Diego Hartmann Vieira",
+        "cargo": "Assistente financeiro",
+        "telefone": "(47) 90000-0000",
+        "email": "diego.vieira@exemplo.com",
+        "cidade": "Joinville, SC (Costa e Silva)",
+        "linkedin": "linkedin.com/in/diego-vieira-exemplo",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Assistente financeiro em contas a pagar ou tesouraria, em indústria ou empresa de serviços de médio porte.",
+      "resumo": "Assistente financeiro com 5 anos de experiência. Programo cerca de 900 pagamentos por mês, concilio 6 contas bancárias por dia e participo do fechamento mensal, entregue à contabilidade no terceiro dia útil. Excel com PROCX, tabela dinâmica e Power Query.",
+      "experiencias": [
+        {
+          "cargo": "Assistente financeiro",
+          "empresa": "Metalúrgica Vale Norte (empresa fictícia)",
+          "local": "Joinville, SC",
+          "inicio": "03/2023",
+          "fim": "",
+          "atual": true,
+          "descricao": "Programação de cerca de 900 pagamentos por mês, com conferência de notas e retenções\nConciliação diária de 6 contas bancárias, automatizada com Power Query\nFechamento financeiro entregue à contabilidade no terceiro dia útil\nBloqueio de 3 boletos adulterados antes do pagamento"
+        },
+        {
+          "cargo": "Auxiliar financeiro",
+          "empresa": "Serviços Babitonga (empresa fictícia)",
+          "local": "Joinville, SC",
+          "inicio": "08/2021",
+          "fim": "02/2023",
+          "atual": false,
+          "descricao": "Emissão de boletos e notas de serviço para carteira de 800 clientes\nCobrança por e-mail e telefone, com queda da inadimplência de 7,5% para 4,8%\nLançamento de despesas e controle de reembolsos"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Bacharelado em Ciências Contábeis",
+          "instituicao": "Centro Universitário Norte Catarinense (fictícia)",
+          "inicio": "2024",
+          "fim": "2027",
+          "situacao": "Cursando",
+          "detalhe": "6º semestre concluído, período noturno"
+        },
+        {
+          "curso": "Técnico em Administração",
+          "instituicao": "Escola Técnica Vale do Cachoeira (fictícia)",
+          "inicio": "2019",
+          "fim": "2020",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Excel Avançado com Power Query",
+          "instituicao": "Curso livre on-line",
+          "ano": "2024",
+          "carga": "24h"
+        },
+        {
+          "nome": "Retenções na Fonte em Notas de Serviço",
+          "instituicao": "Curso livre on-line",
+          "ano": "2023",
+          "carga": "8h"
+        }
+      ],
+      "idiomas": [],
+      "habilidades": [
+        "Contas a pagar",
+        "Conciliação bancária",
+        "Contas a receber e cobrança",
+        "Fluxo de caixa",
+        "Conferência de retenções",
+        "ERP financeiro",
+        "Excel (PROCX e Power Query)",
+        "Fechamento mensal",
+        "Remessa e retorno bancário"
+      ],
+      "adicionais": "Disponibilidade para horário comercial, em regime presencial ou híbrido"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "administrativo",
+    "nome": "Administrativo",
+    "nomeCurto": "área administrativa",
+    "intro": "Vagas administrativas pedem organização, domínio de planilhas e boa comunicação escrita. O objetivo deve dizer o setor em que você quer atuar (financeiro, RH, compras, recepção) em vez de apenas \"área administrativa\", porque o recrutador costuma buscar por setor."
+  },
+  {
+    "slug": "vendas-e-atendimento",
+    "nome": "Vendas e atendimento",
+    "nomeCurto": "vendas e atendimento",
+    "intro": "Em comércio e atendimento, o recrutador quer saber duas coisas logo de cara: com que tipo de cliente e de produto você já trabalhou e se bate meta. Um objetivo bom cita o segmento (varejo de moda, supermercado, telefonia, call center) e o seu ponto mais forte."
+  },
+  {
+    "slug": "logistica-e-producao",
+    "nome": "Logística e produção",
+    "nomeCurto": "logística e produção",
+    "intro": "Para vagas de fábrica, estoque e transporte, vale deixar claro no objetivo o tipo de operação (indústria alimentícia, centro de distribuição, entregas urbanas), a disponibilidade de turno e as habilitações que você tem, como CNH e curso de empilhadeira."
+  },
+  {
+    "slug": "saude",
+    "nome": "Saúde",
+    "nomeCurto": "área da saúde",
+    "intro": "Na saúde, o objetivo deve trazer a função, o setor de preferência (UTI, pronto atendimento, atenção básica, clínica, home care) e a disponibilidade de plantão. O registro ativo no conselho profissional aparece logo no topo do currículo, não no objetivo."
+  },
+  {
+    "slug": "educacao-e-cuidado",
+    "nome": "Educação e cuidado",
+    "nomeCurto": "educação e cuidado de pessoas",
+    "intro": "Quem trabalha com ensino ou com cuidado de crianças e idosos é contratado pela confiança que transmite. O objetivo deve dizer a faixa etária ou o segmento em que você atua e, se for o caso, a disponibilidade de horário (folguista, noturno, dormir no emprego)."
+  },
+  {
+    "slug": "alimentacao",
+    "nome": "Alimentação",
+    "nomeCurto": "cozinha, bares e restaurantes",
+    "intro": "Em cozinha e salão, o que pesa é o tipo de casa em que você já trabalhou (restaurante por quilo, à la carte, cozinha industrial, lanchonete) e a disponibilidade para noites, fins de semana e feriados. Diga isso no objetivo e poupe uma ligação do recrutador."
+  },
+  {
+    "slug": "servicos-e-seguranca",
+    "nome": "Serviços e segurança",
+    "nomeCurto": "portaria, limpeza e segurança",
+    "intro": "Vagas de portaria, limpeza e vigilância costumam ser preenchidas por empresas terceirizadas, que filtram por escala e por curso em dia. No objetivo, informe a função, o tipo de posto (condomínio, hospital, shopping, indústria) e a escala que você aceita."
+  },
+  {
+    "slug": "construcao-e-manutencao",
+    "nome": "Construção e manutenção",
+    "nomeCurto": "obras e manutenção",
+    "intro": "Em obras e manutenção, o objetivo precisa mostrar a especialidade (alvenaria, acabamento, instalações prediais, manutenção industrial, mecânica leve ou pesada) e o porte dos serviços que você já fez. Cursos e normas regulamentadoras em dia entram na seção de cursos."
+  },
+  {
+    "slug": "tecnologia-e-comunicacao",
+    "nome": "Tecnologia e comunicação",
+    "nomeCurto": "tecnologia, design e marketing",
+    "intro": "Em tecnologia, design e marketing digital, o objetivo deve ser curto e apontar a especialidade (back-end, front-end, identidade visual, gestão de redes sociais) e o nível (estágio, júnior, pleno). Quem prova o resto é o portfólio, então o link dele precisa estar no topo."
+  },
+  {
+    "slug": "financeiro-e-juridico",
+    "nome": "Financeiro e jurídico",
+    "nomeCurto": "finanças, contabilidade e direito",
+    "intro": "Nas áreas financeira, contábil e jurídica, precisão conta mais do que adjetivo. Um bom objetivo cita a rotina em que você atua (contas a pagar, fiscal, folha, contencioso cível, trabalhista) e o tipo de empresa ou escritório que você procura."
+  },
+  {
+    "slug": "inicio-de-carreira",
+    "nome": "Início de carreira",
+    "nomeCurto": "jovem aprendiz e estágio",
+    "intro": "Sem experiência, o objetivo é a parte mais lida do currículo. Ele deve dizer o programa que você procura (jovem aprendiz, estágio), a área de interesse, o horário em que você estuda e o que você já sabe fazer, mesmo que tenha aprendido na escola ou em curso gratuito."
+  }
+]

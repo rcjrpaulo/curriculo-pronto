@@ -1,0 +1,166 @@
+{
+  "slug": "atendente",
+  "profissao": "Atendente",
+  "sinonimos": ["atendente de lanchonete", "atendente de padaria", "atendente de loja", "balconista", "atendente de balcão"],
+  "area": "vendas-e-atendimento",
+  "descricao": "Currículo de atendente pronto para adaptar a lanchonete, padaria, loja ou balcão, com objetivos, habilidades, exemplo preenchido e erros comuns.",
+  "intro": "\"Atendente\" pode ser balcão de padaria, lanchonete de shopping, loja de conveniência, quiosque ou guichê de serviço. Quem contrata quer saber, antes de tudo, se você aguenta o ritmo do lugar dele: horário de pico, fila, pedido errado, cliente com pressa. Por isso o currículo precisa dizer onde você atendeu, em que turno e com que movimento, e o que fazia além de atender (caixa, montagem de lanches, reposição, limpeza do salão). O segundo filtro é a disponibilidade: a maior parte das vagas é em escala 6x1, com fim de semana e feriado.",
+  "recrutador": [
+    "Tipo de estabelecimento e movimento: lanchonete de shopping, padaria de bairro, loja de conveniência, quiosque, balcão de serviços.",
+    "Disponibilidade para escala 6x1, fins de semana, feriados e para abrir ou fechar a loja.",
+    "Se você opera caixa, maquininha e aplicativo de entrega, além do balcão.",
+    "Tempo em cada emprego. A rotatividade do setor é alta, e quem ficou mais de um ano em um lugar se destaca.",
+    "Distância entre a sua casa e o local. Loja que abre às 6h ou fecha às 23h precisa de quem consiga chegar e voltar.",
+    "Em alimentação, noções de higiene e de manipulação de alimentos."
+  ],
+  "objetivos": [
+    "Atendente de lanchonete ou cafeteria, com 2 anos de experiência em balcão, caixa e montagem de pedidos em horário de pico.",
+    "Atendente de padaria no turno da manhã, com experiência em balcão de pães e frios, fatiamento e atendimento de cerca de 200 clientes por turno.",
+    "Primeira oportunidade como atendente. Moro perto do centro, tenho disponibilidade para escala 6x1 e já atendi público em eventos da igreja e na feira com minha família.",
+    "Atendente de loja de conveniência no turno da noite, com experiência em caixa, reposição e fechamento da loja.",
+    "Atendente em balcão de serviços, como ótica ou assistência técnica, com prática em cadastro de clientes, orçamento e recebimento de pagamentos."
+  ],
+  "resumos": [
+    "Atendente com 3 anos de experiência em lanchonete de shopping e em padaria de bairro. Trabalho bem em horário de pico, quando chego a registrar 70 pedidos por hora entre balcão e aplicativos de entrega. Opero caixa e maquininha, monto lanches e bebidas e faço a abertura da loja. Nos últimos 12 meses não tive falta nem atraso registrados.",
+    "Tenho 19 anos, terminei o ensino médio em 2025 e procuro meu primeiro emprego como atendente. Ajudo minha tia na barraca de pastel da feira aos domingos, onde anoto pedidos, recebo pagamentos e dou troco. Fiz curso gratuito de atendimento ao cliente e de boas práticas na manipulação de alimentos. Posso trabalhar em qualquer turno, inclusive em fins de semana."
+  ],
+  "habilidadesTecnicas": [
+    "Atendimento no balcão",
+    "Registro de pedidos no sistema (PDV)",
+    "Operação de caixa e maquininha",
+    "Pedidos por aplicativo de entrega",
+    "Montagem de lanches e bebidas",
+    "Fatiamento de frios",
+    "Abertura e fechamento de loja",
+    "Reposição de vitrine e geladeiras",
+    "Limpeza e organização do salão",
+    "Boas práticas de manipulação de alimentos",
+    "Conferência de troco e sangria"
+  ],
+  "habilidadesComportamentais": [
+    "Agilidade em horário de pico",
+    "Paciência com fila e reclamação",
+    "Assiduidade",
+    "Boa memória para pedidos",
+    "Cuidado com higiene pessoal",
+    "Disposição para ficar em pé o turno todo",
+    "Cooperação com a equipe da cozinha"
+  ],
+  "verbos": [
+    "Atendi",
+    "Registrei",
+    "Montei",
+    "Preparei",
+    "Operei",
+    "Repus",
+    "Organizei",
+    "Conferi",
+    "Abri",
+    "Fechei",
+    "Sugeri",
+    "Embalei"
+  ],
+  "realizacoes": [
+    "Registrei até 70 pedidos por hora no pico do almoço em lanchonete de praça de alimentação.",
+    "Completei 12 meses sem falta nem atraso, o que me levou a ser escolhida para abrir a loja.",
+    "Aumentei a venda de combos ao oferecer bebida e sobremesa no momento do pedido, cerca de 15 combos a mais por dia.",
+    "Atendi por volta de 200 clientes por turno no balcão de pães e frios de padaria de bairro.",
+    "Reduzi os pedidos devolvidos por erro ao repetir o pedido em voz alta antes de fechar a conta."
+  ],
+  "erros": [
+    "Colocar só \"atendente\" e o nome da empresa, sem dizer o que era o lugar e o que você fazia além do balcão.",
+    "Não informar turno e disponibilidade de fim de semana. Para muita vaga, esse é o único critério de corte.",
+    "Deixar de fora trabalho informal (feira, barraca, bufê, comércio da família). Para atendente, isso é experiência e deve aparecer.",
+    "Listar qualidades como \"comunicativa\" e \"proativa\" no lugar de fatos, como o movimento atendido ou o tempo sem faltas.",
+    "Usar e-mail com apelido ou telefone que não atende. A chamada para entrevista costuma vir por WhatsApp, no mesmo dia."
+  ],
+  "perguntas": [
+    {
+      "p": "O que colocar no currículo de atendente sem experiência?",
+      "r": "Sua escolaridade, a disponibilidade de horário, o bairro onde mora e qualquer situação em que atendeu gente ou lidou com dinheiro: feira, eventos, cantina da escola, vendas por conta própria. Um curso curto de atendimento ou de manipulação de alimentos mostra interesse. Meia página bem preenchida é melhor do que uma inteira com enrolação."
+    },
+    {
+      "p": "Devo fazer um currículo diferente para lanchonete e para loja?",
+      "r": "Vale ajustar o objetivo e a ordem das atividades. Para lanchonete e padaria, destaque pico de movimento, montagem de pedidos e higiene. Para loja, destaque abordagem, caixa, trocas e organização do setor. A base do currículo é a mesma, e a adaptação leva cinco minutos."
+    },
+    {
+      "p": "Posso entregar o currículo de atendente pessoalmente?",
+      "r": "Pode, e em comércio de bairro ainda funciona bem. Vá fora do horário de pico, peça para falar com o gerente e leve o currículo impresso em uma página. Redes maiores costumam receber só pelo site ou por WhatsApp, e nesse caso envie em PDF."
+    }
+  ],
+  "relacionadas": ["vendedor", "operador-de-caixa", "garcom", "auxiliar-de-cozinha", "recepcionista"],
+  "exemplo": {
+    "modelo": "moderno",
+    "cor": "#a4502b",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Jéssica Fontes Baraúna",
+        "cargo": "Atendente de lanchonete",
+        "telefone": "(71) 90000-0000",
+        "email": "jessica.barauna@exemplo.com",
+        "cidade": "Salvador, BA (Brotas)",
+        "linkedin": "",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Atendente de lanchonete ou cafeteria, com disponibilidade para escala 6x1, fins de semana e feriados.",
+      "resumo": "Atendente com 3 anos de experiência em lanchonete de shopping e em padaria de bairro. Registro até 70 pedidos por hora no pico, opero caixa e maquininha e faço a abertura da loja. Doze meses sem falta nem atraso.",
+      "experiencias": [
+        {
+          "cargo": "Atendente",
+          "empresa": "Lanchonete Sabor da Orla (empresa fictícia)",
+          "local": "Salvador, BA",
+          "inicio": "04/2024",
+          "fim": "",
+          "atual": true,
+          "descricao": "Registro de até 70 pedidos por hora no pico do almoço, entre balcão e aplicativos\nOperação de caixa e maquininha, com conferência de troco no fim do turno\nMontagem de lanches e bebidas e reposição da vitrine\nAbertura da loja, depois de 12 meses sem falta nem atraso"
+        },
+        {
+          "cargo": "Balconista",
+          "empresa": "Padaria Pão da Ladeira (empresa fictícia)",
+          "local": "Salvador, BA",
+          "inicio": "01/2023",
+          "fim": "03/2024",
+          "atual": false,
+          "descricao": "Atendimento de cerca de 200 clientes por turno no balcão de pães e frios\nFatiamento, pesagem e embalagem\nLimpeza do balcão e organização das geladeiras"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Ensino Médio completo",
+          "instituicao": "Colégio Estadual Recanto das Palmeiras (fictícia)",
+          "inicio": "",
+          "fim": "2022",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Atendimento ao Cliente",
+          "instituicao": "Curso livre on-line",
+          "ano": "2024",
+          "carga": "10h"
+        },
+        {
+          "nome": "Boas Práticas na Manipulação de Alimentos",
+          "instituicao": "Curso livre on-line",
+          "ano": "2023",
+          "carga": "12h"
+        }
+      ],
+      "idiomas": [],
+      "habilidades": [
+        "Atendimento no balcão",
+        "Registro de pedidos (PDV)",
+        "Caixa e maquininha",
+        "Aplicativos de entrega",
+        "Montagem de lanches",
+        "Fatiamento de frios",
+        "Abertura de loja",
+        "Reposição de vitrine"
+      ],
+      "adicionais": "Disponibilidade para escala 6x1, fins de semana e feriados\nMoro a 15 minutos de ônibus do centro"
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "slug": "garcom",
+  "profissao": "Garçom",
+  "sinonimos": ["garçonete", "atendente de salão", "garçom de eventos", "cumim"],
+  "area": "alimentacao",
+  "descricao": "Currículo de garçom com exemplo preenchido, objetivos para restaurante, bar e eventos, habilidades de salão e erros que o gerente percebe na hora.",
+  "intro": "Gerente de restaurante contrata garçom pelo tipo de casa em que ele já trabalhou. À la carte, rodízio, bar de movimento, hotel e bufê de eventos exigem ritmos e técnicas diferentes, e é isso que ele procura primeiro no currículo, junto com o tamanho da praça que você atendia. Depois quer saber se você pode nas noites, nos fins de semana e nos feriados, que é quando a casa enche. Conhecimento de cardápio, de vinhos e de coquetéis, uso de comanda eletrônica e venda sugestiva são os diferenciais. Muito garçom deixa de fora o trabalho como freelancer em eventos por não ter registro e perde justamente a parte que mostra experiência.",
+  "recrutador": [
+    "Tipo de casa: restaurante à la carte, rodízio, self-service com serviço de bebidas, bar, hotel, bufê de eventos.",
+    "Tamanho da praça: quantas mesas ou clientes por turno você atendia e com quantos colegas dividia o salão.",
+    "Disponibilidade para noites, fins de semana, feriados e turnos dobrados em datas comemorativas.",
+    "Conhecimentos de serviço: bandeja, serviço de vinhos, noções de coquetelaria, serviço à francesa, à inglesa e empratado.",
+    "Uso de comanda eletrônica e de sistema de pedidos, fechamento de conta e maquininha.",
+    "Venda sugestiva de entradas, bebidas e sobremesas, que aumenta o valor médio da mesa.",
+    "Estabilidade e referências. A rotatividade é alta, e quem ficou mais de um ano na mesma casa chama atenção."
+  ],
+  "objetivos": [
+    "Garçom em restaurante à la carte, com 5 anos de experiência, conhecimento de serviço de vinhos e disponibilidade para noites e fins de semana.",
+    "Garçonete em bar ou casa de grande movimento, com prática em praça de 10 mesas, comanda eletrônica e noções de coquetelaria.",
+    "Garçom de eventos como freelancer, com experiência em casamentos, formaturas e eventos corporativos de até 500 convidados, em serviço volante e à francesa.",
+    "Primeira oportunidade como garçom ou cumim. Trabalhei como atendente de lanchonete, tenho curso de garçom e posso trabalhar à noite e aos domingos.",
+    "Garçom em hotel, para café da manhã, restaurante e serviço de quarto, com inglês básico para atender hóspedes estrangeiros."
+  ],
+  "resumos": [
+    "Garçom com 6 anos de experiência em churrascaria rodízio e em restaurante à la carte de cozinha italiana. Atendo praça de 8 mesas, cerca de 60 clientes por turno, com comanda eletrônica. Conheço serviço de vinhos e sugiro harmonizações, o que me manteve entre os que mais vendem bebidas no salão. Também faço eventos como freelancer, em serviço volante e à francesa. Disponível para noites, fins de semana e feriados.",
+    "Trabalhei 2 anos como atendente em lanchonete de shopping e quero passar para o salão de restaurante. Concluí curso de garçom de 60 horas, com prática de bandeja, montagem de mesa e serviço de bebidas, e fiz 12 eventos como ajudante de garçom em um bufê. Tenho disponibilidade total à noite e nos fins de semana."
+  ],
+  "habilidadesTecnicas": [
+    "Atendimento de praça e anotação de pedidos",
+    "Serviço de bandeja",
+    "Montagem de mesa (mise en place)",
+    "Serviço de vinhos e espumantes",
+    "Noções de coquetelaria",
+    "Comanda eletrônica e sistema de pedidos",
+    "Fechamento de conta e maquininha",
+    "Venda sugestiva de entradas, bebidas e sobremesas",
+    "Serviço à francesa, à inglesa e empratado",
+    "Serviço volante em eventos",
+    "Conhecimento de cardápio e de restrições alimentares",
+    "Higiene e manipulação de alimentos",
+    "Organização da praça e reposição de utensílios"
+  ],
+  "habilidadesComportamentais": [
+    "Agilidade",
+    "Cordialidade sem intimidade excessiva",
+    "Boa memória para pedidos e rostos",
+    "Calma em casa cheia",
+    "Atenção ao salão inteiro",
+    "Entrosamento com cozinha e bar",
+    "Postura e apresentação",
+    "Resistência para ficar em pé por longos turnos"
+  ],
+  "verbos": [
+    "Atendi",
+    "Servi",
+    "Sugeri",
+    "Anotei",
+    "Montei",
+    "Organizei",
+    "Fechei",
+    "Recebi",
+    "Vendi",
+    "Treinei",
+    "Harmonizei",
+    "Apoiei"
+  ],
+  "realizacoes": [
+    "Atendi praça de 8 mesas, cerca de 60 clientes por turno, em restaurante à la carte com fila de espera nos fins de semana.",
+    "Fiquei entre os 3 garçons com maior venda de vinhos do salão durante 2025, sugerindo harmonização na apresentação do cardápio.",
+    "Servi em mais de 40 casamentos e formaturas de até 500 convidados como freelancer de bufê.",
+    "Treinei 4 cumins que depois foram promovidos a garçom na mesma casa.",
+    "Aumentei a venda de sobremesas da minha praça ao oferecer a carta antes de o cliente pedir a conta, perto de 10 sobremesas a mais por turno.",
+    "Trabalhei 3 anos na mesma churrascaria, atendendo em rodízio com até 3 ocupações por mesa no almoço de domingo."
+  ],
+  "erros": [
+    "Não dizer o tipo de casa. \"Garçom em restaurante\" não informa se era à la carte fino, rodízio ou lanchonete com mesas.",
+    "Deixar de fora os trabalhos como freelancer em eventos por não terem registro em carteira. Liste como freelancer, com período e tipo de evento.",
+    "Omitir a disponibilidade para noite, fim de semana e feriado, que é a pergunta que decide a vaga.",
+    "Dizer que \"entende de vinhos\" sem conseguir indicar um rótulo da carta para um prato. O gerente testa na entrevista.",
+    "Escrever currículo longo. Para salão, uma página com casas, períodos, praça e cursos é suficiente.",
+    "Esconder passagens curtas. Diga que foi temporada, contrato de fim de ano ou cobertura de férias."
+  ],
+  "perguntas": [
+    {
+      "p": "Preciso de curso para trabalhar como garçom?",
+      "r": "Muitas casas contratam sem curso e ensinam no dia a dia, começando pela função de cumim. O curso ajuda quem não tem experiência e quem quer entrar em restaurantes mais formais, hotéis e bufês, porque ensina bandeja, tipos de serviço e bebidas. Informe a carga horária e se teve prática."
+    },
+    {
+      "p": "Como colocar trabalho freelancer de eventos no currículo?",
+      "r": "Como uma experiência única: \"Garçom freelancer de eventos\", com o período total, os tipos de evento, o tamanho e a quantidade aproximada. Se trabalhou sempre para os mesmos bufês, basta dizer que eram bufês da cidade, sem listar cada festa."
+    },
+    {
+      "p": "Garçom precisa falar inglês?",
+      "r": "Na maioria das casas, não. Em hotéis, restaurantes de regiões turísticas e casas de alto padrão, o inglês básico para apresentar o cardápio e fechar a conta é diferencial e às vezes exigência. Informe o nível verdadeiro, porque pode haver uma conversa rápida na entrevista."
+    },
+    {
+      "p": "O que é cumim e vale se candidatar a essa vaga?",
+      "r": "Cumim é o auxiliar do garçom: monta e desmonta mesas, leva pratos, repõe utensílios e ajuda na praça. É a porta de entrada mais comum para quem nunca trabalhou em salão, e a promoção a garçom costuma vir da própria casa. No currículo, mostre disponibilidade de horário e experiência com atendimento."
+    }
+  ],
+  "relacionadas": ["atendente", "cozinheiro", "auxiliar-de-cozinha", "operador-de-caixa"],
+  "exemplo": {
+    "modelo": "moderno",
+    "cor": "#2b3440",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Jonas Coutinho Aguiar",
+        "cargo": "Garçom",
+        "telefone": "(27) 90000-0000",
+        "email": "jonas.aguiar@exemplo.com",
+        "cidade": "Vitória, ES (Jardim da Penha)",
+        "linkedin": "",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Garçom em restaurante à la carte ou churrascaria, com disponibilidade para noites, fins de semana e feriados.",
+      "resumo": "Garçom com 6 anos de experiência em churrascaria rodízio, em restaurante à la carte e em eventos. Atendo praça de 8 mesas, cerca de 60 clientes por turno, com comanda eletrônica e serviço de vinhos.",
+      "experiencias": [
+        {
+          "cargo": "Garçom",
+          "empresa": "Cantina Vila Toscana (empresa fictícia)",
+          "local": "Vitória, ES",
+          "inicio": "03/2024",
+          "fim": "",
+          "atual": true,
+          "descricao": "Praça de 8 mesas, cerca de 60 clientes por turno, com comanda eletrônica\nServiço de vinhos e sugestão de harmonização, entre os 3 que mais venderam em 2025\nTreinamento de 4 cumins, depois promovidos a garçom\nFechamento de contas e conferência das comandas do turno"
+        },
+        {
+          "cargo": "Garçom",
+          "empresa": "Churrascaria Brasa Capixaba (empresa fictícia)",
+          "local": "Vila Velha, ES",
+          "inicio": "02/2021",
+          "fim": "02/2024",
+          "atual": false,
+          "descricao": "Atendimento em rodízio, com até 3 ocupações por mesa no almoço de domingo\nServiço de bebidas e sobremesas e reposição do bufê de saladas\nApoio na montagem do salão para eventos fechados de até 150 pessoas"
+        },
+        {
+          "cargo": "Garçom freelancer de eventos",
+          "empresa": "Bufês da Grande Vitória (trabalho como freelancer)",
+          "local": "Vitória, ES",
+          "inicio": "06/2020",
+          "fim": "",
+          "atual": true,
+          "descricao": "Mais de 40 casamentos e formaturas de até 500 convidados\nServiço volante, à francesa e empratado\nMontagem e desmontagem de salão"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Ensino Médio completo",
+          "instituicao": "Escola Estadual Morro do Mirante (fictícia)",
+          "inicio": "",
+          "fim": "2019",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Introdução ao Serviço de Vinhos",
+          "instituicao": "Curso livre presencial",
+          "ano": "2024",
+          "carga": "12h"
+        },
+        {
+          "nome": "Garçom",
+          "instituicao": "Curso presencial com prática de salão",
+          "ano": "2020",
+          "carga": "60h"
+        }
+      ],
+      "idiomas": [],
+      "habilidades": [
+        "Atendimento de praça",
+        "Serviço de bandeja",
+        "Serviço de vinhos",
+        "Comanda eletrônica",
+        "Venda sugestiva",
+        "Serviço à francesa",
+        "Montagem de mesa",
+        "Fechamento de conta"
+      ],
+      "adicionais": "Disponibilidade para noites, fins de semana e feriados"
+    }
+  }
+}

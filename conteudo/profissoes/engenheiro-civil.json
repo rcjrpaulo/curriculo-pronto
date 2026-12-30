@@ -1,0 +1,204 @@
+{
+  "slug": "engenheiro-civil",
+  "profissao": "Engenheiro Civil",
+  "sinonimos": ["engenheira civil", "engenheiro de obras", "engenheiro residente", "engenheiro de planejamento", "engenheiro orçamentista"],
+  "area": "construcao-e-manutencao",
+  "descricao": "Currículo de engenheiro civil com exemplo, objetivos para obra, projeto e orçamento, como citar CREA, porte das obras e indicadores de prazo e custo.",
+  "intro": "Construtora contrata engenheiro civil pelo que ele já entregou. O recrutador vai direto ao porte e ao tipo das obras (residencial vertical, industrial, infraestrutura, saneamento, reformas corporativas), ao seu papel em cada uma (residente, planejamento, orçamento, qualidade, projetos) e aos números: área construída, valor do contrato, tamanho da equipe, prazo cumprido. O registro no CREA vem no topo, e os softwares entram como apoio. Currículo de engenheiro que descreve atribuições genéricas e não cita nenhuma obra perde para o de quem lista três empreendimentos com metragem e resultado.",
+  "recrutador": [
+    "Registro ativo no CREA, informado abaixo do nome, e experiência como responsável técnico com ART quando houver.",
+    "Segmento: edificações residenciais ou comerciais, obras industriais, infraestrutura e pavimentação, saneamento, estruturas, instalações.",
+    "Função exercida: engenheiro residente, de planejamento, de custos e orçamento, de qualidade, de projetos, fiscalização.",
+    "Porte das obras: área construída, número de pavimentos ou de unidades, valor do contrato, pico de efetivo.",
+    "Resultados de prazo e custo: aderência ao cronograma, desvio de orçamento, redução de desperdício e de retrabalho.",
+    "Ferramentas: cronograma em MS Project ou similar, orçamento com SINAPI e composições próprias, AutoCAD, Revit e BIM, ERP de obras.",
+    "Gestão de pessoas e de terceiros: empreiteiros, medições, contratos, segurança do trabalho e relação com o cliente ou a fiscalização."
+  ],
+  "objetivos": [
+    "Engenheiro civil residente em obras de edificações residenciais verticais, com 7 anos de experiência em execução, da fundação à entrega das chaves.",
+    "Engenheira de planejamento e controle de obras, com domínio de cronograma físico-financeiro, linha de balanço e acompanhamento de indicadores de prazo e custo.",
+    "Engenheiro civil recém-formado, com CREA ativo e dois anos de estágio em obra residencial, em busca de vaga de engenheiro júnior ou trainee em construtora.",
+    "Engenheira orçamentista em construtora ou incorporadora, com experiência em levantamento de quantitativos em BIM, composições de custo e propostas para licitações.",
+    "Engenheiro civil para fiscalização e gerenciamento de obras de infraestrutura urbana, com vivência em pavimentação, drenagem e medições de contratos públicos."
+  ],
+  "resumos": [
+    "Engenheira civil com 7 anos de experiência em execução de edificações residenciais, 4 deles como engenheira residente. Conduziu duas torres de 18 pavimentos, com 21 mil m² de área construída e pico de 160 trabalhadores entre próprios e empreiteiros. Entregou a última obra 40 dias antes do prazo contratual e com custo 2% abaixo do orçamento. Responde por planejamento semanal, medições, qualidade e segurança, e usa MS Project, AutoCAD e Revit. Pós-graduada em gerenciamento de obras.",
+    "Engenheiro civil formado em 2025, com CREA ativo. Estagiei por dois anos na obra de um edifício residencial de 12 pavimentos, onde acompanhei concretagens, conferi armação e fôrmas, atualizei o cronograma semanal e fiz o levantamento de quantitativos para medição de empreiteiros. No trabalho de conclusão comparei custos de alvenaria convencional e de blocos de concreto em habitação popular. Tenho Revit e MS Project em nível intermediário e disponibilidade para residir em outra cidade."
+  ],
+  "habilidadesTecnicas": [
+    "Gestão e acompanhamento de obras",
+    "Planejamento e cronograma físico-financeiro",
+    "Orçamento e composição de custos",
+    "Levantamento de quantitativos",
+    "Medição e gestão de contratos de empreiteiros",
+    "Controle de qualidade e inspeção de serviços",
+    "Leitura e compatibilização de projetos",
+    "Modelagem e extração de dados em BIM (Revit)",
+    "AutoCAD",
+    "MS Project",
+    "Controle tecnológico de concreto",
+    "Gestão de segurança do trabalho em canteiro",
+    "Licitações e contratos de obras públicas",
+    "Relatórios gerenciais de prazo e custo"
+  ],
+  "habilidadesComportamentais": [
+    "Liderança de equipes de canteiro",
+    "Negociação com fornecedores e empreiteiros",
+    "Decisão com base em dados",
+    "Visão de prazo e de custo ao mesmo tempo",
+    "Comunicação com cliente e fiscalização",
+    "Rigor com segurança",
+    "Presença constante na obra"
+  ],
+  "verbos": [
+    "Gerenciei",
+    "Planejei",
+    "Executei",
+    "Orcei",
+    "Fiscalizei",
+    "Coordenei",
+    "Entreguei",
+    "Reduzi",
+    "Compatibilizei",
+    "Negociei",
+    "Implantei",
+    "Medi"
+  ],
+  "realizacoes": [
+    "Conduzi como engenheira residente duas torres de 18 pavimentos, com 21 mil m² de área construída e pico de 160 trabalhadores.",
+    "Entreguei o empreendimento 40 dias antes do prazo contratual, com custo final 2% abaixo do orçamento aprovado.",
+    "Reduzi a perda de concreto de 9% para 4% com controle de volume por concretagem e conferência de fôrmas.",
+    "Implantei o planejamento semanal com empreiteiros, elevando o cumprimento das tarefas programadas de 62% para 85%.",
+    "Renegociei três contratos de empreitada na fase de acabamento, com economia de cerca de R$ 380 mil.",
+    "Orcei 14 propostas para licitações de pavimentação em 2025, com 5 contratos vencidos.",
+    "Zerei as pendências de vistoria de 216 unidades em até 30 dias após a entrega, com equipe dedicada de assistência técnica."
+  ],
+  "erros": [
+    "Descrever o cargo com frases de manual (\"acompanhamento de obras\") sem citar nenhuma obra, área ou valor.",
+    "Omitir o CREA ou não deixar claro se o registro está ativo.",
+    "Listar softwares sem nível e sem uso. \"Revit\" sozinho não diz se você modela, extrai quantitativos ou só visualiza.",
+    "Atribuir a si o resultado de uma obra inteira quando a sua parte foi um trecho. Diga qual era o seu escopo.",
+    "Recém-formado que resume dois anos de estágio em uma linha. Estágio em obra é a sua experiência e merece detalhe.",
+    "Passar de duas páginas com a lista de todas as disciplinas e cursos da graduação.",
+    "Expor valores e dados de contrato que o antigo empregador trata como confidenciais. Use ordens de grandeza quando for o caso."
+  ],
+  "perguntas": [
+    {
+      "p": "Como informar o CREA e as ARTs no currículo de engenheiro civil?",
+      "r": "O CREA vai abaixo do nome, com o estado e o número. A lei só permite o exercício da engenharia depois do registro no Conselho Regional, então essa informação é conferida cedo. As ARTs não precisam ser listadas uma a uma: basta dizer, na experiência, em quais obras ou serviços você atuou como responsável técnico. Se a vaga pedir comprovação de acervo, como em licitações, você apresenta a documentação do conselho na etapa indicada."
+    },
+    {
+      "p": "Recém-formado sem experiência como engenheiro: o que colocar?",
+      "r": "Estágio, com o mesmo cuidado de um emprego: obra, porte, o que você acompanhou e o que fazia sozinho. Some iniciação científica, empresa júnior, monitoria, trabalho de conclusão ligado à área da vaga e domínio de ferramentas como Revit, AutoCAD e MS Project. Quem foi técnico em edificações ou trabalhou em obra antes da graduação deve manter isso no currículo."
+    },
+    {
+      "p": "Currículo de engenheiro civil pode ter duas páginas?",
+      "r": "Pode, a partir de uns oito ou dez anos de carreira ou de várias obras relevantes. Até lá, uma página bem editada costuma bastar. Em qualquer caso, a primeira metade da primeira página precisa ter o CREA, a área de atuação e as duas ou três obras de maior porte, porque é o que será lido."
+    },
+    {
+      "p": "Vale a pena listar todas as obras em que trabalhei?",
+      "r": "Liste as mais relevantes para a vaga, de três a seis, com tipo, porte, sua função e período. Obras menores podem ser agrupadas em uma linha, como \"outras cinco reformas comerciais de até 800 m²\". Um anexo com o histórico completo pode ser oferecido na entrevista."
+    }
+  ],
+  "relacionadas": ["pedreiro", "eletricista", "mecanico"],
+  "fontes": [
+    {
+      "titulo": "Lei nº 5.194/1966, que regula o exercício das profissões de engenheiro e engenheiro-agrônomo (art. 55)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l5194.htm",
+      "consultadoEm": "2026-12-30"
+    },
+    {
+      "titulo": "Lei nº 6.496/1977, que institui a Anotação de Responsabilidade Técnica (ART)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l6496.htm",
+      "consultadoEm": "2026-12-30"
+    }
+  ],
+  "exemplo": {
+    "modelo": "executivo",
+    "cor": "#17616e",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Priscila Vasconcelos Bittencourt",
+        "cargo": "Engenheira Civil | CREA-PR 000000/D (número fictício)",
+        "telefone": "(41) 90000-0000",
+        "email": "priscila.bittencourt@exemplo.com",
+        "cidade": "Curitiba, PR",
+        "linkedin": "linkedin.com/in/priscila-bittencourt-exemplo",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Engenheira civil residente ou coordenadora de obras em construtora de edificações residenciais e comerciais.",
+      "resumo": "Engenheira civil com 7 anos de experiência em execução de edificações, 4 como engenheira residente. Conduziu duas torres de 18 pavimentos, com 21 mil m² e pico de 160 trabalhadores. Última obra entregue 40 dias antes do prazo e 2% abaixo do orçamento. Pós-graduada em gerenciamento de obras.",
+      "experiencias": [
+        {
+          "cargo": "Engenheira residente",
+          "empresa": "Construtora Araucária Alta (empresa fictícia)",
+          "local": "Curitiba, PR",
+          "inicio": "01/2023",
+          "fim": "",
+          "atual": true,
+          "descricao": "Duas torres residenciais de 18 pavimentos, 21 mil m² e pico de 160 trabalhadores\nPlanejamento semanal com empreiteiros: tarefas cumpridas de 62% para 85%\nEntrega 40 dias antes do prazo contratual, com custo 2% abaixo do orçamento\nMedições, contratos de empreitada, qualidade e segurança do canteiro"
+        },
+        {
+          "cargo": "Engenheira de obras",
+          "empresa": "Incorporadora Campos Gerais (empresa fictícia)",
+          "local": "Ponta Grossa, PR",
+          "inicio": "02/2020",
+          "fim": "12/2022",
+          "atual": false,
+          "descricao": "Execução de estrutura e alvenaria de edifício comercial de 9 pavimentos\nPerda de concreto reduzida de 9% para 4% com controle por concretagem\nLevantamento de quantitativos e apoio ao orçamento de novos empreendimentos"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Pós-graduação em Gerenciamento de Obras",
+          "instituicao": "Instituto Paranaense de Engenharia (fictício)",
+          "inicio": "2021",
+          "fim": "2022",
+          "situacao": "Concluído",
+          "detalhe": ""
+        },
+        {
+          "curso": "Bacharelado em Engenharia Civil",
+          "instituicao": "Universidade dos Campos Gerais (fictícia)",
+          "inicio": "2015",
+          "fim": "2019",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Planejamento de Obras com Linha de Balanço",
+          "instituicao": "Curso de extensão",
+          "ano": "2024",
+          "carga": "24h"
+        },
+        {
+          "nome": "Revit para Compatibilização de Projetos",
+          "instituicao": "Curso livre on-line",
+          "ano": "2022",
+          "carga": "40h"
+        }
+      ],
+      "idiomas": [
+        {
+          "idioma": "Inglês",
+          "nivel": "Intermediário"
+        }
+      ],
+      "habilidades": [
+        "Gestão de obras",
+        "Cronograma físico-financeiro",
+        "Orçamento e custos",
+        "Medição de empreiteiros",
+        "Controle de qualidade",
+        "MS Project",
+        "AutoCAD",
+        "Revit",
+        "Compatibilização de projetos"
+      ],
+      "adicionais": "CREA-PR 000000/D (número fictício), registro ativo\nCNH B e disponibilidade para residir em outra cidade durante a obra"
+    }
+  }
+}

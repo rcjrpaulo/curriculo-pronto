@@ -1,0 +1,200 @@
+{
+  "slug": "eletricista",
+  "profissao": "Eletricista",
+  "sinonimos": ["eletricista predial", "eletricista industrial", "eletricista de manutenção", "eletricista residencial", "eletricista montador"],
+  "area": "construcao-e-manutencao",
+  "descricao": "Currículo de eletricista com exemplo pronto, objetivos por especialidade, onde colocar NR-10 e outros treinamentos e os erros que barram na triagem técnica.",
+  "intro": "Na triagem de eletricista, o primeiro corte é de segurança: sem o treinamento da NR-10 informado, com data, o currículo dificilmente chega ao supervisor de manutenção. O segundo corte é a especialidade. Eletricista predial, industrial, de redes de distribuição e de automação fazem trabalhos bem diferentes, e a vaga quase sempre pede um deles. Depois vêm a tensão com que você trabalha, os equipamentos que conhece (painéis, motores, inversores, CLP) e a formação técnica. Organize o currículo para responder a essas perguntas na ordem em que elas são feitas.",
+  "recrutador": [
+    "Treinamento de NR-10 e a data da última reciclagem. Para quem atua em sistema elétrico de potência, também o complementar (SEP).",
+    "Especialidade: instalações prediais, manutenção industrial, montagem de painéis, redes de distribuição, energia solar, automação.",
+    "Formação: curso de eletricista, técnico em eletrotécnica ou eletromecânica, e onde foi feito.",
+    "Níveis de tensão e equipamentos: baixa e média tensão, motores, partidas, inversores de frequência, CLP, subestação.",
+    "Leitura de diagramas elétricos e uso de instrumentos: multímetro, alicate amperímetro, megômetro.",
+    "Outros treinamentos que a função pede, como trabalho em altura (NR-35), e disponibilidade para turno, sobreaviso e plantão.",
+    "Histórico de segurança: tempo sem acidente, participação em análise de risco e bloqueio de energia."
+  ],
+  "objetivos": [
+    "Eletricista de manutenção industrial, com curso técnico em eletrotécnica, NR-10 em dia e 8 anos de experiência em motores, inversores e painéis de comando, disponível para turno.",
+    "Eletricista predial em construtora ou empresa de instalações, com experiência em infraestrutura, cabeamento, montagem de quadros e entrega de obra.",
+    "Auxiliar de eletricista ou eletricista júnior, com curso de eletricista instalador concluído em 2026 e treinamento de NR-10, em busca da primeira vaga registrada na área.",
+    "Eletricista de manutenção predial em condomínio, hospital ou shopping, com prática em quadros de distribuição, iluminação, bombas e geradores e disponibilidade para plantão.",
+    "Eletricista montador de sistemas fotovoltaicos, com experiência em instalação de módulos, inversores e string box em telhados residenciais e comerciais e treinamento de trabalho em altura."
+  ],
+  "resumos": [
+    "Eletricista de manutenção industrial com 8 anos de experiência em indústria metalmecânica e de plásticos. Técnico em eletrotécnica, com treinamento de NR-10 reciclado em 2025. Atende cerca de 20 ordens de serviço por semana entre preventivas e corretivas em motores, partidas, inversores de frequência e painéis de comando, com leitura de diagramas e diagnóstico por instrumentos. Participou da troca de 40 partidas convencionais por inversores e não tem acidente registrado na carreira.",
+    "Concluí o curso de eletricista instalador predial em 2026 e fiz o treinamento básico de NR-10. Há dois anos trabalho como ajudante de um eletricista autônomo em instalações residenciais: passo cabos, monto quadros de distribuição, instalo tomadas, iluminação e chuveiros e ajudo nos testes antes da entrega. Busco vaga de auxiliar ou eletricista júnior em empresa de instalações ou de manutenção, para trabalhar com acompanhamento de um profissional experiente."
+  ],
+  "habilidadesTecnicas": [
+    "Instalações elétricas de baixa tensão",
+    "Manutenção preventiva e corretiva",
+    "Leitura de diagramas unifilares e de comando",
+    "Montagem de quadros e painéis",
+    "Comandos elétricos e partidas de motores",
+    "Inversores de frequência e soft-starters",
+    "Noções de CLP e automação",
+    "Medições com multímetro, alicate amperímetro e megômetro",
+    "Infraestrutura (eletrodutos, eletrocalhas, leitos)",
+    "Bloqueio e etiquetagem de energia",
+    "Dimensionamento de cabos e disjuntores",
+    "Iluminação e sistemas de emergência",
+    "Aterramento e proteção contra surtos",
+    "Instalação de sistemas fotovoltaicos"
+  ],
+  "habilidadesComportamentais": [
+    "Disciplina com procedimentos de segurança",
+    "Raciocínio lógico para achar defeitos",
+    "Calma em parada de máquina",
+    "Organização de ferramentas e do painel",
+    "Registro cuidadoso das ordens de serviço",
+    "Trabalho em dupla",
+    "Honestidade para dizer o que não domina"
+  ],
+  "verbos": [
+    "Instalei",
+    "Montei",
+    "Diagnostiquei",
+    "Reparei",
+    "Substituí",
+    "Testei",
+    "Medi",
+    "Interpretei",
+    "Executei",
+    "Reduzi",
+    "Modernizei",
+    "Bloqueei"
+  ],
+  "realizacoes": [
+    "Atendi cerca de 20 ordens de serviço por semana em manutenção elétrica de fábrica com 60 máquinas, com 95% das preventivas no prazo.",
+    "Participei da troca de 40 partidas convencionais por inversores de frequência, o que reduziu as queimas de motor na linha.",
+    "Reduzi o tempo médio de parada por falha elétrica de 50 para 30 minutos ao montar um kit de peças críticas e padronizar o diagnóstico.",
+    "Executei a instalação elétrica completa de 32 apartamentos, da infraestrutura aos testes de entrega, sem pendência na vistoria.",
+    "Montei e identifiquei 15 quadros de distribuição conforme projeto, com diagramas atualizados na porta de cada quadro.",
+    "Trabalhei 8 anos em manutenção industrial sem acidente, aplicando bloqueio de energia em todas as intervenções.",
+    "Instalei 45 sistemas fotovoltaicos residenciais em 2025, em equipe de três pessoas."
+  ],
+  "erros": [
+    "Não colocar a NR-10 ou colocar sem data. O recrutador precisa saber quando foi o treinamento e a última reciclagem.",
+    "Dizer apenas \"eletricista\" sem especificar se é predial, industrial, de redes ou de automação.",
+    "Afirmar que trabalha com média ou alta tensão tendo experiência só em baixa. Essa diferença é questão de segurança, não de estilo.",
+    "Listar todos os componentes que já viu (contator, relé, disjuntor) em vez de dizer o que você diagnostica e conserta sozinho.",
+    "Omitir os serviços como autônomo, que mostram prática em quadros, dimensionamento e contato com cliente.",
+    "Esquecer de informar disponibilidade para turno, sobreaviso e plantão, comum em manutenção."
+  ],
+  "perguntas": [
+    {
+      "p": "A NR-10 é obrigatória para trabalhar como eletricista? Onde colocar?",
+      "r": "A NR-10 é a norma de segurança em instalações e serviços em eletricidade e prevê treinamento específico para os trabalhadores autorizados a intervir em instalações elétricas. Por isso as empresas pedem o certificado na contratação. Coloque na seção de cursos, com instituição e data, e repita em uma linha nas informações adicionais. A norma teve um novo texto publicado em 2026, com entrada em vigor prevista para junho de 2027, então confira com a empresa ou a escola o que vale na data da sua reciclagem."
+    },
+    {
+      "p": "Sou eletricista sem curso técnico. Consigo vaga em indústria?",
+      "r": "Consegue em parte das vagas, principalmente como eletricista de manutenção I ou auxiliar, se tiver curso de qualificação de eletricista e NR-10. Muitas indústrias pedem técnico em eletrotécnica ou eletromecânica para cargos acima disso. Descreva a experiência com precisão e, se estiver cursando o técnico, informe o semestre e a previsão de conclusão."
+    },
+    {
+      "p": "Como registrar serviços feitos como autônomo?",
+      "r": "Como experiência, com o cargo \"Eletricista autônomo\", o período e a cidade. Nas linhas, dê exemplos com porte: \"Instalação completa de casa de 180 m²\", \"Troca de padrão de entrada\", \"Montagem de quadros de comércio com 24 circuitos\". Se você emite nota fiscal como MEI, vale mencionar, porque empresas que subcontratam costumam pedir."
+    }
+  ],
+  "relacionadas": ["mecanico", "pedreiro", "engenheiro-civil", "auxiliar-de-producao"],
+  "fontes": [
+    {
+      "titulo": "NR-10: Segurança em Instalações e Serviços em Eletricidade (Ministério do Trabalho e Emprego), texto vigente e novo texto da Portaria MTE nº 737/2026",
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-10-nr-10",
+      "consultadoEm": "2026-12-30"
+    },
+    {
+      "titulo": "NR-35: Trabalho em Altura (Ministério do Trabalho e Emprego)",
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-35-nr-35",
+      "consultadoEm": "2026-12-30"
+    }
+  ],
+  "exemplo": {
+    "modelo": "compacto",
+    "cor": "#1f4e79",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Vagner Pinheiro Costa",
+        "cargo": "Eletricista de manutenção industrial",
+        "telefone": "(47) 90000-0000",
+        "email": "vagner.costa@exemplo.com",
+        "cidade": "Joinville, SC (Costa e Silva)",
+        "linkedin": "",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Eletricista de manutenção industrial em indústria metalmecânica ou de plásticos, com disponibilidade para turno e sobreaviso.",
+      "resumo": "Eletricista de manutenção industrial com 8 anos de experiência, técnico em eletrotécnica e com NR-10 reciclada em 2025. Atende cerca de 20 ordens de serviço por semana em motores, inversores e painéis de comando. Sem acidente registrado na carreira.",
+      "experiencias": [
+        {
+          "cargo": "Eletricista de manutenção II",
+          "empresa": "Metalúrgica Baía Norte (empresa fictícia)",
+          "local": "Joinville, SC",
+          "inicio": "05/2022",
+          "fim": "",
+          "atual": true,
+          "descricao": "Manutenção preventiva e corretiva em fábrica com 60 máquinas, cerca de 20 ordens por semana\nDiagnóstico em motores, partidas, inversores de frequência e painéis de comando\nTroca de 40 partidas convencionais por inversores, com queda nas queimas de motor\nTempo médio de parada por falha elétrica reduzido de 50 para 30 minutos"
+        },
+        {
+          "cargo": "Eletricista de manutenção I",
+          "empresa": "Plásticos Cubatão do Sul (empresa fictícia)",
+          "local": "Araquari, SC",
+          "inicio": "10/2018",
+          "fim": "04/2022",
+          "atual": false,
+          "descricao": "Manutenção elétrica de injetoras e sopradoras em três turnos\nMontagem e identificação de 15 quadros de distribuição conforme projeto\nBloqueio de energia e análise de risco antes de cada intervenção"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Técnico em Eletrotécnica",
+          "instituicao": "Escola Técnica Vale do Cachoeira (fictícia)",
+          "inicio": "2016",
+          "fim": "2018",
+          "situacao": "Concluído",
+          "detalhe": ""
+        },
+        {
+          "curso": "Ensino Médio completo",
+          "instituicao": "Escola de Educação Básica Boa Vista (fictícia)",
+          "inicio": "",
+          "fim": "2015",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "NR-10 Básico (reciclagem)",
+          "instituicao": "Centro de treinamento em segurança do trabalho",
+          "ano": "2025",
+          "carga": ""
+        },
+        {
+          "nome": "Inversores de Frequência e Soft-Starters",
+          "instituicao": "Curso de qualificação profissional",
+          "ano": "2023",
+          "carga": "40h"
+        },
+        {
+          "nome": "Trabalho em Altura (NR-35)",
+          "instituicao": "Treinamento da empresa",
+          "ano": "2025",
+          "carga": ""
+        }
+      ],
+      "idiomas": [],
+      "habilidades": [
+        "Manutenção elétrica industrial",
+        "Comandos elétricos",
+        "Inversores de frequência",
+        "Leitura de diagramas",
+        "Montagem de painéis",
+        "Multímetro e megômetro",
+        "Bloqueio de energia",
+        "Noções de CLP",
+        "Motores elétricos"
+      ],
+      "adicionais": "NR-10 reciclada em 2025 e NR-35 em dia\nDisponibilidade para turno, sobreaviso e plantão de fim de semana"
+    }
+  }
+}
