@@ -1,0 +1,180 @@
+{
+  "slug": "motoboy",
+  "profissao": "Motoboy",
+  "sinonimos": ["motofretista", "motoboy de empresa", "mensageiro motorizado", "motociclista de coleta e entrega"],
+  "area": "logistica-e-producao",
+  "descricao": "Currículo de motoboy para vaga fixa em empresa, com exemplo pronto, objetivos por tipo de serviço, o que informar sobre CNH e moto e os erros mais comuns.",
+  "intro": "Escritórios, laboratórios, autopeças, cartórios e empresas de motofrete contratam motoboy fixo para um trabalho diferente da entrega de comida: documentos com protocolo, malotes, peças urgentes, amostras de exames, idas a banco e a repartições. O que se compra aqui é confiança e método. Quem seleciona quer ver quanto tempo você ficou em cada empresa, se a moto é sua ou se você pilotava a da casa, se a habilitação está em ordem e se você devolve o protocolo assinado no fim do dia. Mostre a rotina (quantas coletas e entregas, em que região) e a ausência de extravio e de multa, e deixe os dados do veículo em uma linha só.",
+  "recrutador": [
+    "Habilitação na categoria A, com a anotação de atividade remunerada, há quanto tempo você é habilitado e se tem curso de motofretista.",
+    "Moto própria (modelo, cilindrada e ano, com baú) ou experiência com moto da empresa e seus controles de quilometragem.",
+    "Tipo de serviço que já fez: documentos e malotes, cartório e banco, peças, coleta de exames, compras e pagamentos.",
+    "Conhecimento da cidade: regiões, prédios comerciais, fóruns, cartórios, horários de repartições.",
+    "Confiabilidade: tempo de casa, protocolos em ordem, prestação de contas de valores, nenhum extravio.",
+    "Histórico no trânsito, com tempo sem acidente e sem multa, e disponibilidade de horário."
+  ],
+  "objetivos": [
+    "Motoboy fixo em escritório de contabilidade ou de advocacia, com moto própria, CNH A e 6 anos de experiência em protocolos, cartórios e serviços bancários.",
+    "Motofretista para coleta e transporte de amostras de laboratório, com experiência em rotas fixas entre unidades e cuidado com caixas térmicas.",
+    "Motoboy de autopeças ou de distribuidora, para entregas urgentes a oficinas na zona sul, com recebimento em maquininha e prestação de contas diária.",
+    "Motoboy registrado em empresa de motofrete, com disponibilidade para horário comercial e conhecimento do centro e da região metropolitana.",
+    "Motociclista para serviços externos com moto da empresa, habilitado há 8 anos e com experiência em controle de quilometragem e de abastecimento."
+  ],
+  "resumos": [
+    "Motoboy com 8 anos de experiência em serviços externos para escritórios e laboratórios de Curitiba. Faço em média 25 coletas e entregas por dia entre o centro, os bairros e a região metropolitana, com protocolo assinado e roteiro montado no início da manhã. Nunca tive extravio de documento, presto contas de valores todos os dias e estou há 6 anos sem acidente. Moto própria de 160 cilindradas com baú, CNH A com anotação de atividade remunerada e curso de motofretista.",
+    "Motociclista habilitado há 5 anos, com 3 de trabalho em entregas por aplicativo e 1 em autopeças. Conheço bem a zona sul e os principais corredores da cidade, uso maquininha, confiro o pedido na retirada e devolvo o canhoto assinado. Procuro vaga fixa de motoboy em empresa, com registro, para trabalhar em horário comercial."
+  ],
+  "habilidadesTecnicas": [
+    "CNH A com anotação de atividade remunerada",
+    "Pilotagem defensiva em trânsito urbano",
+    "Entrega de documentos com protocolo",
+    "Serviços de cartório, banco e repartições",
+    "Coleta e transporte de amostras e malotes",
+    "Roteirização de várias paradas",
+    "Recebimento em dinheiro, cartão e Pix",
+    "Prestação de contas diária",
+    "Conhecimento de regiões e prédios comerciais",
+    "Aplicativos de navegação",
+    "Manutenção básica e revisão da moto",
+    "Controle de quilometragem e abastecimento"
+  ],
+  "habilidadesComportamentais": [
+    "Responsabilidade com documentos",
+    "Honestidade com valores",
+    "Pontualidade",
+    "Prudência no trânsito",
+    "Boa apresentação ao representar a empresa",
+    "Autonomia para resolver na rua",
+    "Discrição com o que transporta"
+  ],
+  "verbos": [
+    "Coletei",
+    "Entreguei",
+    "Protocolei",
+    "Roteirizei",
+    "Transportei",
+    "Recebi",
+    "Prestei contas",
+    "Percorri",
+    "Resolvi",
+    "Conferi",
+    "Mantive",
+    "Cumpri"
+  ],
+  "realizacoes": [
+    "Realizei em média 25 coletas e entregas por dia para 3 escritórios, com todos os protocolos devolvidos assinados no mesmo dia.",
+    "Completei 8 anos de serviços externos sem extravio de documento, de malote ou de valores.",
+    "Transportei amostras entre 5 unidades de laboratório em rota fixa, cumprindo a janela de 40 minutos entre coleta e entrega.",
+    "Rodei cerca de 2.800 km por mês durante 6 anos sem acidente e sem multa por infração de trânsito.",
+    "Reorganizei a ordem das paradas da rota da manhã e passei a concluir o roteiro uma hora mais cedo.",
+    "Prestei contas de recebimentos de cerca de R$ 3 mil por dia em autopeças, sem diferença no fechamento."
+  ],
+  "erros": [
+    "Mandar o mesmo currículo de entregador de aplicativo para vaga em escritório. Destaque protocolo, banco, cartório e trato com clientes.",
+    "Informar placa, Renavam ou número da CNH. Basta a categoria, o tempo de habilitação e o modelo e o ano da moto.",
+    "Não dizer se a moto é própria nem o estado dela. É a primeira dúvida de quem contrata motoboy fixo.",
+    "Dizer que está com o curso de motofretista e a documentação em dia sem estar. A empresa pede os comprovantes na admissão.",
+    "Esquecer o tempo de casa em cada emprego. Em função de confiança, permanência é argumento forte."
+  ],
+  "perguntas": [
+    {
+      "p": "Quais são as exigências legais para trabalhar como motoboy?",
+      "r": "A lei federal do motofrete (Lei 12.009/2009) lista requisitos para o exercício da atividade: idade mínima de 21 anos, pelo menos 2 anos de habilitação na categoria, aprovação em curso especializado regulamentado pelo Contran e uso de colete com faixas refletivas. Esse artigo foi alterado por medida provisória em 2026, que depois perdeu a validade, e estados e municípios têm regras próprias. Confirme no Detran e na prefeitura o que vale onde você trabalha e cite no currículo só o que você tem."
+    },
+    {
+      "p": "O que escrever sobre a CNH no currículo de motoboy?",
+      "r": "A categoria A é a que habilita a conduzir veículo motorizado de duas ou três rodas. Informe a categoria, há quantos anos você é habilitado e se a carteira traz a anotação de que você exerce atividade remunerada, prevista no Código de Trânsito. Não coloque o número do documento. Curso de motofretista entra na seção de cursos, com o ano."
+    },
+    {
+      "p": "Motoboy de empresa e entregador de aplicativo fazem o mesmo currículo?",
+      "r": "A base é a mesma, mas o destaque muda. Para vaga fixa em empresa, o que pesa é a confiança: tempo de casa, protocolos, prestação de contas, serviços de banco e de cartório, boa apresentação. Se a sua experiência é de aplicativo, registre como trabalho autônomo, com período, região e número de entregas, e acrescente qualquer serviço fixo que tenha feito para comércios do bairro."
+    }
+  ],
+  "relacionadas": ["entregador", "motorista", "auxiliar-de-logistica", "conferente"],
+  "fontes": [
+    {
+      "titulo": "Lei nº 12.009/2009, que regulamenta as atividades de mototaxista e de motoboy (art. 2º)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/L12009.htm",
+      "consultadoEm": "2026-12-30"
+    },
+    {
+      "titulo": "Código de Trânsito Brasileiro, Lei nº 9.503/1997 (art. 143, inciso I, e art. 147, § 5º), texto compilado",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-30"
+    }
+  ],
+  "exemplo": {
+    "modelo": "moderno",
+    "cor": "#2b3440",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Wellington Farias Canuto",
+        "cargo": "Motoboy | Serviços externos",
+        "telefone": "(41) 90000-0000",
+        "email": "wellington.canuto@exemplo.com",
+        "cidade": "Curitiba, PR (Boqueirão)",
+        "linkedin": "",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Motoboy fixo em escritório, laboratório ou empresa de motofrete, com moto própria e disponibilidade para horário comercial.",
+      "resumo": "Motoboy com 8 anos de experiência em serviços externos para escritórios e laboratórios de Curitiba. Média de 25 coletas e entregas por dia, com protocolo assinado. Nenhum extravio e 6 anos sem acidente. Moto própria com baú e CNH A.",
+      "experiencias": [
+        {
+          "cargo": "Motoboy",
+          "empresa": "Araucária Contabilidade e Associados (empresa fictícia)",
+          "local": "Curitiba, PR",
+          "inicio": "04/2021",
+          "fim": "",
+          "atual": true,
+          "descricao": "Média de 25 coletas e entregas de documentos por dia para 3 escritórios do grupo\nServiços de cartório, banco e Junta Comercial, com protocolo devolvido no mesmo dia\nRoteiro da manhã reorganizado, com conclusão uma hora mais cedo\nCerca de 2.800 km por mês sem acidente e sem multa"
+        },
+        {
+          "cargo": "Motofretista",
+          "empresa": "Laboratório Pinheirais (empresa fictícia)",
+          "local": "São José dos Pinhais, PR",
+          "inicio": "02/2018",
+          "fim": "03/2021",
+          "atual": false,
+          "descricao": "Transporte de amostras entre 5 unidades em rota fixa\nJanela de 40 minutos entre coleta e entrega cumprida em caixas térmicas\nControle de quilometragem e de abastecimento da moto da empresa"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Ensino Médio completo",
+          "instituicao": "Colégio Estadual Vila Hauer (fictício)",
+          "inicio": "",
+          "fim": "2015",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Curso Especializado para Motofretista",
+          "instituicao": "Centro de formação de condutores",
+          "ano": "2018",
+          "carga": ""
+        },
+        {
+          "nome": "Pilotagem Defensiva",
+          "instituicao": "Curso livre presencial",
+          "ano": "2023",
+          "carga": "8h"
+        }
+      ],
+      "idiomas": [],
+      "habilidades": [
+        "CNH A com atividade remunerada",
+        "Documentos com protocolo",
+        "Cartório e banco",
+        "Transporte de amostras",
+        "Roteirização",
+        "Prestação de contas",
+        "Pilotagem defensiva",
+        "Manutenção básica da moto"
+      ],
+      "adicionais": "Moto própria de 160 cilindradas, ano 2023, com baú\nHabilitado na categoria A desde 2014"
+    }
+  }
+}

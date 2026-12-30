@@ -1,0 +1,182 @@
+{
+  "slug": "soldador",
+  "profissao": "Soldador",
+  "sinonimos": ["soldadora", "soldador MIG/MAG", "soldador TIG", "soldador de eletrodo revestido", "soldador montador", "soldador de tubulação"],
+  "area": "construcao-e-manutencao",
+  "descricao": "Currículo de soldador com exemplo pronto, como informar processos, posições e qualificações, objetivos por tipo de indústria e os erros que reprovam.",
+  "intro": "Soldador é contratado por processo, material e posição, e a prova vem no teste prático. O encarregado de caldeiraria ou o inspetor que lê o seu currículo quer encontrar em uma passada de olhos: quais processos você solda (eletrodo revestido, MIG/MAG, TIG, arame tubular), em que materiais e espessuras, em quais posições e se já foi qualificado em teste acompanhado por inspetor. Depois vêm o tipo de peça (estrutura, tubulação, tanque, implemento) e a leitura de desenho. Capriche na precisão dos termos. Um currículo que diz só \"experiência com solda\" é lido como sendo de alguém que ponteia, não de quem fecha uma junta com ensaio.",
+  "recrutador": [
+    "Processos que você domina: eletrodo revestido, MIG/MAG, TIG, arame tubular, oxicorte e corte a plasma.",
+    "Materiais e espessuras: aço carbono, aço inoxidável, alumínio, chapa fina ou grossa, tubo.",
+    "Posições de soldagem em que você trabalha: plana, horizontal, vertical, sobrecabeça e tubo em posição fixa.",
+    "Qualificações obtidas em teste, com o processo, a posição e a norma do contrato, e se estão dentro da validade.",
+    "Tipo de produto: estruturas metálicas, tubulação de processo, vasos e tanques, implementos, serralheria.",
+    "Leitura de desenho técnico e de simbologia de soldagem, uso de gabaritos e montagem.",
+    "Qualidade: índice de reprovação em ensaios, retrabalho, cuidado com consumíveis e com o equipamento."
+  ],
+  "objetivos": [
+    "Soldador MIG/MAG em indústria de implementos ou de estruturas metálicas, com 6 anos de experiência em aço carbono e leitura de desenho.",
+    "Soldador TIG em aço inoxidável para tubulação sanitária de indústria de alimentos e bebidas, com acabamento interno sem contaminação.",
+    "Soldador de eletrodo revestido e TIG em tubulação de processo, qualificado em tubo em posição fixa, com disponibilidade para paradas de usina e viagens.",
+    "Soldador montador em caldeiraria, com prática em traçagem, montagem com gabarito e soldagem de vasos e tanques.",
+    "Primeira vaga como soldador. Concluí o curso de soldagem em 2026, com prática em eletrodo revestido e MIG/MAG, e trabalho como ajudante de caldeiraria."
+  ],
+  "resumos": [
+    "Soldador com 9 anos de experiência em caldeiraria pesada e em manutenção de usinas de açúcar e etanol. Soldo com eletrodo revestido, TIG e MIG/MAG em aço carbono e inoxidável, em todas as posições, incluindo tubo em posição fixa. Fui qualificado em testes acompanhados por inspetor em 4 contratos e mantive índice de reprovação em radiografia abaixo de 2% nas últimas 3 entressafras. Leio desenho e isométrico e faço montagem com gabarito.",
+    "Soldador MIG/MAG há 4 anos em fábrica de implementos rodoviários, na linha de chassis e de caixas de carga. Produzo em média 40 conjuntos por turno seguindo gabarito e folha de processo, faço a regulagem da máquina conforme a espessura e a inspeção visual do meu cordão. Não tive peça devolvida pelo controle de qualidade nos últimos 12 meses."
+  ],
+  "habilidadesTecnicas": [
+    "Soldagem com eletrodo revestido",
+    "Soldagem MIG/MAG",
+    "Soldagem TIG",
+    "Soldagem com arame tubular",
+    "Aço carbono, inoxidável e alumínio",
+    "Soldagem em todas as posições",
+    "Tubulação em posição fixa",
+    "Leitura de desenho e simbologia de soldagem",
+    "Oxicorte e corte a plasma",
+    "Montagem com gabarito e ponteamento",
+    "Regulagem de máquina e escolha de consumíveis",
+    "Inspeção visual e preparação de junta",
+    "Esmerilhamento e acabamento"
+  ],
+  "habilidadesComportamentais": [
+    "Mão firme e paciência",
+    "Atenção à segurança no trabalho a quente",
+    "Autocrítica com o próprio cordão",
+    "Disciplina para seguir o procedimento",
+    "Cuidado com equipamento e consumíveis",
+    "Resistência a calor e a posições incômodas",
+    "Trabalho em dupla com o montador"
+  ],
+  "verbos": [
+    "Soldei",
+    "Montei",
+    "Qualifiquei-me",
+    "Executei",
+    "Regulei",
+    "Interpretei",
+    "Cortei",
+    "Recuperei",
+    "Inspecionei",
+    "Reduzi",
+    "Treinei",
+    "Cumpri"
+  ],
+  "realizacoes": [
+    "Mantive índice de reprovação em radiografia abaixo de 2% em juntas de tubulação durante 3 entressafras seguidas.",
+    "Fui aprovado em testes de qualificação acompanhados por inspetor em 4 contratos, nos processos de eletrodo revestido e TIG.",
+    "Soldei cerca de 40 conjuntos de chassi por turno em linha de produção, sem peça devolvida pelo controle de qualidade em 12 meses.",
+    "Participei da montagem e da soldagem de 3 tanques de 500 mil litros, entregues dentro do cronograma da parada.",
+    "Recuperei por soldagem o eixo de uma moenda em 2 dias, evitando a espera de cerca de 3 semanas por uma peça nova.",
+    "Acompanhei 5 ajudantes que passaram a soldar em produção depois de 6 meses de prática orientada."
+  ],
+  "erros": [
+    "Escrever \"experiência com solda\" sem citar processo, material e posição. São as três informações que a vaga usa para filtrar.",
+    "Dizer que solda TIG ou tubulação tendo feito só ponteamento. O teste prático é a primeira etapa e não perdoa.",
+    "Não mencionar as qualificações já obtidas em teste. Mesmo vencidas, mostram o nível em que você já foi aprovado; diga o ano.",
+    "Esquecer a leitura de desenho. Em caldeiraria e em estruturas, soldador que interpreta simbologia vale mais.",
+    "Deixar de informar a disponibilidade para viagens e paradas, quando o setor de montagem e manutenção industrial vive disso."
+  ],
+  "perguntas": [
+    {
+      "p": "Como informar as qualificações de soldador no currículo?",
+      "r": "Crie uma linha para cada uma, com o processo, o material, a posição, o ano do teste e a norma ou o tipo de contrato em que foi aplicada. A qualificação costuma valer para a empresa e para o procedimento em que você foi testado, então é comum refazer o teste em cada contratação. Mesmo assim, o histórico de aprovações diz muito ao inspetor. Não invente códigos: copie o que está no seu certificado."
+    },
+    {
+      "p": "Existe treinamento de segurança obrigatório para soldador?",
+      "r": "As normas de segurança do trabalho tratam a soldagem como trabalho a quente. A NR-18, na construção, e a NR-34, na indústria naval, definem assim as atividades de soldagem, esmerilhamento e corte e preveem medidas de prevenção, como inspeção do local; na NR-34, o serviço deve ser feito por trabalhador capacitado. Em geral a empresa dá esses treinamentos e emite a permissão de trabalho. Cite os que você tem, com a data, junto de trabalho em altura e espaço confinado, se for o caso."
+    },
+    {
+      "p": "Fiz curso de soldagem mas não tenho experiência. O que destaco?",
+      "r": "O curso com a carga horária, os processos praticados e as posições em que você já solda bem. Se trabalhou como ajudante de caldeiraria, de serralheria ou de montagem, descreva o que fazia: ponteamento, esmerilhamento, corte, preparação de junta. Peça vaga de meio-oficial ou de soldador iniciante em linha de produção MIG/MAG, que é a porta de entrada mais comum."
+    }
+  ],
+  "relacionadas": ["tecnico-em-manutencao", "mecanico", "auxiliar-de-producao", "eletricista", "encanador"],
+  "fontes": [
+    {
+      "titulo": "NR-18: Segurança e Saúde no Trabalho na Indústria da Construção (item 18.7.6, trabalho a quente), Ministério do Trabalho e Emprego",
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-18-nr-18",
+      "consultadoEm": "2026-12-30"
+    },
+    {
+      "titulo": "NR-34: Condições e Meio Ambiente de Trabalho na Indústria da Construção, Reparação e Desmonte Naval (item 34.5, trabalho a quente), Ministério do Trabalho e Emprego",
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-34-nr-34",
+      "consultadoEm": "2026-12-30"
+    }
+  ],
+  "exemplo": {
+    "modelo": "moderno",
+    "cor": "#a4502b",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Cleiton Vargas Mendonça",
+        "cargo": "Soldador | Eletrodo revestido, TIG e MIG/MAG",
+        "telefone": "(16) 90000-0000",
+        "email": "cleiton.mendonca@exemplo.com",
+        "cidade": "Sertãozinho, SP",
+        "linkedin": "",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Soldador de tubulação e de caldeiraria em indústria ou empresa de montagem, com disponibilidade para paradas de manutenção e viagens.",
+      "resumo": "Soldador com 9 anos de experiência em caldeiraria pesada e em manutenção de usinas. Eletrodo revestido, TIG e MIG/MAG em aço carbono e inoxidável, em todas as posições. Aprovado em testes de qualificação em 4 contratos e reprovação em radiografia abaixo de 2%.",
+      "experiencias": [
+        {
+          "cargo": "Soldador de tubulação",
+          "empresa": "Montagens Industriais Canavial (empresa fictícia)",
+          "local": "Sertãozinho, SP",
+          "inicio": "04/2021",
+          "fim": "",
+          "atual": true,
+          "descricao": "Soldagem de tubulação de processo em aço carbono e inoxidável, com eletrodo revestido e TIG\nReprovação em radiografia abaixo de 2% em 3 entressafras seguidas\nAprovado em testes de qualificação acompanhados por inspetor em 4 contratos\nMontagem e soldagem de 3 tanques de 500 mil litros dentro do cronograma"
+        },
+        {
+          "cargo": "Soldador MIG/MAG",
+          "empresa": "Caldeiraria Ribeirão Forte (empresa fictícia)",
+          "local": "Ribeirão Preto, SP",
+          "inicio": "02/2017",
+          "fim": "03/2021",
+          "atual": false,
+          "descricao": "Soldagem de estruturas e de peças de caldeiraria em chapas de 6 a 25 mm\nLeitura de desenho e montagem com gabarito\nAcompanhamento de 5 ajudantes em prática orientada"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Ensino Médio completo",
+          "instituicao": "Escola Estadual Nova Aliança (fictícia)",
+          "inicio": "",
+          "fim": "2014",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Soldador de Eletrodo Revestido e TIG",
+          "instituicao": "Escola de formação profissional",
+          "ano": "2016",
+          "carga": "240h"
+        },
+        {
+          "nome": "Leitura e Interpretação de Desenho",
+          "instituicao": "Escola de formação profissional",
+          "ano": "2019",
+          "carga": "60h"
+        }
+      ],
+      "idiomas": [],
+      "habilidades": [
+        "Eletrodo revestido",
+        "TIG",
+        "MIG/MAG",
+        "Aço carbono e inoxidável",
+        "Tubo em posição fixa",
+        "Leitura de isométrico",
+        "Oxicorte e plasma",
+        "Montagem com gabarito"
+      ],
+      "adicionais": "Qualificações em eletrodo revestido e TIG obtidas em 2024 e 2025, com certificados disponíveis\nDisponibilidade para viagens e para trabalho em paradas"
+    }
+  }
+}

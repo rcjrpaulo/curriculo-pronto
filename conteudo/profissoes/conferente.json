@@ -1,0 +1,168 @@
+{
+  "slug": "conferente",
+  "profissao": "Conferente",
+  "sinonimos": ["conferente de cargas", "conferente de mercadorias", "conferente de recebimento", "conferente de expedição", "conferente líder"],
+  "area": "logistica-e-producao",
+  "descricao": "Currículo de conferente de recebimento e expedição com exemplo pronto, objetivos por tipo de doca, indicadores de acurácia e erros comuns da função.",
+  "intro": "Conferente é o último par de olhos antes de a mercadoria entrar no estoque ou sair para o cliente. O encarregado de logística que lê o seu currículo quer saber de que lado da doca você trabalhou (recebimento, expedição ou os dois), com que tipo de carga e se as suas conferências batiam. Quantidade conta: caminhões por turno, volumes, notas fiscais. Mas o que decide é a qualidade, medida por divergências encontradas, devoluções por erro de carregamento e resultado de inventário. Informe também como você conferia, se por nota, por coletor ou em conferência cega, porque isso mostra o nível da operação em que você se formou.",
+  "recrutador": [
+    "Etapa em que você atuou: recebimento de fornecedores, expedição para lojas ou clientes, conferência de devoluções, inventário.",
+    "Tipo de carga e de operação: paletizada, fracionada, frios e congelados, bebidas, eletro, materiais de construção, transportadora.",
+    "Método de conferência: contra a nota fiscal, conferência cega, por coletor de dados, por romaneio de carga.",
+    "Volume por turno: veículos recebidos ou carregados, notas conferidas, volumes ou paletes.",
+    "Qualidade: divergências apontadas, erros de carregamento, avarias registradas, acurácia de inventário.",
+    "Sistema de armazém e registro de ocorrências, além de trato com motoristas e ajudantes na doca."
+  ],
+  "objetivos": [
+    "Conferente de recebimento em centro de distribuição, com 4 anos de experiência em conferência cega por coletor e registro de divergências e avarias.",
+    "Conferente de expedição em distribuidora de bebidas ou de alimentos, com prática em carregamento por rota e disponibilidade para o turno da madrugada.",
+    "Conferente em transportadora de carga fracionada, com experiência em conferência de volumes por etiqueta, emissão de romaneio e lacre de veículos.",
+    "Conferente líder, com vivência na coordenação de 6 ajudantes de doca, distribuição de tarefas e fechamento de turno.",
+    "Primeira vaga de conferente. Trabalho há 2 anos como auxiliar de logística, cubro as folgas da conferência e já participo dos inventários."
+  ],
+  "resumos": [
+    "Conferente com 6 anos de experiência em recebimento e expedição de centro de distribuição de atacado. No recebimento, faço conferência cega por coletor de cerca de 18 veículos por turno, com registro fotográfico de avarias e abertura de divergência no sistema. Na expedição, libero as cargas por rota contra o romaneio. Em 2025 as devoluções por erro de carregamento do meu turno ficaram em 0,2% dos volumes, e participei de 3 inventários gerais com acurácia acima de 99,5%.",
+    "Auxiliar de logística há 2 anos em distribuidora de materiais elétricos, em busca da primeira vaga de conferente. Separo pedidos com coletor, monto os volumes e cubro a conferência de expedição nas folgas e nas férias dos conferentes, quando libero em média 25 cargas por dia. Conheço nota fiscal, romaneio e o procedimento de divergência."
+  ],
+  "habilidadesTecnicas": [
+    "Conferência cega por coletor de dados",
+    "Conferência contra nota fiscal e pedido",
+    "Conferência de carga por romaneio",
+    "Registro de divergências e de avarias",
+    "Leitura de etiquetas, lotes e validades",
+    "Carregamento na ordem da rota",
+    "Lacre e liberação de veículos",
+    "Sistema de gerenciamento de armazém",
+    "Inventário geral e rotativo",
+    "Paleteira manual e elétrica",
+    "Conferência de devoluções",
+    "Controle de paletes e de vasilhames"
+  ],
+  "habilidadesComportamentais": [
+    "Atenção concentrada na contagem",
+    "Firmeza para recusar carga irregular",
+    "Honestidade",
+    "Ritmo sob pressão de horário de saída",
+    "Educação com motoristas e ajudantes",
+    "Organização da doca",
+    "Registro de tudo o que foge do padrão"
+  ],
+  "verbos": [
+    "Conferi",
+    "Recebi",
+    "Liberei",
+    "Registrei",
+    "Apontei",
+    "Contei",
+    "Lacrei",
+    "Carreguei",
+    "Identifiquei",
+    "Recusei",
+    "Inventariei",
+    "Orientei"
+  ],
+  "realizacoes": [
+    "Conferi em média 18 veículos por turno no recebimento, em conferência cega por coletor, com as divergências abertas no mesmo dia.",
+    "Mantive as devoluções por erro de carregamento do meu turno em 0,2% dos volumes expedidos em 2025.",
+    "Identifiquei falta de 40 caixas em uma carga de eletroportáteis ao conferir por volume, evitando prejuízo de cerca de R$ 12 mil.",
+    "Participei de 3 inventários gerais com acurácia acima de 99,5% nos setores sob minha contagem.",
+    "Liberei cerca de 30 caminhões de rota por madrugada, todos antes das 6 horas, durante a alta temporada de bebidas.",
+    "Orientei 6 ajudantes de doca na montagem das cargas por ordem de entrega, o que reduziu o tempo de descarga no cliente."
+  ],
+  "erros": [
+    "Escrever só \"conferência de mercadorias\". Diga se era recebimento ou expedição, de que produto e por qual método.",
+    "Deixar de fora os números de qualidade. Para conferente, índice de erro e acurácia de inventário valem mais do que a quantidade.",
+    "Confundir a função com a de estoquista ou de separador. Se você fazia as três, indique quanto do tempo era de conferência.",
+    "Não citar o coletor de dados e o sistema usado. Operações maiores só contratam quem já trabalha com eles.",
+    "Esconder a disponibilidade de turno. Expedição costuma rodar de madrugada, e o anúncio quase sempre é para um horário definido."
+  ],
+  "perguntas": [
+    {
+      "p": "Qual é a diferença entre conferente e estoquista no currículo?",
+      "r": "O estoquista cuida da guarda: recebe, armazena, organiza e controla o saldo. O conferente responde pela verificação na entrada e na saída, comparando o físico com o documento e registrando o que não bate. Em empresas pequenas a mesma pessoa faz os dois papéis. Se foi o seu caso, escreva o cargo registrado e detalhe as tarefas de conferência, com volume e índice de erro."
+    },
+    {
+      "p": "O que é conferência cega e por que vale citar?",
+      "r": "É a conferência em que você conta a mercadoria sem ver a quantidade informada na nota, e o sistema compara depois. Ela é usada por operações que levam o controle a sério, porque impede que a pessoa apenas confirme o que está escrito. Citar que você trabalha assim, com coletor de dados, mostra ao recrutador que está acostumado a um processo rigoroso."
+    },
+    {
+      "p": "Conferente precisa de curso?",
+      "r": "Em geral as vagas pedem ensino médio completo e experiência em armazém. Cursos de logística, de conferência de cargas e de informática básica ajudam quem está começando. Se a vaga incluir operar empilhadeira ou transpaleteira elétrica, a empresa vai exigir o treinamento de operador; cite o seu, com o ano, se tiver."
+    }
+  ],
+  "relacionadas": ["estoquista", "auxiliar-de-logistica", "operador-de-empilhadeira", "ajudante-geral", "repositor"],
+  "exemplo": {
+    "modelo": "classico",
+    "cor": "#2b3440",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Adriano Cerqueira Lobo",
+        "cargo": "Conferente de recebimento e expedição",
+        "telefone": "(71) 90000-0000",
+        "email": "adriano.lobo@exemplo.com",
+        "cidade": "Simões Filho, BA (CIA Sul)",
+        "linkedin": "",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Conferente de recebimento ou de expedição em centro de distribuição ou transportadora, com disponibilidade para o turno da noite e da madrugada.",
+      "resumo": "Conferente com 6 anos de experiência em recebimento e expedição de centro de distribuição de atacado. Conferência cega por coletor de cerca de 18 veículos por turno e liberação de cargas por rota. Devoluções por erro de carregamento em 0,2% dos volumes em 2025.",
+      "experiencias": [
+        {
+          "cargo": "Conferente",
+          "empresa": "Atacado Recôncavo Distribuição (empresa fictícia)",
+          "local": "Simões Filho, BA",
+          "inicio": "09/2022",
+          "fim": "",
+          "atual": true,
+          "descricao": "Conferência cega por coletor de cerca de 18 veículos por turno no recebimento\nRegistro de avarias com foto e abertura de divergência no sistema no mesmo dia\nDevoluções por erro de carregamento em 0,2% dos volumes expedidos em 2025\n3 inventários gerais com acurácia acima de 99,5%"
+        },
+        {
+          "cargo": "Auxiliar de expedição",
+          "empresa": "Bebidas Baía Norte (empresa fictícia)",
+          "local": "Camaçari, BA",
+          "inicio": "01/2020",
+          "fim": "08/2022",
+          "atual": false,
+          "descricao": "Montagem e conferência de cargas por rota, cerca de 30 caminhões por madrugada\nControle de paletes e de vasilhames retornáveis\nCobertura das folgas dos conferentes a partir de 2021"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Ensino Médio completo",
+          "instituicao": "Colégio Estadual Dois de Julho (fictício)",
+          "inicio": "",
+          "fim": "2018",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Conferência de Cargas e Recebimento",
+          "instituicao": "Curso livre on-line",
+          "ano": "2022",
+          "carga": "20h"
+        },
+        {
+          "nome": "Assistente de Logística",
+          "instituicao": "Escola de formação profissional",
+          "ano": "2019",
+          "carga": "160h"
+        }
+      ],
+      "idiomas": [],
+      "habilidades": [
+        "Conferência cega por coletor",
+        "Conferência contra nota fiscal",
+        "Romaneio de carga",
+        "Registro de divergências",
+        "Sistema de armazém",
+        "Inventário",
+        "Lacre de veículos",
+        "Paleteira elétrica"
+      ],
+      "adicionais": "Disponibilidade para turnos da noite e da madrugada e para trabalhar aos sábados"
+    }
+  }
+}
