@@ -1,0 +1,168 @@
+{
+  "slug": "assistente-administrativo",
+  "profissao": "Assistente Administrativo",
+  "sinonimos": ["assistente administrativa", "assistente de escritório", "assistente adm", "assistente de contratos"],
+  "area": "administrativo",
+  "descricao": "Currículo de assistente administrativo com exemplo completo, objetivos por setor, o que separa o assistente do auxiliar e os erros que barram na triagem.",
+  "intro": "A diferença entre a vaga de auxiliar e a de assistente administrativo está na autonomia. Do assistente se espera que toque um processo do começo ao fim sem alguém conferindo cada passo: controlar contratos, fechar uma medição, montar o relatório do mês, cobrar um fornecedor, preparar a reunião do gestor. Por isso quem seleciona procura no currículo sinais de responsabilidade própria. Escreva o que estava sob o seu controle, com que frequência você entregava e para quem. \"Apoio às rotinas do setor\" descreve um auxiliar; \"responsável pelo controle de 40 contratos de fornecedores\" descreve o cargo que você quer.",
+  "recrutador": [
+    "Processos que você conduzia sozinho, do início à entrega: contratos, medições, faturamento, compras, frota, viagens, facilities.",
+    "Relatórios e controles que você produzia, para quem e com que periodicidade. Planilha que a gerência usa em reunião pesa muito.",
+    "Excel acima do básico: PROCX, tabela dinâmica, SOMASES, validação de dados e gráficos, além de noções de Power BI quando o anúncio pede.",
+    "Sistema de gestão (ERP) e módulos em que você operou: compras, financeiro, fiscal, contratos.",
+    "Comunicação com gente de fora: fornecedores, clientes, prestadores, órgãos públicos, por e-mail e por telefone.",
+    "Evolução na carreira. Passagem de auxiliar a assistente, ou de uma rotina simples a uma mais complexa, é o que confirma o nível."
+  ],
+  "objetivos": [
+    "Assistente administrativo na área de contratos e suprimentos, com 5 anos de experiência em controle de fornecedores, medições e lançamentos em ERP.",
+    "Assistente administrativa em construtora ou empresa de engenharia, com prática em apoio a obras, compras de materiais e relatórios para a gerência.",
+    "Assistente administrativo de frota e logística, com experiência em controle de multas, licenciamento, manutenção e abastecimento de 60 veículos.",
+    "Assistente administrativa em escola ou instituição de ensino, para cuidar de matrículas, contratos de prestação de serviço e atendimento a famílias.",
+    "Assistente administrativo em busca de promoção de carreira: 3 anos como auxiliar no setor de faturamento, com domínio de Excel e emissão de notas de serviço."
+  ],
+  "resumos": [
+    "Assistente administrativa com 6 anos de experiência em empresa de engenharia e em transportadora. Controlo 40 contratos de fornecedores e prestadores, do pedido de compra à medição e à liberação do pagamento, e entrego à gerência o relatório mensal de custos por obra. No Excel uso PROCX, tabela dinâmica e SOMASES todos os dias; no ERP, opero os módulos de compras e de contratos. Fui promovida de auxiliar a assistente em 2023.",
+    "Assistente administrativo com 4 anos em rede de clínicas, responsável pela rotina de 3 unidades: compras de material de consumo, contratos de manutenção, controle de alvarás e de licenças e atendimento aos prestadores. Montei o calendário de vencimentos que a diretoria passou a usar e renegociei os contratos de limpeza e de internet das unidades."
+  ],
+  "habilidadesTecnicas": [
+    "Controle de contratos e de vencimentos",
+    "Excel (PROCX, tabela dinâmica, SOMASES)",
+    "Relatórios gerenciais mensais",
+    "ERP: módulos de compras e contratos",
+    "Pedido de compra e cotação com fornecedores",
+    "Conferência de medições e de notas fiscais",
+    "Emissão de notas fiscais de serviço",
+    "Controle de frota, multas e licenciamento",
+    "Organização de viagens e reembolsos",
+    "Redação de e-mails, atas e comunicados",
+    "Gestão de arquivo digital e de documentos",
+    "Atendimento a fornecedores e prestadores"
+  ],
+  "habilidadesComportamentais": [
+    "Autonomia para tocar processos",
+    "Organização por prazo e prioridade",
+    "Atenção a valores e a cláusulas",
+    "Firmeza educada para cobrar retorno",
+    "Discrição com informações da empresa",
+    "Clareza ao reportar pendências",
+    "Iniciativa para propor melhorias"
+  ],
+  "verbos": [
+    "Controlei",
+    "Elaborei",
+    "Conduzi",
+    "Renegociei",
+    "Acompanhei",
+    "Consolidei",
+    "Estruturei",
+    "Emiti",
+    "Atendi",
+    "Regularizei",
+    "Reduzi",
+    "Automatizei"
+  ],
+  "realizacoes": [
+    "Controlei 40 contratos de fornecedores e prestadores, sem nenhum vencimento perdido em 3 anos.",
+    "Elaborei o relatório mensal de custos por obra, entregue à gerência até o quinto dia útil durante 30 meses seguidos.",
+    "Renegociei 6 contratos de serviços recorrentes na renovação, com economia de cerca de R$ 4 mil por mês.",
+    "Reduzi o prazo de aprovação das medições de 9 para 4 dias ao criar um roteiro de conferência com os engenheiros.",
+    "Regularizei 23 pendências de licenciamento e multas da frota em dois meses e implantei controle de vencimentos por placa.",
+    "Automatizei em planilha a conferência entre pedido de compra e nota fiscal, eliminando a checagem manual de cerca de 300 notas por mês."
+  ],
+  "erros": [
+    "Copiar a descrição de auxiliar e trocar só o nome do cargo. O assistente precisa mostrar o que estava sob responsabilidade dele.",
+    "Escrever \"elaboração de relatórios\" sem dizer qual relatório, para quem e com que frequência.",
+    "Citar o ERP só como \"conhecimento em sistemas\". Diga o nome do sistema ou, pelo menos, os módulos em que você trabalhou.",
+    "Encher a lista de cursos com certificados de poucas horas e deixar de fora a promoção de auxiliar a assistente, que vale mais.",
+    "Usar o mesmo currículo para vaga de contratos, de faturamento e de facilities. A ordem das atividades deve seguir o setor da vaga."
+  ],
+  "perguntas": [
+    {
+      "p": "Qual é a diferença entre auxiliar e assistente administrativo no currículo?",
+      "r": "Em muitas empresas os nomes se misturam, mas a lógica do plano de cargos costuma ser esta: o auxiliar executa tarefas com orientação e conferência; o assistente responde por processos inteiros e resolve os desvios. No currículo isso aparece nos verbos e nos números. Em vez de \"apoio ao setor\", escreva o que você controlava, quantos contratos, notas ou atendimentos, e a quem entregava."
+    },
+    {
+      "p": "Sou auxiliar há anos e faço trabalho de assistente. Posso escrever assistente?",
+      "r": "Escreva o cargo que consta no seu registro, porque a empresa confere na carteira de trabalho digital. O que você pode fazer é mostrar o nível real do trabalho: descreva as responsabilidades de assistente dentro da experiência de auxiliar e peça a vaga de assistente no objetivo. Se quiser, acrescente entre parênteses a área, como \"Auxiliar administrativo (contratos)\"."
+    },
+    {
+      "p": "Preciso de curso superior para ser assistente administrativo?",
+      "r": "Na maior parte das vagas o pedido é ensino médio completo, e o superior em Administração, Gestão ou Contábeis, concluído ou em andamento, aparece como desejável. O que decide costuma ser a experiência na rotina e o Excel. Se você está na faculdade, informe o semestre e o turno, para o recrutador saber que o horário é compatível."
+    }
+  ],
+  "relacionadas": ["auxiliar-administrativo", "secretaria", "auxiliar-financeiro", "comprador", "auxiliar-de-rh"],
+  "exemplo": {
+    "modelo": "classico",
+    "cor": "#17616e",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Camila Rezende Siqueira",
+        "cargo": "Assistente administrativa",
+        "telefone": "(34) 90000-0000",
+        "email": "camila.siqueira@exemplo.com",
+        "cidade": "Uberaba, MG (Mercês)",
+        "linkedin": "",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Assistente administrativa na área de contratos e suprimentos em construtora, empresa de engenharia ou indústria.",
+      "resumo": "Assistente administrativa com 6 anos de experiência em empresa de engenharia e em transportadora. Controle de 40 contratos de fornecedores, da compra à medição, e relatório mensal de custos por obra. Excel com PROCX e tabela dinâmica e ERP nos módulos de compras e contratos.",
+      "experiencias": [
+        {
+          "cargo": "Assistente administrativa",
+          "empresa": "Engetriângulo Obras e Projetos (empresa fictícia)",
+          "local": "Uberaba, MG",
+          "inicio": "04/2023",
+          "fim": "",
+          "atual": true,
+          "descricao": "Controle de 40 contratos de fornecedores e prestadores, sem vencimento perdido\nRelatório mensal de custos por obra entregue à gerência até o quinto dia útil\nPrazo de aprovação das medições reduzido de 9 para 4 dias\nRenegociação de 6 contratos, com economia de cerca de R$ 4 mil por mês"
+        },
+        {
+          "cargo": "Auxiliar administrativa",
+          "empresa": "Transportes Rota do Zebu (empresa fictícia)",
+          "local": "Uberaba, MG",
+          "inicio": "02/2020",
+          "fim": "03/2023",
+          "atual": false,
+          "descricao": "Controle de licenciamento, multas e manutenção de 60 veículos\nLançamento de cerca de 300 notas fiscais por mês no ERP\nAtendimento a motoristas e a oficinas credenciadas"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Tecnólogo em Processos Gerenciais",
+          "instituicao": "Faculdade Vale do Rio Grande (fictícia)",
+          "inicio": "2021",
+          "fim": "2023",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Excel Avançado",
+          "instituicao": "Curso livre on-line",
+          "ano": "2024",
+          "carga": "40h"
+        },
+        {
+          "nome": "Gestão de Contratos",
+          "instituicao": "Curso livre on-line",
+          "ano": "2023",
+          "carga": "16h"
+        }
+      ],
+      "idiomas": [],
+      "habilidades": [
+        "Controle de contratos",
+        "Excel (PROCX e tabela dinâmica)",
+        "Relatórios gerenciais",
+        "ERP de compras e contratos",
+        "Conferência de medições",
+        "Cotação com fornecedores",
+        "Controle de frota",
+        "Redação de e-mails e atas"
+      ],
+      "adicionais": "Promovida de auxiliar a assistente em 2023\nDisponibilidade para visitas a obras na região"
+    }
+  }
+}
