@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   try {
-    var c = JSON.parse(window.localStorage.getItem('cp:consentimento') || 'null');
+    var c = JSON.parse(window.localStorage.getItem('curriculo-pronto:consentimento') || 'null');
     if (c && typeof c === 'object' && c.v === 1 && c.anuncios === true) document.documentElement.setAttribute('data-anuncios', '1');
   } catch (e) {
     /* sem armazenamento: segue sem reservar */

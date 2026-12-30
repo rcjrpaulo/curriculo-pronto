@@ -3,12 +3,14 @@
 
 import { VERSAO_DADOS, gerarId, idValido, novoDocumento } from './modelo.js';
 
-export const CHAVE = 'cp:curriculos:v1';
+export const CHAVE = 'curriculo-pronto:curriculos:v1';
 export const FORMATO_ARQUIVO = 'curriculo-pronto';
 const MAX_DOCUMENTOS = 30;
 // Tamanho máximo do arquivo .json importado (30 currículos com foto cabem com folga).
 export const LIMITE_ARQUIVO = 8_000_000;
-const PREFIXO = 'cp:';
+// Prefixo único de tudo o que o site guarda. Em usuario.github.io/<repo>, vários sites dividem a
+// mesma origem (e o mesmo localStorage): o prefixo evita colisão, e "apagar" só remove estas chaves.
+const PREFIXO = 'curriculo-pronto:';
 
 function estadoInicial() {
   const doc = novoDocumento();

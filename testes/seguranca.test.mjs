@@ -177,7 +177,7 @@ test('localStorage com JSON quebrado ou gigante não derruba o carregamento', ()
 });
 
 test('apagarTudo remove todas as chaves do site e não toca nas de outros sites da mesma origem', () => {
-  const armazem = armazemFalso({ [CHAVE]: '{}', 'cp:carta:v1': '{}', 'cp:mensagem:v1': '{}', 'cp:profissao': 'vendedor', 'cp:consentimento': '{}', 'outro-site:dados': 'fica' });
+  const armazem = armazemFalso({ [CHAVE]: '{}', 'curriculo-pronto:carta:v1': '{}', 'curriculo-pronto:mensagem:v1': '{}', 'curriculo-pronto:profissao': 'vendedor', 'curriculo-pronto:consentimento': '{}', 'outro-site:dados': 'fica' });
   assert.equal(criarArmazenamento(armazem).apagarTudo(), true);
   assert.deepEqual([...armazem._dados.keys()], ['outro-site:dados']);
 });
@@ -285,4 +285,33 @@ test('o repositório não traz configuração de terceiros ligada por padrão', 
   assert.equal(cfg.ga4Id, '');
   assert.equal(cfg.pixChave, '');
   assert.deepEqual(cfg.afiliados, {});
+});
+
+test('origem compartilhada: prefixo único nas chaves, sem clear() e sem service worker', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const pasta = new URL('../src/js/', import.meta.url);
+  const PREFIXO = 'curriculo-pronto:';
+  assert.ok(CHAVE.startsWith(PREFIXO));
+  for (const nome of readdirSync(pasta).filter((n) => n.endsWith('.js'))) {
+    const fonte = readFileSync(new URL(nome, pasta), 'utf8');
+    assert.doesNotMatch(fonte, /(localStorage|sessionStorage|storage|armazem)\.clear\(/, `${nome}: nunca limpar o armazenamento inteiro`);
+    assert.doesNotMatch(fonte, /serviceWorker\s*\.\s*register|indexedDB|document\.cookie/, `${nome}: sem service worker, IndexedDB ou cookie próprios`);
+    // toda chave literal usada com getItem/setItem/removeItem leva o prefixo do site
+    for (const m of fonte.matchAll(/(?:getItem|setItem|removeItem)\(\s*(['"`])([^'"`]*)\1/g)) {
+      assert.ok(m[2].startsWith(PREFIXO), `${nome}: chave "${m[2]}" sem o prefixo ${PREFIXO}`);
+    }
+    for (const m of fonte.matchAll(/['"`](cp:[^'"`]*)['"`]/g)) {
+      assert.ok(nome === 'docx.js', `${nome}: chave antiga "${m[1]}"`);
+    }
+  }
+});
+
+test('apagarTudo remove só as chaves do site, mesmo com outros sites na mesma origem', () => {
+  const armazem = armazemFalso({ [CHAVE]: '{}', 'curriculo-pronto:carta:v1': '{}', 'outro-site:dados': 'x', cp: 'y', 'curriculo-prontoX': 'z' });
+  criarArmazenamento(armazem).apagarTudo();
+  assert.equal(armazem.getItem(CHAVE), null);
+  assert.equal(armazem.getItem('curriculo-pronto:carta:v1'), null);
+  assert.equal(armazem.getItem('outro-site:dados'), 'x');
+  assert.equal(armazem.getItem('cp'), 'y');
+  assert.equal(armazem.getItem('curriculo-prontoX'), 'z');
 });

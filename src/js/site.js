@@ -11,8 +11,8 @@
   var BASE = /^(\/[A-Za-z0-9._~-]+)*$/.test(raiz.getAttribute('data-base') || '') ? raiz.getAttribute('data-base') || '' : '';
   var ADS = /^ca-pub-\d{10,20}$/.test(raiz.getAttribute('data-ads') || '') ? raiz.getAttribute('data-ads') : '';
   var GA = /^G-[A-Z0-9]{4,20}$/.test(raiz.getAttribute('data-ga') || '') ? raiz.getAttribute('data-ga') : '';
-  var PREFIXO = 'cp:';
-  var CHAVE_CONSENTIMENTO = 'cp:consentimento';
+  var PREFIXO = 'curriculo-pronto:';
+  var CHAVE_CONSENTIMENTO = 'curriculo-pronto:consentimento';
 
   // ---------- Pequeno construtor de elementos (sem innerHTML) ----------
   function criar(tag, atributos, filhos) {
@@ -124,7 +124,7 @@
   }
 
   // ---------- Dados guardados neste aparelho ----------
-  // Apaga tudo o que o site guardou no navegador. Só mexe nas chaves do próprio site ("cp:").
+  // Apaga tudo o que o site guardou no navegador. Só mexe nas chaves do próprio site ("curriculo-pronto:").
   function apagarDadosLocais() {
     var apagadas = 0;
     [window.localStorage, window.sessionStorage].forEach(function (armazem) {

@@ -8,7 +8,7 @@ const raiz = document.querySelector('[data-ferramenta]');
 
 if (raiz) {
   const tipo = raiz.dataset.ferramenta; // 'carta' | 'mensagem'
-  const chave = `cp:${tipo}:v1`;
+  const chave = `curriculo-pronto:${tipo}:v1`;
   const campos = Array.from(raiz.querySelectorAll('[data-campo]'));
   const saida = document.querySelector('#saida-corpo');
   const assunto = document.querySelector('#saida-assunto');

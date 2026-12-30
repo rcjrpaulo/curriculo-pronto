@@ -3,6 +3,7 @@
 //   npm run capturas                 -> grava em ./capturas (pasta ignorada pelo git)
 //   CP_SAIDA=/outra/pasta CP_URL=http://localhost:8103/curriculo-pronto npm run capturas
 //   npm run capturas -- /sobre/ /guias/   -> só estes caminhos
+//   CP_CLARO=1 ou CP_ESCURO=1 força o tema; CP_INTEIRA=1 captura a página inteira
 import { mkdir, readFile } from 'node:fs/promises';
 import { mkdtempSync } from 'node:fs';
 import os from 'node:os';
@@ -31,7 +32,9 @@ try {
   for (const tela of TELAS) {
     const pagina = await navegador.newPage();
     await pagina.setViewport(tela);
+    // Sem CP_ESCURO/CP_CLARO, vale o tema do sistema (o site acompanha o sistema).
     if (process.env.CP_ESCURO === '1') await pagina.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
+    if (process.env.CP_CLARO === '1') await pagina.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
     pagina.on('console', (m) => {
       if (m.type() === 'error') {
         problemas++;

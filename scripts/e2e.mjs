@@ -96,7 +96,7 @@ const clicar = (pagina, seletor) =>
     if (!alvo) throw new Error(`não achei ${s}`);
     alvo.click();
   }, seletor);
-const guardado = (pagina) => pagina.evaluate(() => window.localStorage.getItem('cp:curriculos:v1') || '');
+const guardado = (pagina) => pagina.evaluate(() => window.localStorage.getItem('curriculo-pronto:curriculos:v1') || '');
 const semTransbordo = (pagina) => pagina.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 async function gerarPdf(pagina, arquivo) {
   // O botão "Baixar PDF" abre a impressão do navegador. Aqui a janela de impressão é trocada por
@@ -207,7 +207,7 @@ try {
     await pagina.waitForSelector('#nova-habilidade', { visible: true });
     await pagina.type('#nova-habilidade', PESSOA.habilidade);
     await clicar(pagina, '[data-acao="hab-adicionar"]');
-    await pagina.waitForFunction((h) => (window.localStorage.getItem('cp:curriculos:v1') || '').includes(h), {}, PESSOA.habilidade);
+    await pagina.waitForFunction((h) => (window.localStorage.getItem('curriculo-pronto:curriculos:v1') || '').includes(h), {}, PESSOA.habilidade);
   });
 
   await passo('aba "Ver currículo" mostra a folha com os dados', async () => {
@@ -227,7 +227,7 @@ try {
     ok(cores.length >= 5, 'menos de 5 cores para escolher');
     await clicar(pagina, `[data-acao="cor"][data-cor="${cores[2]}"]`);
     await pagina.waitForFunction((c) => document.querySelector('#folha .cv').dataset.cor === c, {}, cores[2]);
-    await pagina.waitForFunction(() => /"modelo":"moderno"/.test(window.localStorage.getItem('cp:curriculos:v1') || ''));
+    await pagina.waitForFunction(() => /"modelo":"moderno"/.test(window.localStorage.getItem('curriculo-pronto:curriculos:v1') || ''));
   });
 
   await passo('recarrega a página e está tudo salvo', async () => {
@@ -317,7 +317,7 @@ try {
       modelo: document.querySelector('#folha .cv').className,
       cor: document.querySelector('#folha .cv').dataset.cor,
       foto: document.querySelectorAll('#folha img').length,
-      guardado: window.localStorage.getItem('cp:curriculos:v1'),
+      guardado: window.localStorage.getItem('curriculo-pronto:curriculos:v1'),
     }));
     ok(r.xss === undefined, `código do arquivo importado rodou (__xss=${r.xss})`);
     ok(r.poluido === undefined, 'Object.prototype foi poluído pelo arquivo importado');
@@ -358,7 +358,7 @@ try {
       JSON.stringify({ versao: 1, ativo: '__proto__', ordem: ['constructor', 'cabc12345', 'naoexiste'], docs: { constructor: { id: 'constructor', curriculo: {} }, cabc12345: { id: 'cabc12345', titulo: '<img src=x onerror=window.__xss=11>', modelo: 'x" onload="window.__xss=12', cor: 'javascript:1', foto: 'javascript:window.__xss=13', curriculo: { pessoal: { nome: { toString: 1 }, site: 'javascript:window.__xss=14' }, experiencias: 'não é lista', habilidades: [1, null, { a: 1 }, '<script>window.__xss=15</script>'] } } } }),
       JSON.stringify({ versao: 1, ordem: 'x'.repeat(50000), docs: 'x'.repeat(50000) }),
     ]) {
-      await pagina.evaluate((v) => window.localStorage.setItem('cp:curriculos:v1', v), valor);
+      await pagina.evaluate((v) => window.localStorage.setItem('curriculo-pronto:curriculos:v1', v), valor);
       await pagina.reload({ waitUntil: 'networkidle0' });
       await pagina.waitForSelector('html[data-editor-pronto="1"]');
       const r = await pagina.evaluate(() => ({
@@ -393,7 +393,7 @@ try {
     await clicar(pagina, '[data-acao="apagar-tudo"]');
     await pagina.waitForSelector('#dlg-confirma[open]');
     await clicar(pagina, '#confirma-sim');
-    await pagina.waitForFunction((n) => !(window.localStorage.getItem('cp:curriculos:v1') || '').includes(n), {}, PESSOA.nome);
+    await pagina.waitForFunction((n) => !(window.localStorage.getItem('curriculo-pronto:curriculos:v1') || '').includes(n), {}, PESSOA.nome);
     const g = await guardado(pagina);
     ok(!g.includes('onerror') && !g.includes('Marina'), 'sobrou dado depois de apagar tudo');
   });
@@ -429,15 +429,18 @@ try {
   await passo('privacidade: "Apagar meus dados deste aparelho" limpa o armazenamento do site', async () => {
     await pagina.goto(`${base}/privacidade/`, { waitUntil: 'networkidle0' });
     await pagina.evaluate(() => {
-      window.localStorage.setItem('cp:carta:v1', '{"nome":"x"}');
+      window.localStorage.setItem('curriculo-pronto:carta:v1', '{"nome":"x"}');
       window.localStorage.setItem('outro-site:chave', 'não é nosso');
     });
-    ok((await pagina.evaluate(() => Object.keys(window.localStorage).filter((k) => k.startsWith('cp:')).length)) >= 2, 'não havia dados para apagar');
+    ok((await pagina.evaluate(() => Object.keys(window.localStorage).filter((k) => k.startsWith('curriculo-pronto:')).length)) >= 2, 'não havia dados para apagar');
     pagina.once('dialog', (d) => d.accept());
     await clicar(pagina, '[data-apagar-dados]');
-    await pagina.waitForFunction(() => Object.keys(window.localStorage).filter((k) => k.startsWith('cp:')).length === 0);
+    await pagina.waitForFunction(() => Object.keys(window.localStorage).filter((k) => k.startsWith('curriculo-pronto:')).length === 0);
     ok((await pagina.evaluate(() => window.localStorage.getItem('outro-site:chave'))) === 'não é nosso', 'apagou chave que não é do site');
     await pagina.evaluate(() => window.localStorage.removeItem('outro-site:chave'));
+    const registros = await pagina.evaluate(async () => ('serviceWorker' in navigator ? (await navigator.serviceWorker.getRegistrations()).length : 0));
+    ok(registros === 0, 'o site registrou um service worker');
+    ok(/Endereço compartilhado com outros sites/.test(await pagina.$eval('main', (m) => m.textContent)) === /\.github\.io$/.test(new URL(cfg.baseUrl).host), 'aviso de endereço compartilhado fora do esperado na política');
   });
 
   await passo('rodapé: "Preferências de privacidade" abre a janela, sem nada para autorizar por padrão', async () => {
@@ -476,7 +479,7 @@ try {
   await passo(`os ${modelos.length} modelos geram PDF A4 com texto de verdade e na ordem de leitura`, async () => {
     ok(modelos.length === 6, `esperava 6 modelos, achei ${modelos.length}`);
     const { nome, empresa } = await pagina.evaluate(() => {
-      const estado = JSON.parse(window.localStorage.getItem('cp:curriculos:v1'));
+      const estado = JSON.parse(window.localStorage.getItem('curriculo-pronto:curriculos:v1'));
       const c = estado.docs[estado.ativo].curriculo;
       return { nome: c.pessoal.nome, empresa: c.experiencias[0].empresa };
     });
@@ -604,7 +607,7 @@ try {
     await pAds.goto(`${origemAds}${basePath}/curriculo-de-vendedor/`, { waitUntil: 'networkidle0' });
     ok(!(await pAds.$('.consentimento')), 'a faixa voltou depois de recusar');
     ok(rede.externas.length === 0, `requisição externa depois de recusar: ${rede.externas}`);
-    const escolha = JSON.parse(await pAds.evaluate(() => window.localStorage.getItem('cp:consentimento')));
+    const escolha = JSON.parse(await pAds.evaluate(() => window.localStorage.getItem('curriculo-pronto:consentimento')));
     ok(escolha.anuncios === false && escolha.estatisticas === false, 'a recusa não foi guardada');
     ok((await pAds.cookies()).length === 0, 'o site gravou cookie');
   });

@@ -8,6 +8,8 @@ export function criarPaginasInstitucionais(site, paginasBase, dataAtualizacao) {
   const { pagina } = paginasBase;
   const dataBr = dataAtualizacao.split('-').reverse().join('/');
   const repo = /^https:\/\/([a-z0-9-]+)\.github\.io\/([A-Za-z0-9._-]+)\/?$/.exec(cfg.baseUrl || '');
+  // Em usuario.github.io/<repo>, todos os sites do mesmo usuário dividem a origem (e o localStorage).
+  const origemCompartilhada = Boolean(repo);
   const urlRepo = repo ? `https://github.com/${repo[1]}/${repo[2]}` : '';
 
   const simples = ({ caminho, titulo, descricao, rotulo, corpo }) =>
@@ -173,6 +175,12 @@ ${site.temGa ? '<li><strong>Estatísticas (Google Analytics 4).</strong> Conta v
 
 <h2 id="seguranca">Segurança</h2>
 <p>O site não tem login, banco de dados nem servidor próprio, o que reduz muito o que pode ser atacado. As páginas usam uma política de segurança de conteúdo (CSP) que impede o carregamento de programas de outros sites, e os arquivos que você importa são conferidos antes de serem abertos. Nenhum sistema é infalível: mantenha o navegador atualizado e não instale extensões desconhecidas, porque extensões podem ler o que está na tela.</p>
+${
+  origemCompartilhada
+    ? `<h3 id="endereco-compartilhado">Endereço compartilhado com outros sites</h3>
+<p>Este site está publicado em um endereço do GitHub Pages (<code>${e(new URL(cfg.baseUrl).host)}</code>) que também hospeda outros sites do mesmo responsável. Para o navegador, sites nesse mesmo endereço dividem a mesma área de armazenamento. Na prática: os dados do seu currículo continuam só no seu aparelho, mas uma página de outro site publicado nesse mesmo endereço conseguiria, tecnicamente, ler ou alterar o que está guardado aqui. Por isso guardamos tudo com um identificador próprio (<code>curriculo-pronto:</code>), o botão de apagar remove só os dados deste site, e tudo o que é lido do navegador é conferido antes de ser usado. Essa limitação deixa de existir quando o site passar a ter domínio próprio. Se preferir não deixar nada guardado, baixe o PDF e use <a href="#seus-dados">Apagar meus dados deste aparelho</a> ao terminar.</p>`
+    : ''
+}
 
 <h2 id="mudancas">Mudanças nesta política</h2>
 <p>Se o funcionamento do site mudar, atualizaremos esta página e a data no topo antes de a mudança entrar em vigor. Dúvidas: <a href="${url('/contato/')}">contato</a>.</p>

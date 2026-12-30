@@ -30,7 +30,9 @@ let secaoAberta = 'pessoal';
 let abaAtiva = 'form';
 let paginasEstimadas = 1;
 let sugestoes = null; // carregado sob demanda de dados/sugestoes.json
-let profissaoEscolhida = lerPreferencia('cp:profissao') || '';
+// Valor lido do navegador é entrada não confiável (outro site da mesma origem pode ter escrito).
+let profissaoEscolhida = lerPreferencia('curriculo-pronto:profissao') || '';
+if (!/^[a-z0-9-]{1,80}$/.test(profissaoEscolhida)) profissaoEscolhida = '';
 let alvoExemplos = null; // { tipo, indice }
 let desfazer = null;
 let temporizadorSalvar = null;
@@ -672,7 +674,7 @@ document.addEventListener('input', (ev) => {
   }
   if (ev.target.id === 'exemplos-profissao') {
     profissaoEscolhida = ev.target.value;
-    gravarPreferencia('cp:profissao', profissaoEscolhida);
+    gravarPreferencia('curriculo-pronto:profissao', profissaoEscolhida);
     renderExemplos();
   }
 });
@@ -1100,7 +1102,7 @@ async function carregarExemplo(slug) {
     // se o currículo anterior estava em branco, ele não precisa ficar na lista
     if (atualVazio && estado.ordem.length > 1) estado = removerDocumento(estado, idAntigo);
     profissaoEscolhida = slug;
-    gravarPreferencia('cp:profissao', slug);
+    gravarPreferencia('curriculo-pronto:profissao', slug);
     salvarAgora();
     secaoAberta = 'pessoal';
     renderTudo();
@@ -1149,7 +1151,7 @@ async function iniciar() {
 
 // Outra aba do mesmo site alterou os dados: recarrega para não sobrescrever.
 window.addEventListener('storage', (ev) => {
-  if (ev.key && ev.key.startsWith('cp:curriculos') && !temporizadorSalvar) {
+  if (ev.key && ev.key.startsWith('curriculo-pronto:curriculos') && !temporizadorSalvar) {
     estado = armazenamento.carregar().estado;
     renderTudo();
   }
