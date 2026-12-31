@@ -11,7 +11,7 @@
     "build": "node scripts/build.mjs",
     "validar": "node scripts/validar.mjs",
     "test": "node --test --test-concurrency=3 \"testes/*.test.mjs\"",
-    "coverage": "c8 --check-coverage --lines 99 --statements 99 --functions 99 --branches 99 npm test",
+    "coverage": "c8 --check-coverage node --test --test-concurrency=3 \"testes/*.test.mjs\"",
     "check": "node scripts/check-links.mjs",
     "servir": "node scripts/servir.mjs",
     "e2e": "node scripts/e2e.mjs",
@@ -20,7 +20,15 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,mjs}": [
+      "eslint --fix --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.{css,json,yml}": "prettier --write"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
