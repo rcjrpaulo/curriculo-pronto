@@ -1,6 +1,6 @@
 // Carregado no <head> só quando o site tem anúncios configurados. Se a pessoa já autorizou os
 // anúncios em uma visita anterior, reserva o espaço deles antes da primeira pintura, para o
-// conteúdo não "pular" depois. Não carrega nada de terceiros: isso fica no site.js.
+// conteúdo não "pular" depois. Não carrega nada de terceiros: isso fica no privacidade.js.
 (function () {
   'use strict';
   try {

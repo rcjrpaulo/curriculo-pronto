@@ -9,7 +9,8 @@ src/js (navegador)  <-  roda sobre o HTML gerado e lê os exemplos em JSON <+
 ```
 
 O validador do conteúdo usa os mesmos `modelo.js` e `verificador.js` do navegador: um exemplo que o editor criticaria não
-passa no build. Fora isso, `scripts/` e `src/js/` não se importam.
+passa no build. As páginas também importam dali o que mostram: `render.js` (exemplos prontos), `modelo.js` (lista de modelos)
+e `carta.js` (situações). O sentido é um só: `scripts/` importa de `src/js/`, nunca o contrário.
 
 ## Geração (`scripts/`)
 
@@ -38,7 +39,8 @@ endereços iguais, e o `check` recusa título ou descrição repetidos.
 | `docx.js`, `docx-moldes.js`, `zip.js` | arquivo do Word, carregado só quando a pessoa baixa |
 | `verificador.js` e `verificador-*.js` | avisos sobre o texto, uma regra por função |
 | `carta.js`, `ferramentas.js` | textos de carta e mensagem; tela das duas páginas |
-| `inicio.js`, `site.js`, `privacidade.js` | scripts clássicos de todas as páginas: menu, copiar, consentimento |
+| `site.js`, `privacidade.js` | scripts clássicos de todas as páginas: menu e copiar; consentimento e apagar dados |
+| `inicio.js` | script clássico que só entra com anúncios ligados: reserva o espaço deles |
 
 O editor é um conjunto de arquivos em torno de uma sessão, o objeto `ed` criado por `criarEditor()`:
 

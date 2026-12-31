@@ -83,7 +83,7 @@ As mensagens de commit seguem o Conventional Commits. As regras do projeto, para
 
 1. Crie o repositório `curriculo-pronto` na conta e envie a branch `main`.
 2. No repositório: Settings > Pages > Build and deployment > Source: **GitHub Actions**.
-3. A cada push na `main` (ou em "Run workflow"), o workflow `.github/workflows/deploy.yml` instala com `npm ci`, roda `npm audit` e o lint, valida o conteúdo, roda os testes, gera o site, roda o `npm run check` e publica.
+3. A cada push na `main` (ou em "Run workflow"), o workflow `.github/workflows/deploy.yml` instala com `npm ci`, roda `npm audit`, o lint e a conferência de formatação, valida o conteúdo, roda os testes, gera o site, roda o `npm run check` e publica.
 
 O site sai em `https://<usuario>.github.io/curriculo-pronto/`. Se o usuário ou o nome do repositório forem outros, ajuste `baseUrl` e `basePath` em `site.config.json`.
 
