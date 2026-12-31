@@ -91,7 +91,7 @@
       "r": "Depende da rede. Muitas promovem pelo resultado e pedem só o ensino médio; outras preferem superior em Administração, Gestão Comercial ou áreas próximas para quem quer passar de gerente a supervisor. Se você está cursando, informe o período e a previsão de término. Cursos curtos de liderança, gestão de varejo e Excel contam, desde que tenham ligação com a rotina da loja."
     }
   ],
-  "relacionadas": ["vendedor", "supervisor-de-vendas", "operador-de-caixa", "atendente"],
+  "relacionadas": ["vendedor", "supervisor-de-vendas", "operador-de-caixa", "balconista", "promotor-de-vendas"],
   "exemplo": {
     "modelo": "executivo",
     "cor": "#7a2e3b",
