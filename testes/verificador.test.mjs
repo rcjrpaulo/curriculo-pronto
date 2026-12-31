@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { emailPoucoProfissional, resumoDaVerificacao, verificar } from '../src/js/verificador.js';
+import { resumoDaVerificacao, verificar } from '../src/js/verificador.js';
+import { emailPoucoProfissional } from '../src/js/verificador-pessoal.js';
 import { novoDocumento } from '../src/js/modelo.js';
 import { docVendedor } from './_apoio.mjs';
 

@@ -80,6 +80,32 @@ const ABERTURAS = {
     'Estou voltando ao mercado de trabalho depois de um período afastado e tenho disponibilidade para começar de imediato.',
 };
 
+function abertura(c) {
+  const vaga = limpo(c.vaga);
+  const empresa = limpo(c.empresa);
+  let texto = vaga ? `Tenho interesse na vaga de ${vaga}` : 'Tenho interesse em trabalhar';
+  if (empresa) texto += ` na empresa ${empresa}`;
+  const onde = trecho(c.ondeViu);
+  if (onde && vaga)
+    texto += `, que encontrei ${/^(n[oa]s?|em|pel[oa]s?|por|através|via)\b/i.test(onde) ? onde : `em ${onde}`}`;
+  texto += '.';
+  const situacao = Object.hasOwn(ABERTURAS, c.situacao) ? c.situacao : 'experiente';
+  return ABERTURAS[situacao] ? `${texto} ${ABERTURAS[situacao]}` : texto;
+}
+
+function fecho(c) {
+  const telefone = limpo(c.telefone);
+  const email = limpo(c.email);
+  const contatos = [telefone && `pelo telefone ${telefone}`, email && `pelo e-mail ${email}`].filter(Boolean);
+  return [
+    'Meu currículo segue em anexo.',
+    frase(c.disponibilidade),
+    `Fico à disposição para uma conversa${contatos.length ? ` ${contatos.join(' ou ')}` : ''}.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
 /*
  * campos: { nome, telefone, email, cidade, vaga, empresa, destinatario, ondeViu, situacao, apresentacao,
  *           ponto1, ponto2, motivo, disponibilidade, tom }
@@ -88,10 +114,8 @@ const ABERTURAS = {
 export function gerarCarta(campos, hoje = new Date()) {
   const c = campos || {};
   const nome = limpo(c.nome);
-  const vaga = limpo(c.vaga);
   const empresa = limpo(c.empresa);
   const tom = c.tom === 'direto' ? 'direto' : 'formal';
-  const situacao = Object.hasOwn(ABERTURAS, c.situacao) ? c.situacao : 'experiente';
   const blocos = [];
 
   const cidade = limpo(c.cidade);
@@ -99,14 +123,7 @@ export function gerarCarta(campos, hoje = new Date()) {
   blocos.push(saudacao(c.destinatario, empresa, tom));
 
   // 1. A que veio
-  let abertura = vaga ? `Tenho interesse na vaga de ${vaga}` : 'Tenho interesse em trabalhar';
-  if (empresa) abertura += ` na empresa ${empresa}`;
-  const onde = trecho(c.ondeViu);
-  if (onde && vaga)
-    abertura += `, que encontrei ${/^(n[oa]s?|em|pel[oa]s?|por|através|via)\b/i.test(onde) ? onde : `em ${onde}`}`;
-  abertura += '.';
-  if (ABERTURAS[situacao]) abertura += ` ${ABERTURAS[situacao]}`;
-  blocos.push(abertura);
+  blocos.push(abertura(c));
 
   // 2. Quem é e o que já fez
   const meio = [frase(c.apresentacao), frase(c.ponto1), frase(c.ponto2)].filter(Boolean);
@@ -117,22 +134,75 @@ export function gerarCarta(campos, hoje = new Date()) {
   if (motivo) blocos.push(`Quero fazer parte da equipe porque ${motivo.replace(/^porque\s+/i, '')}.`);
 
   // 4. Fecho
-  const contatos = [];
-  const telefone = limpo(c.telefone);
-  const email = limpo(c.email);
-  if (telefone) contatos.push(`pelo telefone ${telefone}`);
-  if (email) contatos.push(`pelo e-mail ${email}`);
-  let fecho = 'Meu currículo segue em anexo.';
-  const disp = frase(c.disponibilidade);
-  if (disp) fecho += ` ${disp}`;
-  fecho += contatos.length
-    ? ` Fico à disposição para uma conversa ${contatos.join(' ou ')}.`
-    : ' Fico à disposição para uma conversa.';
-  blocos.push(fecho);
+  blocos.push(fecho(c));
 
   blocos.push(tom === 'direto' ? 'Agradeço a atenção.' : 'Atenciosamente,');
   if (nome) blocos.push(nome);
   return blocos.join('\n\n');
+}
+
+const juntarAssunto = partes => partes.filter(Boolean).join(' - ');
+const ANEXO = 'O currículo está em anexo, em PDF.';
+const PEDIR_ENVIO = 'Posso enviar o currículo em PDF por aqui?';
+
+/*
+ * Um modelo por tipo de mensagem. Recebe os campos já limpos (ver lerCampos) e devolve o assunto, a frase
+ * que diz a que veio e a que fala do anexo (ou, no pedido de retorno, a pergunta sobre o andamento).
+ */
+const MENSAGENS = {
+  resposta: ({ nome, vaga, codigo, souEu, daVaga, naEmpresa, whatsapp }) => ({
+    assunto: juntarAssunto(['Currículo', vaga, nome]) + (codigo ? ` (vaga ${codigo})` : ''),
+    motivo: `${souEu ? `${souEu} e estou` : 'Estou'} enviando meu currículo para ${daVaga}${naEmpresa}${codigo ? ` (código ${codigo})` : ''}.`,
+    envio: whatsapp ? PEDIR_ENVIO : ANEXO,
+  }),
+  espontanea: ({ nome, vaga, eu, naEmpresa, whatsapp }) => ({
+    assunto: juntarAssunto(['Currículo', vaga ? `interesse em ${vaga}` : 'candidatura espontânea', nome]),
+    motivo: `${eu}Sei que talvez não haja vaga aberta agora, mas gostaria de deixar meu currículo${naEmpresa ? ` com vocês${naEmpresa}` : ''}${vaga ? ` para oportunidades de ${vaga}` : ''}.`,
+    envio: whatsapp
+      ? 'Posso enviar o currículo em PDF por aqui ou vocês preferem por e-mail?'
+      : `${ANEXO} Se houver um processo seletivo em andamento ou previsto, gostaria de participar.`,
+  }),
+  indicacao: ({ nome, vaga, eu, quem, daVaga, naEmpresa, whatsapp }) => ({
+    assunto: juntarAssunto(['Currículo', vaga, nome]) + (quem ? ` (indicação de ${quem})` : ''),
+    motivo: `${eu}${quem ? `${quem} me indicou para ${daVaga}${naEmpresa} e me passou este contato.` : `Recebi uma indicação para ${daVaga}${naEmpresa} e este contato.`}`,
+    envio: whatsapp ? PEDIR_ENVIO : ANEXO,
+  }),
+  retorno: ({ nome, vaga, eu, quando, daVaga, naEmpresa }) => ({
+    assunto: juntarAssunto(['Retorno sobre candidatura', vaga, nome]),
+    motivo: `${eu}Enviei meu currículo para ${daVaga}${naEmpresa}${quando} e continuo com interesse.`,
+    envio:
+      'Vocês conseguem me dizer se o processo seletivo ainda está em andamento? Se precisarem de mais alguma informação, envio na hora.',
+  }),
+};
+
+function quandoEnviou(valor) {
+  const quando = limpo(valor);
+  if (!quando) return '';
+  return ` ${/^(em|no|na|h[áa]|dia)\b/i.test(quando) ? quando : `em ${quando}`}`;
+}
+
+function lerCampos(c) {
+  const nome = limpo(c.nome);
+  const vaga = limpo(c.vaga);
+  const empresa = limpo(c.empresa);
+  const souEu = nome ? `Meu nome é ${nome}` : '';
+  return {
+    nome,
+    vaga,
+    souEu,
+    eu: souEu ? `${souEu}. ` : '',
+    codigo: limpo(c.codigo),
+    quem: limpo(c.indicadoPor),
+    quando: quandoEnviou(c.dataEnvio),
+    naEmpresa: empresa ? ` na empresa ${empresa}` : '',
+    daVaga: vaga ? `a vaga de ${vaga}` : 'a vaga',
+    whatsapp: c.canal === 'whatsapp',
+  };
+}
+
+function disposicao(telefone, whatsapp) {
+  const base = 'Fico à disposição para uma conversa.';
+  return telefone && !whatsapp ? `${base} Meu telefone e WhatsApp é ${telefone}.` : base;
 }
 
 /*
@@ -143,77 +213,21 @@ export function gerarCarta(campos, hoje = new Date()) {
 export function gerarMensagem(campos) {
   const c = campos || {};
   const tipo = TIPOS_MENSAGEM.some(t => t.id === c.tipo) ? c.tipo : 'resposta';
-  const whatsapp = c.canal === 'whatsapp';
-  const nome = limpo(c.nome);
-  const vaga = limpo(c.vaga);
-  const empresa = limpo(c.empresa);
-  const dest = limpo(c.destinatario);
-  const codigo = limpo(c.codigo);
+  const lidos = lerCampos(c);
+  const { nome, whatsapp } = lidos;
   const telefone = limpo(c.telefone);
-  const apresentacao = frase(c.apresentacao);
-  const ola = dest ? `Olá, ${dest}.` : 'Olá.';
-  const souEu = nome ? `Meu nome é ${nome}` : '';
-  const naEmpresa = empresa ? ` na empresa ${empresa}` : '';
-  const daVaga = vaga ? `a vaga de ${vaga}` : 'a vaga';
-  const linhas = [];
-  let assunto = '';
-
-  if (tipo === 'resposta') {
-    assunto =
-      ['Currículo', vaga || null, nome || null].filter(Boolean).join(' - ') + (codigo ? ` (vaga ${codigo})` : '');
-    linhas.push(ola);
-    linhas.push(
-      `${souEu ? `${souEu} e estou` : 'Estou'} enviando meu currículo para ${daVaga}${naEmpresa}${codigo ? ` (código ${codigo})` : ''}.`
-    );
-    if (apresentacao) linhas.push(apresentacao);
-    linhas.push(whatsapp ? 'Posso enviar o currículo em PDF por aqui?' : 'O currículo está em anexo, em PDF.');
-  } else if (tipo === 'espontanea') {
-    assunto = ['Currículo', vaga ? `interesse em ${vaga}` : 'candidatura espontânea', nome || null]
-      .filter(Boolean)
-      .join(' - ');
-    linhas.push(ola);
-    linhas.push(
-      `${souEu ? `${souEu}. ` : ''}Sei que talvez não haja vaga aberta agora, mas gostaria de deixar meu currículo${naEmpresa ? ` com vocês${naEmpresa}` : ''}${vaga ? ` para oportunidades de ${vaga}` : ''}.`
-    );
-    if (apresentacao) linhas.push(apresentacao);
-    linhas.push(
-      whatsapp
-        ? 'Posso enviar o currículo em PDF por aqui ou vocês preferem por e-mail?'
-        : 'O currículo está em anexo, em PDF. Se houver um processo seletivo em andamento ou previsto, gostaria de participar.'
-    );
-  } else if (tipo === 'indicacao') {
-    const quem = limpo(c.indicadoPor);
-    assunto =
-      ['Currículo', vaga || null, nome || null].filter(Boolean).join(' - ') + (quem ? ` (indicação de ${quem})` : '');
-    linhas.push(ola);
-    linhas.push(
-      `${souEu ? `${souEu}. ` : ''}${quem ? `${quem} me indicou para ${daVaga}${naEmpresa} e me passou este contato.` : `Recebi uma indicação para ${daVaga}${naEmpresa} e este contato.`}`
-    );
-    if (apresentacao) linhas.push(apresentacao);
-    linhas.push(whatsapp ? 'Posso enviar o currículo em PDF por aqui?' : 'O currículo está em anexo, em PDF.');
-  } else {
-    assunto = ['Retorno sobre candidatura', vaga || null, nome || null].filter(Boolean).join(' - ');
-    const quando = limpo(c.dataEnvio);
-    linhas.push(ola);
-    linhas.push(
-      `${souEu ? `${souEu}. ` : ''}Enviei meu currículo para ${daVaga}${naEmpresa}${quando ? ` ${/^(em|no|na|h[áa]|dia)\b/i.test(quando) ? quando : `em ${quando}`}` : ''} e continuo com interesse.`
-    );
-    linhas.push(
-      'Vocês conseguem me dizer se o processo seletivo ainda está em andamento? Se precisarem de mais alguma informação, envio na hora.'
-    );
-  }
-
-  if (tipo !== 'retorno') {
-    linhas.push(
-      telefone && !whatsapp
-        ? `Fico à disposição para uma conversa. Meu telefone e WhatsApp é ${telefone}.`
-        : 'Fico à disposição para uma conversa.'
-    );
-  }
-  linhas.push('Agradeço a atenção.');
-  if (nome) linhas.push(whatsapp ? nome : [nome, telefone].filter(Boolean).join('\n'));
-
-  return { assunto: whatsapp ? '' : assunto, corpo: linhas.join('\n\n') };
+  const destinatario = limpo(c.destinatario);
+  const { assunto, motivo, envio } = MENSAGENS[tipo](lidos);
+  const paragrafos = [
+    destinatario ? `Olá, ${destinatario}.` : 'Olá.',
+    motivo,
+    tipo !== 'retorno' && frase(c.apresentacao),
+    envio,
+    tipo !== 'retorno' && disposicao(telefone, whatsapp),
+    'Agradeço a atenção.',
+    nome && (whatsapp ? nome : [nome, telefone].filter(Boolean).join('\n')),
+  ];
+  return { assunto: whatsapp ? '' : assunto, corpo: paragrafos.filter(Boolean).join('\n\n') };
 }
 
 export function linkMailto(destino, assunto, corpo) {

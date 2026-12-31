@@ -19,9 +19,11 @@ function estadoInicial() {
   return { versao: VERSAO_DADOS, ativo: doc.id, ordem: [doc.id], docs };
 }
 
+const ehObjeto = v => Boolean(v) && typeof v === 'object';
+
 // Aceita o que vier do localStorage (inclusive lixo) e devolve um estado válido.
 export function normalizarEstado(bruto) {
-  if (!bruto || typeof bruto !== 'object' || !bruto.docs || typeof bruto.docs !== 'object') return estadoInicial();
+  if (!ehObjeto(bruto) || !ehObjeto(bruto.docs)) return estadoInicial();
   // Objetos sem protótipo: uma chave como "__proto__" vinda de fora vira só uma chave ignorada.
   const docs = Object.create(null);
   const ordem = [];
@@ -31,7 +33,7 @@ export function normalizarEstado(bruto) {
     if (ordem.length >= MAX_DOCUMENTOS) break;
     if (!idValido(id) || !Object.hasOwn(bruto.docs, id) || Object.hasOwn(docs, id)) continue;
     const original = bruto.docs[id];
-    if (!original || typeof original !== 'object') continue;
+    if (!ehObjeto(original)) continue;
     const doc = novoDocumento({ ...original, id });
     docs[doc.id] = doc;
     ordem.push(doc.id);
