@@ -1,0 +1,195 @@
+{
+  "slug": "psicologo",
+  "profissao": "Psicólogo",
+  "sinonimos": ["psicóloga", "psicólogo clínico", "psicólogo organizacional", "psicólogo hospitalar", "psicólogo escolar", "neuropsicólogo"],
+  "area": "saude",
+  "descricao": "Currículo de psicólogo com exemplo pronto, onde colocar o CRP, objetivos para clínica, hospital, escola, empresa e assistência social e erros comuns.",
+  "intro": "Psicologia é uma profissão com muitas portas, e o currículo precisa deixar claro por qual delas você entra: clínica, hospital, escola, empresa, assistência social ou avaliação psicológica. Quem seleciona confere primeiro a inscrição ativa no CRP, depois a área de atuação, o público atendido e a abordagem teórica. A seguir vem o que pouca gente escreve: volume de atendimentos, tipo de serviço, instrumentos que você aplica e trabalho em equipe multiprofissional. Tudo isso cabe no papel sem quebrar o sigilo, desde que você descreva o serviço e nunca o paciente.",
+  "recrutador": [
+    "Inscrição ativa no CRP da região onde é a vaga, com o número logo abaixo do nome.",
+    "Área e público: clínica com crianças, adolescentes, adultos ou casais; hospital; escola; recursos humanos; CRAS, CREAS ou CAPS.",
+    "Abordagem teórica e formação complementar: especialização, formação em terapia cognitivo-comportamental, psicanálise, sistêmica, análise do comportamento ou outra.",
+    "Volume e tipo de atendimento: sessões por semana, grupos, plantão psicológico, interconsulta, visitas domiciliares.",
+    "Avaliação psicológica: testes que você aplica e corrige, laudos e relatórios que redige.",
+    "Trabalho com equipe multiprofissional e com a rede: médicos, assistentes sociais, escola, conselho tutelar.",
+    "Para recursos humanos: recrutamento e seleção, entrevistas por competências, treinamento, clima e indicadores da área."
+  ],
+  "objetivos": [
+    "Psicóloga clínica para atendimento de adultos e adolescentes em clínica multiprofissional, com formação em terapia cognitivo-comportamental.",
+    "Psicólogo hospitalar em hospital geral, com experiência em UTI adulto, cuidados paliativos e acolhimento de familiares.",
+    "Psicóloga organizacional na área de recrutamento e seleção, com prática em entrevistas por competências e aplicação de testes psicológicos.",
+    "Psicóloga no Sistema Único de Assistência Social (CRAS ou CREAS), com vivência em acompanhamento familiar, grupos e articulação com a rede de proteção.",
+    "Psicólogo recém-formado, com CRP ativo e estágios em clínica-escola e em CAPS, em busca da primeira oportunidade em saúde mental."
+  ],
+  "resumos": [
+    "Psicóloga clínica com 6 anos de experiência no atendimento de adolescentes e adultos, com queixas de ansiedade, depressão e luto. Atendo cerca de 28 sessões por semana em clínica multiprofissional, na abordagem cognitivo-comportamental, e coordeno um grupo de habilidades sociais para adolescentes. Redijo relatórios e encaminhamentos e faço discussão de casos com psiquiatras e nutricionistas. Especialista em Terapia Cognitivo-Comportamental, com CRP ativo.",
+    "Psicólogo formado em 2026, com inscrição ativa no CRP. Cumpri 720 horas de estágio: um ano em clínica-escola, com 9 pacientes adultos em psicoterapia breve sob supervisão semanal, e um semestre em CAPS, onde participei de oficinas terapêuticas e de acolhimentos. Fui monitor da disciplina de Avaliação Psicológica e tenho prática supervisionada na aplicação de testes de atenção e de personalidade."
+  ],
+  "habilidadesTecnicas": [
+    "Psicoterapia individual",
+    "Avaliação psicológica",
+    "Aplicação e correção de testes psicológicos",
+    "Elaboração de laudos e relatórios",
+    "Entrevista inicial e anamnese",
+    "Atendimento em grupo",
+    "Plantão e acolhimento psicológico",
+    "Psicologia hospitalar e interconsulta",
+    "Orientação a pais e familiares",
+    "Recrutamento e seleção por competências",
+    "Acompanhamento familiar no CRAS e no CREAS",
+    "Atendimento on-line",
+    "Registro em prontuário"
+  ],
+  "habilidadesComportamentais": [
+    "Escuta sem julgamento",
+    "Sigilo profissional",
+    "Empatia com limites claros",
+    "Estabilidade emocional",
+    "Trabalho em equipe multiprofissional",
+    "Clareza na escrita de documentos",
+    "Disposição para supervisão"
+  ],
+  "verbos": [
+    "Atendi",
+    "Avaliei",
+    "Acolhi",
+    "Conduzi",
+    "Apliquei",
+    "Redigi",
+    "Acompanhei",
+    "Orientei",
+    "Encaminhei",
+    "Coordenei",
+    "Selecionei",
+    "Supervisionei"
+  ],
+  "realizacoes": [
+    "Atendi em média 28 sessões por semana em clínica multiprofissional, com taxa de faltas abaixo de 8% após adotar confirmação na véspera.",
+    "Coordenei grupo de habilidades sociais para adolescentes, com 3 turmas de 8 participantes por ano e 85% de frequência.",
+    "Acompanhei cerca de 15 pacientes e familiares por plantão em UTI adulto, com registro em prontuário no mesmo turno.",
+    "Realizei 120 avaliações psicológicas para seleção em um ano, com entrega do laudo em até 3 dias úteis.",
+    "Conduzi 4 grupos de convivência por mês no CRAS, com média de 18 famílias acompanhadas pelo serviço de proteção básica.",
+    "Reduzi o tempo médio de fechamento de vagas operacionais de 32 para 21 dias ao reorganizar a triagem e as entrevistas."
+  ],
+  "erros": [
+    "Deixar o CRP de fora ou escondido no rodapé. Ele deve estar no topo, com o número da região.",
+    "Enviar o mesmo currículo para clínica, hospital e recursos humanos. São áreas com palavras e exigências próprias.",
+    "Descrever casos de pacientes, mesmo sem nome. Fale do serviço, do público e do volume, nunca da história de alguém.",
+    "Listar dez abordagens teóricas como se dominasse todas. Informe a sua linha de trabalho e a formação que a sustenta.",
+    "Citar testes psicológicos que só conheceu em aula como se aplicasse com frequência.",
+    "Prometer resultado ou cura no texto de apresentação. Nenhum profissional sério garante desfecho, e a clínica que lê isso desconfia."
+  ],
+  "perguntas": [
+    {
+      "p": "Onde coloco o CRP no currículo de psicólogo?",
+      "r": "Logo abaixo do nome, junto do título, com o número da região (por exemplo, CRP 06/000000). A lei que criou os Conselhos de Psicologia determina que todo profissional, para exercer a profissão, se inscreva no Conselho Regional da sua área de ação. Se você vai se mudar ou atender em outro estado, informe como está a sua situação no conselho de lá."
+    },
+    {
+      "p": "Sou recém-formado. O que coloco no lugar da experiência?",
+      "r": "Os estágios específicos, que em Psicologia são longos e supervisionados. Informe o local, a área (clínica-escola, hospital, escola, CAPS, empresa), a carga horária, o público e o que você fez: atendimentos, grupos, aplicação de testes, relatórios. Some monitoria, iniciação científica, extensão e voluntariado. Diga que o CRP já está ativo ou em andamento."
+    },
+    {
+      "p": "Devo informar minha abordagem teórica no currículo?",
+      "r": "Em vagas clínicas, sim, porque muitas clínicas e convênios procuram uma linha específica. Informe a abordagem e a formação que a comprova, como especialização ou curso de formação. Em vagas de hospital, assistência social ou recursos humanos, a abordagem pesa menos do que a experiência no tipo de serviço, então ela pode ocupar só uma linha."
+    },
+    {
+      "p": "Como mostrar resultados sem quebrar o sigilo?",
+      "r": "Use números do serviço, e não das pessoas: sessões por semana, grupos conduzidos, avaliações realizadas, prazo de entrega de laudos, taxa de faltas, famílias acompanhadas. Nada disso identifica um paciente e tudo ajuda o selecionador a entender o seu ritmo e o seu tipo de trabalho."
+    }
+  ],
+  "relacionadas": ["assistente-social", "analista-de-rh", "enfermeiro", "pedagogo", "nutricionista"],
+  "fontes": [
+    {
+      "titulo": "Lei nº 5.766/1971, que cria o Conselho Federal e os Conselhos Regionais de Psicologia (art. 10)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l5766.htm",
+      "consultadoEm": "2026-12-30"
+    },
+    {
+      "titulo": "Lei nº 4.119/1962, sobre os cursos de formação em Psicologia e a profissão de psicólogo (art. 13)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/1950-1969/l4119.htm",
+      "consultadoEm": "2026-12-30"
+    }
+  ],
+  "exemplo": {
+    "modelo": "moderno",
+    "cor": "#4b3f8f",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Camila Tolentino Arruda",
+        "cargo": "Psicóloga Clínica | CRP 06/000000 (número fictício)",
+        "telefone": "(11) 90000-0000",
+        "email": "camila.arruda@exemplo.com",
+        "cidade": "São Paulo, SP (Tatuapé)",
+        "linkedin": "linkedin.com/in/camila-arruda-exemplo",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Psicóloga clínica para atendimento de adolescentes e adultos em clínica multiprofissional ou serviço de saúde mental, na abordagem cognitivo-comportamental.",
+      "resumo": "Psicóloga clínica com 6 anos de experiência no atendimento de adolescentes e adultos, na abordagem cognitivo-comportamental. Cerca de 28 sessões por semana, grupo de habilidades sociais e discussão de casos com psiquiatras e nutricionistas. CRP ativo.",
+      "experiencias": [
+        {
+          "cargo": "Psicóloga clínica",
+          "empresa": "Clínica Integrar Saúde Mental (clínica fictícia)",
+          "local": "São Paulo, SP",
+          "inicio": "04/2022",
+          "fim": "",
+          "atual": true,
+          "descricao": "Cerca de 28 sessões semanais de psicoterapia com adolescentes e adultos\nGrupo de habilidades sociais para adolescentes: 3 turmas de 8 participantes por ano\nFaltas abaixo de 8% após adoção de confirmação na véspera\nRelatórios, encaminhamentos e discussão de casos com a equipe"
+        },
+        {
+          "cargo": "Psicóloga (CAPS)",
+          "empresa": "Centro de Atenção Psicossocial Vila Aurora (serviço fictício)",
+          "local": "Guarulhos, SP",
+          "inicio": "02/2020",
+          "fim": "03/2022",
+          "atual": false,
+          "descricao": "Acolhimento e acompanhamento de usuários adultos em sofrimento psíquico grave\nDuas oficinas terapêuticas por semana, com 12 participantes em média\nVisitas domiciliares e reuniões com a rede de saúde do território"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Especialização em Terapia Cognitivo-Comportamental",
+          "instituicao": "Instituto Paulista de Psicologia Aplicada (fictício)",
+          "inicio": "2021",
+          "fim": "2022",
+          "situacao": "Concluído",
+          "detalhe": ""
+        },
+        {
+          "curso": "Graduação em Psicologia",
+          "instituicao": "Universidade Planalto Paulistano (fictícia)",
+          "inicio": "2015",
+          "fim": "2019",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Avaliação de Risco e Manejo de Crise",
+          "instituicao": "Curso de extensão",
+          "ano": "2024",
+          "carga": "30h"
+        },
+        {
+          "nome": "Treinamento de Habilidades Sociais",
+          "instituicao": "Curso de extensão",
+          "ano": "2023",
+          "carga": "40h"
+        }
+      ],
+      "idiomas": [],
+      "habilidades": [
+        "Psicoterapia individual",
+        "Terapia cognitivo-comportamental",
+        "Atendimento de adolescentes",
+        "Grupos terapêuticos",
+        "Entrevista inicial",
+        "Relatórios psicológicos",
+        "Manejo de crise",
+        "Registro em prontuário"
+      ],
+      "adicionais": "CRP 06/000000 (número fictício), inscrição ativa\nDisponibilidade para atendimento à tarde e à noite, presencial e on-line"
+    }
+  }
+}
