@@ -12,7 +12,7 @@ const CANDIDATOS = [
 ];
 
 export function caminhoDoChrome() {
-  const achado = CANDIDATOS.find((c) => c && existsSync(c));
+  const achado = CANDIDATOS.find(c => c && existsSync(c));
   if (!achado) throw new Error('Chrome não encontrado. Defina a variável CHROME_PATH com o caminho do executável.');
   return achado;
 }

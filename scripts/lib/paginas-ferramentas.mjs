@@ -4,7 +4,18 @@
 import { SITUACOES_CARTA, TIPOS_MENSAGEM } from '../../src/js/carta.js';
 import { escaparHtml as e } from './markdown.mjs';
 
-function campo({ id, rotulo, dica, exemplo = '', tipo = 'text', opcional = false, auto = 'off', curto = false, linhas = 0, modo = '' }) {
+function campo({
+  id,
+  rotulo,
+  dica,
+  exemplo = '',
+  tipo = 'text',
+  opcional = false,
+  auto = 'off',
+  curto = false,
+  linhas = 0,
+  modo = '',
+}) {
   const rot = `${e(rotulo)}${opcional ? ' <span class="opcional">opcional</span>' : ''}`;
   const dicaHtml = dica ? `<p class="dica" id="f-${id}-dica">${e(dica)}</p>` : '';
   const desc = dica ? ` aria-describedby="f-${id}-dica"` : '';
@@ -16,7 +27,7 @@ function campo({ id, rotulo, dica, exemplo = '', tipo = 'text', opcional = false
 
 function selecao(id, rotulo, opcoes) {
   return `<div class="campo" data-grupo="${id}"><label for="f-${id}">${e(rotulo)}</label><select id="f-${id}" data-campo="${id}">${opcoes
-    .map((o) => `<option value="${e(o.id)}">${e(o.nome)}</option>`)
+    .map(o => `<option value="${e(o.id)}">${e(o.nome)}</option>`)
     .join('')}</select></div>`;
 }
 
@@ -106,7 +117,13 @@ export function criarPaginasFerramentas(site, paginasBase) {
   <button type="button" class="btn btn--claro" data-imprimir>Imprimir ou salvar em PDF</button>
   <button type="button" class="link link--perigo" data-limpar>Limpar campos</button>
 </div>`;
-    return moldura({ slug: 'gerador-de-carta-de-apresentacao', caminho: '/gerador-de-carta-de-apresentacao/', ferramenta: 'carta', formulario, resultado });
+    return moldura({
+      slug: 'gerador-de-carta-de-apresentacao',
+      caminho: '/gerador-de-carta-de-apresentacao/',
+      ferramenta: 'carta',
+      formulario,
+      resultado,
+    });
   }
 
   function email() {
@@ -145,7 +162,13 @@ export function criarPaginasFerramentas(site, paginasBase) {
   <a class="btn btn--claro" data-abrir-whatsapp href="#" rel="noopener noreferrer external" target="_blank">Abrir no WhatsApp</a>
   <button type="button" class="link link--perigo" data-limpar>Limpar campos</button>
 </div>`;
-    return moldura({ slug: 'gerador-de-email-para-enviar-curriculo', caminho: '/gerador-de-email-para-enviar-curriculo/', ferramenta: 'mensagem', formulario, resultado });
+    return moldura({
+      slug: 'gerador-de-email-para-enviar-curriculo',
+      caminho: '/gerador-de-email-para-enviar-curriculo/',
+      ferramenta: 'mensagem',
+      formulario,
+      resultado,
+    });
   }
 
   void url;

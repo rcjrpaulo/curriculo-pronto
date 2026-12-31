@@ -114,7 +114,10 @@
   #carta-impressao {
     display: block !important;
     white-space: pre-wrap;
-    font: 12pt/1.6 Georgia, "Times New Roman", serif;
+    font:
+      12pt/1.6 Georgia,
+      'Times New Roman',
+      serif;
     color: #000;
     padding: 22mm 22mm;
   }

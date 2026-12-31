@@ -9,7 +9,9 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const raiz = process.env.CP_RAIZ ? path.resolve(process.env.CP_RAIZ) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); // CP_RAIZ: só para os testes
+const raiz = process.env.CP_RAIZ
+  ? path.resolve(process.env.CP_RAIZ)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); // CP_RAIZ: só para os testes
 const dist = path.join(raiz, 'dist');
 const cfg = JSON.parse(await readFile(path.join(raiz, 'site.config.json'), 'utf8'));
 const base = String(cfg.basePath || '').replace(/\/$/, '');
@@ -25,9 +27,9 @@ async function arquivosDe(dir) {
   return saida;
 }
 
-const existe = async (p) => Boolean(await stat(p).catch(() => null));
+const existe = async p => Boolean(await stat(p).catch(() => null));
 const erros = [];
-const paginas = (await arquivosDe(dist)).filter((f) => f.endsWith('.html'));
+const paginas = (await arquivosDe(dist)).filter(f => f.endsWith('.html'));
 const idsPorArquivo = new Map();
 const titulos = new Map();
 const descricoes = new Map();
@@ -38,7 +40,7 @@ const textoDe = new Map();
 for (const arquivo of paginas) {
   const html = await readFile(arquivo, 'utf8');
   textoDe.set(arquivo, html);
-  idsPorArquivo.set(arquivo, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+  idsPorArquivo.set(arquivo, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])));
 }
 
 async function resolver(urlInterna) {
@@ -74,17 +76,26 @@ for (const arquivo of paginas) {
     const esperada = `${origem}${rel.replace(/index\.html$/, '')}`;
     if (canonica !== esperada) erros.push(`${rel}: canonical "${canonica}" diferente de "${esperada}"`);
     if (titulo.length > 90) erros.push(`${rel}: título com ${titulo.length} caracteres (máx. 90)`);
-    if (descricao.length < 70 || descricao.length > 170) erros.push(`${rel}: descrição com ${descricao.length} caracteres (70 a 170)`);
+    if (descricao.length < 70 || descricao.length > 170)
+      erros.push(`${rel}: descrição com ${descricao.length} caracteres (70 a 170)`);
   }
-  for (const marca of ['property="og:title"', 'property="og:image"', 'name="twitter:card"', 'rel="manifest"', 'rel="icon"']) {
+  for (const marca of [
+    'property="og:title"',
+    'property="og:image"',
+    'name="twitter:card"',
+    'rel="manifest"',
+    'rel="icon"',
+  ]) {
     if (!html.includes(marca)) erros.push(`${rel}: falta ${marca}`);
   }
   if (!/<h1[\s>]/.test(html)) erros.push(`${rel}: sem <h1>`);
   if ((html.match(/<h1[\s>]/g) || []).length > 1) erros.push(`${rel}: mais de um <h1>`);
 
   // ----- segurança -----
-  if (!/<meta http-equiv="Content-Security-Policy" content="[^"]*default-src &#39;self&#39;/.test(html)) erros.push(`${rel}: sem Content-Security-Policy`);
-  if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">')) erros.push(`${rel}: sem meta referrer`);
+  if (!/<meta http-equiv="Content-Security-Policy" content="[^"]*default-src &#39;self&#39;/.test(html))
+    erros.push(`${rel}: sem Content-Security-Policy`);
+  if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">'))
+    erros.push(`${rel}: sem meta referrer`);
   for (const m of html.matchAll(/<script\b([^>]*)>/g)) {
     if (!/\ssrc=/.test(m[1]) && !/type="application\/ld\+json"/.test(m[1])) erros.push(`${rel}: script em linha`);
   }
@@ -93,7 +104,8 @@ for (const arquivo of paginas) {
   if (/\son[a-z]+="/.test(html)) erros.push(`${rel}: manipulador de evento em linha (on...=)`);
   for (const m of html.matchAll(/<a\b[^>]*href="https?:\/\/[^"]*"[^>]*>/g)) {
     totalExternos++;
-    if (!/rel="[^"]*noopener[^"]*noreferrer|rel="[^"]*noreferrer[^"]*noopener/.test(m[0])) erros.push(`${rel}: link externo sem rel="noopener noreferrer": ${m[0].slice(0, 90)}`);
+    if (!/rel="[^"]*noopener[^"]*noreferrer|rel="[^"]*noreferrer[^"]*noopener/.test(m[0]))
+      erros.push(`${rel}: link externo sem rel="noopener noreferrer": ${m[0].slice(0, 90)}`);
   }
   for (const m of html.matchAll(/<(?:script|link|img|iframe)\b[^>]*(?:src|href)="(https?:)?\/\/[^"]*"/g)) {
     if (/rel="canonical"/.test(m[0])) continue;
@@ -101,7 +113,7 @@ for (const arquivo of paginas) {
   }
 
   // ----- links e recursos internos -----
-  const alvos = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+  const alvos = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
   for (const alvo of alvos) {
     if (/^(https?:|mailto:|tel:|data:)/.test(alvo)) continue;
     totalLinks++;
@@ -119,14 +131,15 @@ for (const arquivo of paginas) {
     else if (!destino) erros.push(`${rel}: link quebrado ou fora do basePath: ${alvo}`);
     else if (alvo.includes('#') && destino.endsWith('.html')) {
       const ancora = alvo.split('#')[1];
-      if (ancora && !idsPorArquivo.get(destino)?.has(ancora)) erros.push(`${rel}: âncora #${ancora} não existe em ${alvo.split('#')[0]}`);
+      if (ancora && !idsPorArquivo.get(destino)?.has(ancora))
+        erros.push(`${rel}: âncora #${ancora} não existe em ${alvo.split('#')[0]}`);
     }
   }
 }
 
 // ----- sitemap -----
 const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
-const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 for (const loc of locs) {
   if (!loc.startsWith(`${origem}/`)) {
     erros.push(`sitemap: ${loc} fora do baseUrl`);
@@ -135,15 +148,25 @@ for (const loc of locs) {
   const destino = path.join(dist, loc.slice(origem.length), 'index.html');
   if (!(await existe(destino))) erros.push(`sitemap: ${loc} não existe em dist/`);
 }
-if (locs.length !== paginas.length - 1) erros.push(`sitemap: ${locs.length} endereços para ${paginas.length - 1} páginas (sem contar a 404)`);
-for (const obrigatorio of ['robots.txt', 'manifest.webmanifest', 'favicon.svg', 'og.png', '404.html', '_headers', '.nojekyll']) {
+if (locs.length !== paginas.length - 1)
+  erros.push(`sitemap: ${locs.length} endereços para ${paginas.length - 1} páginas (sem contar a 404)`);
+for (const obrigatorio of [
+  'robots.txt',
+  'manifest.webmanifest',
+  'favicon.svg',
+  'og.png',
+  '404.html',
+  '_headers',
+  '.nojekyll',
+]) {
   if (!(await existe(path.join(dist, obrigatorio)))) erros.push(`falta ${obrigatorio} em dist/`);
 }
 
 // ----- CSS e JS: nada de endereço externo -----
-for (const arquivo of (await arquivosDe(path.join(dist, 'assets'))).filter((f) => /\.css$/.test(f))) {
+for (const arquivo of (await arquivosDe(path.join(dist, 'assets'))).filter(f => /\.css$/.test(f))) {
   const css = await readFile(arquivo, 'utf8');
-  if (/url\(\s*["']?(https?:)?\/\//.test(css) || /@import/.test(css)) erros.push(`/${path.relative(dist, arquivo)}: carrega recurso de outro site`);
+  if (/url\(\s*["']?(https?:)?\/\//.test(css) || /@import/.test(css))
+    erros.push(`/${path.relative(dist, arquivo)}: carrega recurso de outro site`);
 }
 
 if (erros.length) {
@@ -152,4 +175,6 @@ if (erros.length) {
   console.error(`\n${erros.length} problema(s) em ${paginas.length} páginas.`);
   process.exit(1);
 }
-console.log(`OK: ${paginas.length} páginas HTML, ${totalLinks} links e recursos internos conferidos, ${totalExternos} links externos com rel seguro, ${locs.length} endereços no sitemap, 0 problemas.`);
+console.log(
+  `OK: ${paginas.length} páginas HTML, ${totalLinks} links e recursos internos conferidos, ${totalExternos} links externos com rel seguro, ${locs.length} endereços no sitemap, 0 problemas.`
+);

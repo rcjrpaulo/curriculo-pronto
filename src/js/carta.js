@@ -2,7 +2,20 @@
 // São modelos com campos: o texto é montado por regras fixas, sem inteligência artificial.
 // Funções puras, testadas em testes/carta.test.mjs.
 
-const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const MESES = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+];
 
 export const SITUACOES_CARTA = [
   { id: 'experiente', nome: 'Já tenho experiência na função' },
@@ -20,7 +33,9 @@ export const TIPOS_MENSAGEM = [
 ];
 
 function limpo(v) {
-  return String(v ?? '').replace(/\s+/g, ' ').trim();
+  return String(v ?? '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 // Garante ponto final e maiúscula no começo de uma frase digitada pela pessoa.
@@ -37,7 +52,8 @@ export function trecho(v) {
   let t = limpo(v).replace(/[.;,]+$/, '');
   if (!t) return '';
   // não mexe em siglas e nomes próprios ("RH", "SENAI", "Maria")
-  if (/^[A-ZÀ-Þ][a-zà-ÿ]/.test(t) && !/^[A-ZÀ-Þ][a-zà-ÿ]+\s+[A-ZÀ-Þ]/.test(t)) t = t.charAt(0).toLowerCase() + t.slice(1);
+  if (/^[A-ZÀ-Þ][a-zà-ÿ]/.test(t) && !/^[A-ZÀ-Þ][a-zà-ÿ]+\s+[A-ZÀ-Þ]/.test(t))
+    t = t.charAt(0).toLowerCase() + t.slice(1);
   return t;
 }
 
@@ -54,10 +70,14 @@ function saudacao(destinatario, empresa, tom) {
 
 const ABERTURAS = {
   experiente: '',
-  'primeiro-emprego': 'Estou em busca do meu primeiro emprego e quero começar em um lugar onde eu possa aprender a rotina e mostrar serviço.',
-  estagio: 'Sou estudante e procuro um estágio para aprender a rotina da área na prática, com responsabilidade desde o primeiro dia.',
-  'mudanca-de-area': 'Venho de outra área e estou em transição de carreira. O que aprendi até aqui tem ligação direta com o que a vaga pede.',
-  retorno: 'Estou voltando ao mercado de trabalho depois de um período afastado e tenho disponibilidade para começar de imediato.',
+  'primeiro-emprego':
+    'Estou em busca do meu primeiro emprego e quero começar em um lugar onde eu possa aprender a rotina e mostrar serviço.',
+  estagio:
+    'Sou estudante e procuro um estágio para aprender a rotina da área na prática, com responsabilidade desde o primeiro dia.',
+  'mudanca-de-area':
+    'Venho de outra área e estou em transição de carreira. O que aprendi até aqui tem ligação direta com o que a vaga pede.',
+  retorno:
+    'Estou voltando ao mercado de trabalho depois de um período afastado e tenho disponibilidade para começar de imediato.',
 };
 
 /*
@@ -82,7 +102,8 @@ export function gerarCarta(campos, hoje = new Date()) {
   let abertura = vaga ? `Tenho interesse na vaga de ${vaga}` : 'Tenho interesse em trabalhar';
   if (empresa) abertura += ` na empresa ${empresa}`;
   const onde = trecho(c.ondeViu);
-  if (onde && vaga) abertura += `, que encontrei ${/^(n[oa]s?|em|pel[oa]s?|por|através|via)\b/i.test(onde) ? onde : `em ${onde}`}`;
+  if (onde && vaga)
+    abertura += `, que encontrei ${/^(n[oa]s?|em|pel[oa]s?|por|através|via)\b/i.test(onde) ? onde : `em ${onde}`}`;
   abertura += '.';
   if (ABERTURAS[situacao]) abertura += ` ${ABERTURAS[situacao]}`;
   blocos.push(abertura);
@@ -104,7 +125,9 @@ export function gerarCarta(campos, hoje = new Date()) {
   let fecho = 'Meu currículo segue em anexo.';
   const disp = frase(c.disponibilidade);
   if (disp) fecho += ` ${disp}`;
-  fecho += contatos.length ? ` Fico à disposição para uma conversa ${contatos.join(' ou ')}.` : ' Fico à disposição para uma conversa.';
+  fecho += contatos.length
+    ? ` Fico à disposição para uma conversa ${contatos.join(' ou ')}.`
+    : ' Fico à disposição para uma conversa.';
   blocos.push(fecho);
 
   blocos.push(tom === 'direto' ? 'Agradeço a atenção.' : 'Atenciosamente,');
@@ -119,7 +142,7 @@ export function gerarCarta(campos, hoje = new Date()) {
  */
 export function gerarMensagem(campos) {
   const c = campos || {};
-  const tipo = TIPOS_MENSAGEM.some((t) => t.id === c.tipo) ? c.tipo : 'resposta';
+  const tipo = TIPOS_MENSAGEM.some(t => t.id === c.tipo) ? c.tipo : 'resposta';
   const whatsapp = c.canal === 'whatsapp';
   const nome = limpo(c.nome);
   const vaga = limpo(c.vaga);
@@ -136,25 +159,35 @@ export function gerarMensagem(campos) {
   let assunto = '';
 
   if (tipo === 'resposta') {
-    assunto = ['Currículo', vaga || null, nome || null].filter(Boolean).join(' - ') + (codigo ? ` (vaga ${codigo})` : '');
+    assunto =
+      ['Currículo', vaga || null, nome || null].filter(Boolean).join(' - ') + (codigo ? ` (vaga ${codigo})` : '');
     linhas.push(ola);
-    linhas.push(`${souEu ? `${souEu} e estou` : 'Estou'} enviando meu currículo para ${daVaga}${naEmpresa}${codigo ? ` (código ${codigo})` : ''}.`);
+    linhas.push(
+      `${souEu ? `${souEu} e estou` : 'Estou'} enviando meu currículo para ${daVaga}${naEmpresa}${codigo ? ` (código ${codigo})` : ''}.`
+    );
     if (apresentacao) linhas.push(apresentacao);
     linhas.push(whatsapp ? 'Posso enviar o currículo em PDF por aqui?' : 'O currículo está em anexo, em PDF.');
   } else if (tipo === 'espontanea') {
-    assunto = ['Currículo', vaga ? `interesse em ${vaga}` : 'candidatura espontânea', nome || null].filter(Boolean).join(' - ');
+    assunto = ['Currículo', vaga ? `interesse em ${vaga}` : 'candidatura espontânea', nome || null]
+      .filter(Boolean)
+      .join(' - ');
     linhas.push(ola);
     linhas.push(
-      `${souEu ? `${souEu}. ` : ''}Sei que talvez não haja vaga aberta agora, mas gostaria de deixar meu currículo${naEmpresa ? ` com vocês${naEmpresa}` : ''}${vaga ? ` para oportunidades de ${vaga}` : ''}.`,
+      `${souEu ? `${souEu}. ` : ''}Sei que talvez não haja vaga aberta agora, mas gostaria de deixar meu currículo${naEmpresa ? ` com vocês${naEmpresa}` : ''}${vaga ? ` para oportunidades de ${vaga}` : ''}.`
     );
     if (apresentacao) linhas.push(apresentacao);
-    linhas.push(whatsapp ? 'Posso enviar o currículo em PDF por aqui ou vocês preferem por e-mail?' : 'O currículo está em anexo, em PDF. Se houver um processo seletivo em andamento ou previsto, gostaria de participar.');
+    linhas.push(
+      whatsapp
+        ? 'Posso enviar o currículo em PDF por aqui ou vocês preferem por e-mail?'
+        : 'O currículo está em anexo, em PDF. Se houver um processo seletivo em andamento ou previsto, gostaria de participar.'
+    );
   } else if (tipo === 'indicacao') {
     const quem = limpo(c.indicadoPor);
-    assunto = ['Currículo', vaga || null, nome || null].filter(Boolean).join(' - ') + (quem ? ` (indicação de ${quem})` : '');
+    assunto =
+      ['Currículo', vaga || null, nome || null].filter(Boolean).join(' - ') + (quem ? ` (indicação de ${quem})` : '');
     linhas.push(ola);
     linhas.push(
-      `${souEu ? `${souEu}. ` : ''}${quem ? `${quem} me indicou para ${daVaga}${naEmpresa} e me passou este contato.` : `Recebi uma indicação para ${daVaga}${naEmpresa} e este contato.`}`,
+      `${souEu ? `${souEu}. ` : ''}${quem ? `${quem} me indicou para ${daVaga}${naEmpresa} e me passou este contato.` : `Recebi uma indicação para ${daVaga}${naEmpresa} e este contato.`}`
     );
     if (apresentacao) linhas.push(apresentacao);
     linhas.push(whatsapp ? 'Posso enviar o currículo em PDF por aqui?' : 'O currículo está em anexo, em PDF.');
@@ -163,13 +196,19 @@ export function gerarMensagem(campos) {
     const quando = limpo(c.dataEnvio);
     linhas.push(ola);
     linhas.push(
-      `${souEu ? `${souEu}. ` : ''}Enviei meu currículo para ${daVaga}${naEmpresa}${quando ? ` ${/^(em|no|na|h[áa]|dia)\b/i.test(quando) ? quando : `em ${quando}`}` : ''} e continuo com interesse.`,
+      `${souEu ? `${souEu}. ` : ''}Enviei meu currículo para ${daVaga}${naEmpresa}${quando ? ` ${/^(em|no|na|h[áa]|dia)\b/i.test(quando) ? quando : `em ${quando}`}` : ''} e continuo com interesse.`
     );
-    linhas.push('Vocês conseguem me dizer se o processo seletivo ainda está em andamento? Se precisarem de mais alguma informação, envio na hora.');
+    linhas.push(
+      'Vocês conseguem me dizer se o processo seletivo ainda está em andamento? Se precisarem de mais alguma informação, envio na hora.'
+    );
   }
 
   if (tipo !== 'retorno') {
-    linhas.push(telefone && !whatsapp ? `Fico à disposição para uma conversa. Meu telefone e WhatsApp é ${telefone}.` : 'Fico à disposição para uma conversa.');
+    linhas.push(
+      telefone && !whatsapp
+        ? `Fico à disposição para uma conversa. Meu telefone e WhatsApp é ${telefone}.`
+        : 'Fico à disposição para uma conversa.'
+    );
   }
   linhas.push('Agradeço a atenção.');
   if (nome) linhas.push(whatsapp ? nome : [nome, telefone].filter(Boolean).join('\n'));

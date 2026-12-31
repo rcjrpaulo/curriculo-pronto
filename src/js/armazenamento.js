@@ -25,7 +25,7 @@ export function normalizarEstado(bruto) {
   // Objetos sem protótipo: uma chave como "__proto__" vinda de fora vira só uma chave ignorada.
   const docs = Object.create(null);
   const ordem = [];
-  const idsNaOrdem = Array.isArray(bruto.ordem) ? bruto.ordem.filter((id) => typeof id === 'string').slice(0, 200) : [];
+  const idsNaOrdem = Array.isArray(bruto.ordem) ? bruto.ordem.filter(id => typeof id === 'string').slice(0, 200) : [];
   const todos = [...idsNaOrdem, ...Object.keys(bruto.docs).slice(0, 200)];
   for (const id of todos) {
     if (ordem.length >= MAX_DOCUMENTOS) break;
@@ -101,12 +101,17 @@ export function duplicarDocumento(estado, id) {
   const original = estado.docs[id];
   if (!original) return estado;
   const copia = JSON.parse(JSON.stringify(original));
-  return adicionarDocumento(estado, { ...copia, titulo: `${original.titulo} (cópia)`.slice(0, 80), criadoEm: undefined, atualizadoEm: undefined });
+  return adicionarDocumento(estado, {
+    ...copia,
+    titulo: `${original.titulo} (cópia)`.slice(0, 80),
+    criadoEm: undefined,
+    atualizadoEm: undefined,
+  });
 }
 
 export function removerDocumento(estado, id) {
   if (!estado.docs[id]) return estado;
-  const ordem = estado.ordem.filter((x) => x !== id);
+  const ordem = estado.ordem.filter(x => x !== id);
   if (ordem.length === 0) return estadoInicial();
   const docs = Object.create(null);
   for (const x of ordem) docs[x] = estado.docs[x];
@@ -129,7 +134,7 @@ export function exportarArquivo(documentos) {
       curriculos: lista,
     },
     null,
-    2,
+    2
   );
 }
 
@@ -137,7 +142,8 @@ export function exportarArquivo(documentos) {
 // Lança Error com mensagem em português se o arquivo não servir.
 export function importarArquivo(texto) {
   if (typeof texto !== 'string') throw new Error('Este arquivo está vazio.');
-  if (texto.length > LIMITE_ARQUIVO) throw new Error('Este arquivo é grande demais para ser um currículo exportado pelo site.');
+  if (texto.length > LIMITE_ARQUIVO)
+    throw new Error('Este arquivo é grande demais para ser um currículo exportado pelo site.');
   if (!texto.trim()) throw new Error('Este arquivo está vazio.');
   let bruto;
   try {
@@ -145,7 +151,8 @@ export function importarArquivo(texto) {
   } catch {
     throw new Error('Este arquivo não é um .json válido.');
   }
-  if (!bruto || typeof bruto !== 'object' || Array.isArray(bruto)) throw new Error('Este arquivo não tem um currículo dentro.');
+  if (!bruto || typeof bruto !== 'object' || Array.isArray(bruto))
+    throw new Error('Este arquivo não tem um currículo dentro.');
   let lista;
   if (bruto.formato === FORMATO_ARQUIVO && Array.isArray(bruto.curriculos)) lista = bruto.curriculos;
   else if (bruto.curriculo && typeof bruto.curriculo === 'object') lista = [bruto];
@@ -154,9 +161,18 @@ export function importarArquivo(texto) {
     throw new Error('Este arquivo foi criado por uma versão mais nova do site. Atualize a página e tente de novo.');
   }
   const docs = lista
-    .filter((d) => d && typeof d === 'object' && d.curriculo && typeof d.curriculo === 'object')
+    .filter(d => d && typeof d === 'object' && d.curriculo && typeof d.curriculo === 'object')
     .slice(0, MAX_DOCUMENTOS)
-    .map((d) => novoDocumento({ titulo: d.titulo, modelo: d.modelo, cor: d.cor, foto: d.foto, curriculo: d.curriculo, id: gerarId() }));
+    .map(d =>
+      novoDocumento({
+        titulo: d.titulo,
+        modelo: d.modelo,
+        cor: d.cor,
+        foto: d.foto,
+        curriculo: d.curriculo,
+        id: gerarId(),
+      })
+    );
   if (docs.length === 0) throw new Error('Não encontrei nenhum currículo neste arquivo.');
   return docs;
 }

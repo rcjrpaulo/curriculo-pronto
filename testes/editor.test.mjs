@@ -15,8 +15,15 @@ const PNG = 'data:image/png;base64,iVBORw0KGgo=';
 
 /** Estado guardado com estes documentos; o primeiro fica aberto. */
 function guardar(...docs) {
-  const prontos = docs.map((d) => novoDocumento({ ...d, atualizadoEm: '2026-12-30T12:00:00.000Z' }));
-  return { [CHAVE]: JSON.stringify({ versao: 1, ativo: prontos[0].id, ordem: prontos.map((d) => d.id), docs: Object.fromEntries(prontos.map((d) => [d.id, d])) }) };
+  const prontos = docs.map(d => novoDocumento({ ...d, atualizadoEm: '2026-12-30T12:00:00.000Z' }));
+  return {
+    [CHAVE]: JSON.stringify({
+      versao: 1,
+      ativo: prontos[0].id,
+      ordem: prontos.map(d => d.id),
+      docs: Object.fromEntries(prontos.map(d => [d.id, d])),
+    }),
+  };
 }
 
 async function editor(t, o = {}) {
@@ -26,8 +33,8 @@ async function editor(t, o = {}) {
   const acao = (nome, resto = '') => p.clicar(`[data-acao="${nome}"]${resto}`);
   return Object.assign(p, {
     acao,
-    passar: (ms) => t.mock.timers.tick(ms),
-    abrir: (secao) => acao('abrir-secao', `[data-secao="${secao}"]`),
+    passar: ms => t.mock.timers.tick(ms),
+    abrir: secao => acao('abrir-secao', `[data-secao="${secao}"]`),
     estado: () => p.guardado(CHAVE),
     atual() {
       const e = p.guardado(CHAVE);
@@ -39,11 +46,14 @@ async function editor(t, o = {}) {
   });
 }
 
-test('primeira visita: formulário em branco, convite para começar e um currículo já guardado', async (t) => {
+test('primeira visita: formulário em branco, convite para começar e um currículo já guardado', async t => {
   const p = await editor(t);
   assert.equal(p.document.documentElement.dataset.editorPronto, '1');
   assert.ok(p.$('#inicio'));
-  assert.deepEqual(p.$$('.sec').map((s) => s.dataset.secao), SECOES.map((s) => s.id));
+  assert.deepEqual(
+    p.$$('.sec').map(s => s.dataset.secao),
+    SECOES.map(s => s.id)
+  );
   assert.equal(p.$('.sec--aberta').id, 'sec-pessoal');
   assert.equal(p.texto('#estado-salvo'), 'Salvo neste aparelho');
   assert.equal(p.estado().ordem.length, 1);
@@ -51,7 +61,7 @@ test('primeira visita: formulário em branco, convite para começar e um curríc
   assert.deepEqual(p.chamadas.buscas, [], 'nada é buscado antes de a pessoa pedir');
 });
 
-test('digitar aparece na prévia, conta no resumo da seção e é salvo depois de uma pausa', async (t) => {
+test('digitar aparece na prévia, conta no resumo da seção e é salvo depois de uma pausa', async t => {
   const p = await editor(t);
   p.digitar('#c-pessoal-nome', 'Maria Souza');
   assert.equal(p.texto('#estado-salvo'), 'Salvando...');
@@ -71,7 +81,7 @@ test('digitar aparece na prévia, conta no resumo da seção e é salvo depois d
   assert.equal(p.texto('[data-situacao="pessoal"]'), '✓');
 });
 
-test('a máscara não atrapalha quem corrige o meio do número', async (t) => {
+test('a máscara não atrapalha quem corrige o meio do número', async t => {
   const p = await editor(t);
   const campo = p.$('#c-pessoal-telefone');
   campo.value = '11912345678';
@@ -82,7 +92,7 @@ test('a máscara não atrapalha quem corrige o meio do número', async (t) => {
   assert.equal(campo.value, '+55 11 91234-5678', 'fora do padrão brasileiro fica como está');
 });
 
-test('fechar a página ou trocar de aplicativo no meio da digitação não perde nada', async (t) => {
+test('fechar a página ou trocar de aplicativo no meio da digitação não perde nada', async t => {
   const p = await editor(t);
   p.evento(p.janela, 'pagehide');
   p.digitar('#c-pessoal-nome', 'Ana');
@@ -96,8 +106,11 @@ test('fechar a página ou trocar de aplicativo no meio da digitação não perde
   assert.equal(p.atual().curriculo.pessoal.nome, 'Ana Lima');
 });
 
-for (const [caso, opcoes] of [['recusa gravar', { armazem: armazemBloqueado() }], ['nega até o acesso ao localStorage', { semAcesso: true }]]) {
-  test(`navegador que ${caso}: o editor funciona e avisa que não salvou`, async (t) => {
+for (const [caso, opcoes] of [
+  ['recusa gravar', { armazem: armazemBloqueado() }],
+  ['nega até o acesso ao localStorage', { semAcesso: true }],
+]) {
+  test(`navegador que ${caso}: o editor funciona e avisa que não salvou`, async t => {
     const p = await editor(t, opcoes);
     assert.equal(p.document.documentElement.dataset.editorPronto, '1');
     assert.equal(p.texto('#estado-salvo'), 'Não foi possível salvar');
@@ -116,7 +129,7 @@ for (const [caso, opcoes] of [['recusa gravar', { armazem: armazemBloqueado() }]
   });
 }
 
-test('seções: abrir, fechar e seguir para a próxima com o foco no primeiro campo', async (t) => {
+test('seções: abrir, fechar e seguir para a próxima com o foco no primeiro campo', async t => {
   const p = await editor(t);
   p.abrir('pessoal');
   assert.equal(p.$('.sec--aberta'), null, 'tocar na seção aberta fecha');
@@ -130,13 +143,13 @@ test('seções: abrir, fechar e seguir para a próxima com o foco no primeiro ca
   assert.equal(p.$('#app-corpo').dataset.aba, 'previa');
 });
 
-test('no celular, seguir para a próxima seção não abre o teclado sozinho', async (t) => {
+test('no celular, seguir para a próxima seção não abre o teclado sozinho', async t => {
   const p = await editor(t, { largura: 390 });
   p.acao('abrir-secao', '[data-secao="objetivo"][data-rolar]');
   assert.equal(p.document.activeElement, p.document.body);
 });
 
-test('contagem de caracteres avisa quando passa do recomendado', async (t) => {
+test('contagem de caracteres avisa quando passa do recomendado', async t => {
   const p = await editor(t);
   p.abrir('objetivo');
   assert.equal(p.texto('[data-contagem="objetivo"]'), '');
@@ -148,7 +161,7 @@ test('contagem de caracteres avisa quando passa do recomendado', async (t) => {
   assert.equal(p.texto('[data-situacao="objetivo"]'), '✓');
 });
 
-test('experiências: adicionar, título automático, data com barra e "trabalho aqui atualmente"', async (t) => {
+test('experiências: adicionar, título automático, data com barra e "trabalho aqui atualmente"', async t => {
   const p = await editor(t);
   p.abrir('experiencias');
   assert.match(p.texto('[data-acao="adicionar"]'), /Adicionar uma experiência/);
@@ -176,9 +189,13 @@ test('experiências: adicionar, título automático, data com barra e "trabalho 
   assert.equal(p.texto('[data-situacao="experiencias"]'), '1');
 });
 
-test('curso e idioma novos usam o artigo masculino', async (t) => {
+test('curso e idioma novos usam o artigo masculino', async t => {
   const p = await editor(t);
-  for (const [secao, novo, botao] of [['cursos', 'Novo curso', 'um curso'], ['idiomas', 'Novo idioma', 'um idioma'], ['formacao', 'Nova formação', 'uma formação']]) {
+  for (const [secao, novo, botao] of [
+    ['cursos', 'Novo curso', 'um curso'],
+    ['idiomas', 'Novo idioma', 'um idioma'],
+    ['formacao', 'Nova formação', 'uma formação'],
+  ]) {
     p.abrir(secao);
     assert.ok(p.texto('[data-acao="adicionar"]').endsWith(botao), secao);
     p.acao('adicionar');
@@ -192,17 +209,25 @@ test('curso e idioma novos usam o artigo masculino', async (t) => {
   assert.deepEqual(p.atual().curriculo.idiomas, [{ idioma: 'Inglês', nivel: 'Avançado' }]);
 });
 
-test('reordenar e remover itens, com Desfazer', async (t) => {
-  const cursos = ['A', 'B', 'C'].map((nome) => ({ nome }));
+test('reordenar e remover itens, com Desfazer', async t => {
+  const cursos = ['A', 'B', 'C'].map(nome => ({ nome }));
   const p = await editor(t, { salvo: guardar({ curriculo: { cursos } }) });
-  const ordem = () => p.$$('.item__titulo').map((x) => x.textContent).join('');
+  const ordem = () =>
+    p
+      .$$('.item__titulo')
+      .map(x => x.textContent)
+      .join('');
   p.abrir('cursos');
   p.acao('descer', '[data-i="0"]');
   assert.equal(ordem(), 'BAC');
   assert.equal(p.document.activeElement.dataset.i, '1', 'o foco acompanha o item');
   p.acao('descer', '[data-i="1"]');
   assert.equal(ordem(), 'BCA');
-  assert.equal(p.document.activeElement.dataset.acao, 'subir', 'no fim da lista, o foco vai para o botão que ainda funciona');
+  assert.equal(
+    p.document.activeElement.dataset.acao,
+    'subir',
+    'no fim da lista, o foco vai para o botão que ainda funciona'
+  );
   p.acao('subir', '[data-i="2"]');
   assert.equal(ordem(), 'BAC');
   const primeiro = p.$('[data-acao="subir"][data-i="0"]');
@@ -225,9 +250,9 @@ test('reordenar e remover itens, com Desfazer', async (t) => {
   assert.equal(ordem(), 'AC');
 });
 
-test('habilidades: por botão, Enter, vírgula e sugestão, sem repetir e até 40', async (t) => {
+test('habilidades: por botão, Enter, vírgula e sugestão, sem repetir e até 40', async t => {
   const p = await editor(t);
-  const habs = () => p.$$('.tags li span').map((x) => x.textContent);
+  const habs = () => p.$$('.tags li span').map(x => x.textContent);
   p.abrir('habilidades');
   p.$('#nova-habilidade').value = ' Excel ; Word,excel\n ';
   p.acao('hab-adicionar');
@@ -259,14 +284,14 @@ test('habilidades: por botão, Enter, vírgula e sugestão, sem repetir e até 4
   assert.equal(habs().at(-1).length, 80);
 });
 
-test('com todas as sugestões usadas, a caixa de sugestões some', async (t) => {
+test('com todas as sugestões usadas, a caixa de sugestões some', async t => {
   const { HABILIDADES_COMUNS } = await import('../src/js/editor-campos.js');
   const p = await editor(t, { salvo: guardar({ curriculo: { habilidades: HABILIDADES_COMUNS } }) });
   p.abrir('habilidades');
   assert.equal(p.$('.rapidos'), null);
 });
 
-test('informações adicionais: inserir uma linha pronta mantém o que já estava escrito', async (t) => {
+test('informações adicionais: inserir uma linha pronta mantém o que já estava escrito', async t => {
   const p = await editor(t);
   p.abrir('adicionais');
   p.acao('inserir-linha', '[data-texto="CNH categoria B"]');
@@ -277,7 +302,7 @@ test('informações adicionais: inserir uma linha pronta mantém o que já estav
   assert.equal(p.$('#c-adicionais').selectionStart, p.$('#c-adicionais').value.length);
 });
 
-test('modelo e cor: a prévia muda, a escolha é salva e valor adulterado é ignorado', async (t) => {
+test('modelo e cor: a prévia muda, a escolha é salva e valor adulterado é ignorado', async t => {
   const p = await editor(t, { salvo: guardar(docVendedor({ modelo: 'classico', cor: '#123abc' })) });
   assert.ok(p.$('.opcao-cor--livre').classList.contains('opcao-cor--ativa'), 'cor fora da paleta');
   assert.equal(p.$('.opcao-cor--livre').style.getPropertyValue('--amostra'), '#123abc');
@@ -301,8 +326,11 @@ test('modelo e cor: a prévia muda, a escolha é salva e valor adulterado é ign
   assert.equal(p.atual().cor, '#00ff00');
 });
 
-test('foto: cortada em quadrado no próprio aparelho, trocada e removida', async (t) => {
-  const p = await editor(t, { salvo: guardar(docVendedor({ modelo: 'moderno' })), imagem: { largura: 800, altura: 1000 } });
+test('foto: cortada em quadrado no próprio aparelho, trocada e removida', async t => {
+  const p = await editor(t, {
+    salvo: guardar(docVendedor({ modelo: 'moderno' })),
+    imagem: { largura: 800, altura: 1000 },
+  });
   let abriu = 0;
   p.$('#arquivo-foto').click = () => abriu++;
   p.acao('foto-escolher');
@@ -326,7 +354,7 @@ test('foto: cortada em quadrado no próprio aparelho, trocada e removida', async
   assert.match(p.texto('#area-foto'), /Adicionar foto/);
 });
 
-test('foto: arquivo que não é imagem ou está corrompido dá um aviso claro', async (t) => {
+test('foto: arquivo que não é imagem ou está corrompido dá um aviso claro', async t => {
   const p = await editor(t, { imagem: { quebrada: true } });
   await p.escolherArquivo('#arquivo-foto', new File(['x'], 'x.html', { type: 'text/html' }));
   assert.match(p.aviso(), /Escolha um arquivo de imagem/);
@@ -336,16 +364,22 @@ test('foto: arquivo que não é imagem ou está corrompido dá um aviso claro', 
   assert.equal(p.atual().foto, '');
 });
 
-test('prévia: escala pela largura, marca as quebras e avisa quando passa de duas páginas', async (t) => {
-  const px = (mm) => (mm * 96) / 25.4;
+test('prévia: escala pela largura, marca as quebras e avisa quando passa de duas páginas', async t => {
+  const px = mm => (mm * 96) / 25.4;
   // margem de 20 px em cima e embaixo; conteúdo de 2,5 páginas úteis
   const altura = 40 + (px(297) - 40) * 2.5;
-  const p = await editor(t, { salvo: guardar(docVendedor()), medidas: { largura: px(210) / 2, altura, margem: { cv: '20px' } } });
+  const p = await editor(t, {
+    salvo: guardar(docVendedor()),
+    medidas: { largura: px(210) / 2, altura, margem: { cv: '20px' } },
+  });
   assert.equal(p.$('#folha').style.getPropertyValue('--escala'), '0.5');
   assert.equal(p.$('#folha').dataset.paginas, '2.5');
   assert.equal(p.texto('#info-paginas'), 'Cerca de 3 páginas');
   assert.ok(p.$('#info-paginas').classList.contains('alerta'));
-  assert.deepEqual(p.$$('.quebra').map((q) => q.textContent), ['página 2', 'página 3']);
+  assert.deepEqual(
+    p.$$('.quebra').map(q => q.textContent),
+    ['página 2', 'página 3']
+  );
   p.abrir('objetivo');
   p.digitar('#c-objetivo', 'Vendas');
   p.quadro();
@@ -357,8 +391,12 @@ test('prévia: escala pela largura, marca as quebras e avisa quando passa de dua
   assert.equal(p.$$('.quebra').length, 0);
 });
 
-test('prévia: margem no corpo do modelo e navegador sem ResizeObserver', async (t) => {
-  const p = await editor(t, { semResizeObserver: true, salvo: guardar(docVendedor({ modelo: 'moderno' })), medidas: { largura: 400, altura: 3000, margem: { 'cv-corpo': '20px' } } });
+test('prévia: margem no corpo do modelo e navegador sem ResizeObserver', async t => {
+  const p = await editor(t, {
+    semResizeObserver: true,
+    salvo: guardar(docVendedor({ modelo: 'moderno' })),
+    medidas: { largura: 400, altura: 3000, margem: { 'cv-corpo': '20px' } },
+  });
   // (3000 − 40) ÷ (1122,52 − 40) = 2,73
   assert.equal(p.$('#folha').dataset.paginas, '2.73');
   p.medidas.altura = 100;
@@ -369,7 +407,7 @@ test('prévia: margem no corpo do modelo e navegador sem ResizeObserver', async 
   assert.equal(p.$('#folha').dataset.paginas, '1', 'sem currículo na folha não há o que medir');
 });
 
-test('verificador: aponta, leva até o campo e reconhece um currículo limpo', async (t) => {
+test('verificador: aponta, leva até o campo e reconhece um currículo limpo', async t => {
   const p = await editor(t, { salvo: guardar(docVendedor()) });
   assert.match(p.texto('#resumo-avisos'), /^Nenhum problema encontrado/);
   assert.ok(p.$('[data-contador-avisos]').hidden);
@@ -381,7 +419,7 @@ test('verificador: aponta, leva até o campo e reconhece um currículo limpo', a
   p.digitar('#c-experiencias-0-inicio', '');
   p.digitar('#c-experiencias-0-descricao', '');
   p.quadro();
-  const niveis = p.$$('.aviso-item__nivel').map((x) => x.textContent);
+  const niveis = p.$$('.aviso-item__nivel').map(x => x.textContent);
   assert.deepEqual(niveis, [...niveis].sort(), 'o que é para corrigir vem primeiro');
   assert.ok(niveis.includes('Corrigir') && niveis.includes('Pode melhorar'), niveis.join());
   assert.match(p.texto('#resumo-avisos'), /para corrigir e \d+ que pode/);
@@ -393,20 +431,23 @@ test('verificador: aponta, leva até o campo e reconhece um currículo limpo', a
   assert.equal(p.$('#app-corpo').dataset.aba, 'form');
 });
 
-test('verificador: um ou vários pontos a melhorar, e atalho para trocar de modelo', async (t) => {
+test('verificador: um ou vários pontos a melhorar, e atalho para trocar de modelo', async t => {
   const doc = docVendedor({ modelo: 'executivo' });
   doc.curriculo.experiencias = [];
   const p = await editor(t, { salvo: guardar(doc) });
   assert.match(p.texto('#resumo-avisos'), /^1 que pode melhorar\./);
   p.abrir('resumo');
-  p.digitar('#c-resumo', 'TRABALHEI EM LOJAS E ESCRITÓRIOS DE VÁRIAS CIDADES, SEMPRE COM ATENDIMENTO AO PÚBLICO E VENDAS');
+  p.digitar(
+    '#c-resumo',
+    'TRABALHEI EM LOJAS E ESCRITÓRIOS DE VÁRIAS CIDADES, SEMPRE COM ATENDIMENTO AO PÚBLICO E VENDAS'
+  );
   p.quadro();
   assert.match(p.texto('#resumo-avisos'), /^[2-9] que podem melhorar\./);
   p.clicar('.aviso-item [data-aba="previa"]');
   assert.equal(p.$('#app-corpo').dataset.aba, 'previa');
 });
 
-test('abas do celular funcionam com toque e com as setas do teclado', async (t) => {
+test('abas do celular funcionam com toque e com as setas do teclado', async t => {
   const p = await editor(t, { medidas: { largura: 400, altura: 500 } });
   const aba = () => p.$('[aria-selected="true"]').id;
   p.clicar('#aba-previa');
@@ -424,7 +465,7 @@ test('abas do celular funcionam com toque e com as setas do teclado', async (t) 
   assert.equal(aba(), 'aba-verificar');
 });
 
-test('baixar PDF: salva antes, usa o nome da pessoa no arquivo e devolve o título da página', async (t) => {
+test('baixar PDF: salva antes, usa o nome da pessoa no arquivo e devolve o título da página', async t => {
   const p = await editor(t, { salvo: guardar(docVendedor()) });
   const titulo = p.document.title;
   p.digitar('#c-pessoal-nome', 'Ana Lima');
@@ -447,7 +488,7 @@ test('baixar PDF: salva antes, usa o nome da pessoa no arquivo e devolve o títu
   assert.match(p.texto('#impressao'), /Ana Lima/);
 });
 
-test('baixar Word: o arquivo tem o texto do currículo; se falhar, avisa', async (t) => {
+test('baixar Word: o arquivo tem o texto do currículo; se falhar, avisa', async t => {
   const p = await editor(t, { salvo: guardar(docVendedor()) });
   p.acao('baixar-docx');
   await p.esperar();
@@ -455,7 +496,7 @@ test('baixar Word: o arquivo tem o texto do currículo; se falhar, avisa', async
   assert.match(nome, /\.docx$/);
   assert.equal(blob.type, TIPO_DOCX);
   const partes = lerZip(new Uint8Array(await blob.arrayBuffer()));
-  const xml = new TextDecoder().decode(partes.find((x) => x.nome === 'word/document.xml').dados);
+  const xml = new TextDecoder().decode(partes.find(x => x.nome === 'word/document.xml').dados);
   assert.ok(xml.includes(docVendedor().curriculo.pessoal.nome));
   assert.match(p.aviso(), /Arquivo Word baixado/);
   p.passar(2000);
@@ -468,9 +509,9 @@ test('baixar Word: o arquivo tem o texto do currículo; se falhar, avisa', async
   assert.match(p.aviso(), /Não foi possível gerar o arquivo Word/);
 });
 
-test('meus currículos: novo, renomear, duplicar, abrir, apagar e desfazer', async (t) => {
+test('meus currículos: novo, renomear, duplicar, abrir, apagar e desfazer', async t => {
   const p = await editor(t, { salvo: guardar(docVendedor({ titulo: 'Loja' })) });
-  const lista = () => p.$$('#lista-curriculos .doc strong').map((x) => x.textContent);
+  const lista = () => p.$$('#lista-curriculos .doc strong').map(x => x.textContent);
   p.acao('abrir-curriculos');
   assert.ok(p.$('#dlg-curriculos').open);
   assert.deepEqual(lista(), ['Loja']);
@@ -505,7 +546,7 @@ test('meus currículos: novo, renomear, duplicar, abrir, apagar e desfazer', asy
   assert.equal(p.atual().titulo, 'Loja');
 });
 
-test('exportar um ou todos e importar de volta', async (t) => {
+test('exportar um ou todos e importar de volta', async t => {
   const p = await editor(t, { salvo: guardar(docVendedor({ titulo: 'Loja' }), { titulo: 'Outro' }) });
   p.acao('doc-exportar');
   p.acao('doc-exportar-todos');
@@ -521,15 +562,28 @@ test('exportar um ou todos e importar de volta', async (t) => {
   assert.equal(p.estado().ordem.length, 2);
   await p.escolherArquivo('#arquivo-importar', new File([todos.blob], 'x.json'));
   assert.match(p.aviso(), /2 currículos importados/);
-  assert.deepEqual(p.estado().ordem.map((id) => p.estado().docs[id].titulo), ['Loja', 'Outro', 'Loja', 'Outro']);
+  assert.deepEqual(
+    p.estado().ordem.map(id => p.estado().docs[id].titulo),
+    ['Loja', 'Outro', 'Loja', 'Outro']
+  );
   await p.escolherArquivo('#arquivo-importar', new File([um.blob], 'x.json'));
   assert.match(p.aviso(), /Currículo importado\./);
 });
 
-test('importar: arquivo hostil vira texto, arquivo grande ou quebrado é recusado', async (t) => {
+test('importar: arquivo hostil vira texto, arquivo grande ou quebrado é recusado', async t => {
   const p = await editor(t);
-  const mau = novoDocumento({ titulo: PAYLOADS[0], curriculo: { pessoal: { nome: PAYLOADS[1], cargo: PAYLOADS[2] }, cursos: PAYLOADS.map((nome) => ({ nome })), habilidades: PAYLOADS } });
-  await p.escolherArquivo('#arquivo-importar', new File([exportarArquivo({ ...mau, foto: 'javascript:alert(1)' })], 'mau.json'));
+  const mau = novoDocumento({
+    titulo: PAYLOADS[0],
+    curriculo: {
+      pessoal: { nome: PAYLOADS[1], cargo: PAYLOADS[2] },
+      cursos: PAYLOADS.map(nome => ({ nome })),
+      habilidades: PAYLOADS,
+    },
+  });
+  await p.escolherArquivo(
+    '#arquivo-importar',
+    new File([exportarArquivo({ ...mau, foto: 'javascript:alert(1)' })], 'mau.json')
+  );
   p.quadro();
   p.acao('abrir-curriculos');
   p.abrir('cursos');
@@ -545,8 +599,10 @@ test('importar: arquivo hostil vira texto, arquivo grande ou quebrado é recusad
   assert.equal(p.estado().ordem.length, antes);
 });
 
-test('apagar tudo: pede confirmação e remove só o que é deste site', async (t) => {
-  const p = await editor(t, { salvo: { ...guardar(docVendedor()), 'curriculo-pronto:carta:v1': '{}', 'outro-site:x': '1' } });
+test('apagar tudo: pede confirmação e remove só o que é deste site', async t => {
+  const p = await editor(t, {
+    salvo: { ...guardar(docVendedor()), 'curriculo-pronto:carta:v1': '{}', 'outro-site:x': '1' },
+  });
   p.acao('abrir-curriculos');
   p.acao('apagar-tudo');
   assert.ok(p.janela.localStorage.getItem('curriculo-pronto:carta:v1'));
@@ -557,7 +613,7 @@ test('apagar tudo: pede confirmação e remove só o que é deste site', async (
   assert.match(p.aviso(), /Tudo apagado/);
 });
 
-test('frases prontas: escolhe a profissão, usa o texto e pode desfazer a troca', async (t) => {
+test('frases prontas: escolhe a profissão, usa o texto e pode desfazer a troca', async t => {
   const p = await editor(t);
   p.abrir('objetivo');
   p.acao('exemplos');
@@ -581,14 +637,14 @@ test('frases prontas: escolhe a profissão, usa o texto e pode desfazer a troca'
   assert.equal(p.chamadas.buscas.length, 1, 'os exemplos são baixados uma vez só');
 });
 
-test('frases prontas em experiências e habilidades', async (t) => {
+test('frases prontas em experiências e habilidades', async t => {
   const p = await editor(t, { salvo: { [PROFISSAO]: 'vendedor' } });
   p.abrir('experiencias');
   p.acao('adicionar');
   p.acao('exemplos');
   await p.esperar();
   assert.match(p.texto('#exemplos-lista'), /troque pelos seus, e só use o que for verdade/);
-  const [a, b] = p.$$('[data-acao="usar-exemplo"]').map((x) => x.dataset.texto);
+  const [a, b] = p.$$('[data-acao="usar-exemplo"]').map(x => x.dataset.texto);
   p.clicar(p.$$('[data-acao="usar-exemplo"]')[0]);
   p.clicar(p.$$('[data-acao="usar-exemplo"]')[1]);
   assert.equal(p.$('#c-experiencias-0-descricao').value, `${a}\n${b}`);
@@ -605,15 +661,20 @@ test('frases prontas em experiências e habilidades', async (t) => {
   assert.match(p.aviso(), /Habilidade adicionada/);
 });
 
-test('exemplos: sem conexão avisa, e profissão guardada adulterada é ignorada', async (t) => {
+test('exemplos: sem conexão avisa, e profissão guardada adulterada é ignorada', async t => {
   const p = await editor(t, { salvo: { [PROFISSAO]: '"><img src=x>' }, fetch: async () => ({ ok: false }) });
   p.acao('abrir-exemplo-pronto');
   await p.esperar();
   assert.match(p.texto('#exemplos-lista'), /Não consegui carregar os exemplos/);
 });
 
-test('exemplos: profissão sem frases daquele tipo mostra a lista vazia, sem erro', async (t) => {
-  const p = await editor(t, { fetch: async () => ({ ok: true, json: async () => ({ profissoes: [{ slug: 'nova', nome: 'Nova <b>', habilidades: [] }] }) }) });
+test('exemplos: profissão sem frases daquele tipo mostra a lista vazia, sem erro', async t => {
+  const p = await editor(t, {
+    fetch: async () => ({
+      ok: true,
+      json: async () => ({ profissoes: [{ slug: 'nova', nome: 'Nova <b>', habilidades: [] }] }),
+    }),
+  });
   p.abrir('resumo');
   p.acao('exemplos');
   await p.esperar();
@@ -622,7 +683,7 @@ test('exemplos: profissão sem frases daquele tipo mostra a lista vazia, sem err
   assert.equal(p.$('#exemplos-profissao b'), null);
 });
 
-test('exemplo pronto: abre no lugar do currículo em branco e não apaga um já preenchido', async (t) => {
+test('exemplo pronto: abre no lugar do currículo em branco e não apaga um já preenchido', async t => {
   const p = await editor(t);
   p.acao('abrir-exemplo-pronto');
   await p.esperar();
@@ -643,12 +704,15 @@ test('exemplo pronto: abre no lugar do currículo em branco e não apaga um já 
   assert.equal(p.chamadas.buscas.length, 3, 'endereço inválido nem é buscado');
 });
 
-test('exemplo sem nome de profissão usa o endereço como título', async (t) => {
-  const p = await editor(t, { busca: '?exemplo=vendedor', fetch: async () => ({ ok: true, json: async () => ({ profissao: { x: 1 }, curriculo: {} }) }) });
+test('exemplo sem nome de profissão usa o endereço como título', async t => {
+  const p = await editor(t, {
+    busca: '?exemplo=vendedor',
+    fetch: async () => ({ ok: true, json: async () => ({ profissao: { x: 1 }, curriculo: {} }) }),
+  });
   assert.equal(p.atual().titulo, 'Exemplo: vendedor');
 });
 
-test('endereço com ?modelo e ?exemplo: abre pronto e limpa o endereço', async (t) => {
+test('endereço com ?modelo e ?exemplo: abre pronto e limpa o endereço', async t => {
   const p = await editor(t, { busca: '?modelo=executivo&exemplo=vendedor', largura: 390 });
   assert.equal(p.$('#app-corpo').dataset.aba, 'previa', 'no celular já mostra o resultado');
   p.passar(350);
@@ -656,13 +720,13 @@ test('endereço com ?modelo e ?exemplo: abre pronto e limpa o endereço', async 
   assert.equal(p.document.location.search, '');
 });
 
-test('endereço com ?modelo sozinho e no computador', async (t) => {
+test('endereço com ?modelo sozinho e no computador', async t => {
   const p = await editor(t, { busca: '?modelo=criativo' });
   assert.equal(p.atual().modelo, 'criativo');
   assert.equal(p.$('#app-corpo').dataset.aba, 'form');
 });
 
-test('endereço hostil ou exemplo que não existe: segue com o currículo da pessoa', async (t) => {
+test('endereço hostil ou exemplo que não existe: segue com o currículo da pessoa', async t => {
   for (const busca of ['?modelo=<script>&exemplo=../../x', `?exemplo=${'a'.repeat(81)}`]) {
     const p = await editor(t, { busca });
     assert.deepEqual(p.chamadas.buscas, []);
@@ -674,9 +738,9 @@ test('endereço hostil ou exemplo que não existe: segue com o currículo da pes
   assert.equal(p.$('#app-corpo').dataset.aba, 'form');
 });
 
-test('configuração do <html> adulterada não muda para onde o editor busca dados', async (t) => {
+test('configuração do <html> adulterada não muda para onde o editor busca dados', async t => {
   const p = await editor(t, {
-    antes: (d) => Object.assign(d.documentElement.dataset, { base: '//mau.invalid', v: '<x>' }),
+    antes: d => Object.assign(d.documentElement.dataset, { base: '//mau.invalid', v: '<x>' }),
     fetch: async () => ({ ok: false }),
   });
   p.acao('abrir-exemplo-pronto');
@@ -684,9 +748,9 @@ test('configuração do <html> adulterada não muda para onde o editor busca dad
   assert.deepEqual(p.chamadas.buscas, ['/dados/sugestoes.json?v=']);
 });
 
-test('site publicado na raiz do domínio, sem base nem versão', async (t) => {
+test('site publicado na raiz do domínio, sem base nem versão', async t => {
   const p = await editor(t, {
-    antes: (d) => ['data-base', 'data-v'].forEach((a) => d.documentElement.removeAttribute(a)),
+    antes: d => ['data-base', 'data-v'].forEach(a => d.documentElement.removeAttribute(a)),
     fetch: async () => ({ ok: false }),
   });
   p.acao('abrir-exemplo-pronto');
@@ -694,9 +758,9 @@ test('site publicado na raiz do domínio, sem base nem versão', async (t) => {
   assert.deepEqual(p.chamadas.buscas, ['/dados/sugestoes.json?v=']);
 });
 
-test('outra aba mudou os dados: a tela acompanha, sem atropelar o que está sendo digitado', async (t) => {
+test('outra aba mudou os dados: a tela acompanha, sem atropelar o que está sendo digitado', async t => {
   const p = await editor(t);
-  const deFora = (nome) => p.janela.localStorage.setItem(CHAVE, guardar({ curriculo: { pessoal: { nome } } })[CHAVE]);
+  const deFora = nome => p.janela.localStorage.setItem(CHAVE, guardar({ curriculo: { pessoal: { nome } } })[CHAVE]);
   deFora('Veio da outra aba');
   for (const key of [null, 'outro-site:x']) p.evento(p.janela, 'storage', { key });
   assert.equal(p.$('#c-pessoal-nome').value, '');
@@ -708,10 +772,17 @@ test('outra aba mudou os dados: a tela acompanha, sem atropelar o que está send
   assert.equal(p.$('#c-pessoal-nome').value, 'Digitando');
 });
 
-test('campo com caminho adulterado não altera nada nem polui protótipos', async (t) => {
+test('campo com caminho adulterado não altera nada nem polui protótipos', async t => {
   const p = await editor(t);
   const antes = JSON.stringify(p.atual().curriculo);
-  for (const caminho of ['__proto__.poluido', 'constructor.prototype.poluido', 'experiencias.9.cargo', 'pessoal.nome.length.x', 'pessoal.inventado', '']) {
+  for (const caminho of [
+    '__proto__.poluido',
+    'constructor.prototype.poluido',
+    'experiencias.9.cargo',
+    'pessoal.nome.length.x',
+    'pessoal.inventado',
+    '',
+  ]) {
     p.$('#c-pessoal-cargo').dataset.caminho = caminho;
     p.digitar('#c-pessoal-cargo', 'x');
   }
@@ -720,7 +791,7 @@ test('campo com caminho adulterado não altera nada nem polui protótipos', asyn
   assert.equal({}.poluido, undefined);
 });
 
-test('o formulário não é enviado e clique fora dos botões não faz nada', async (t) => {
+test('o formulário não é enviado e clique fora dos botões não faz nada', async t => {
   const p = await editor(t);
   assert.ok(p.evento(p.$('#form'), 'submit').defaultPrevented);
   p.clicar('h1');
@@ -730,16 +801,17 @@ test('o formulário não é enviado e clique fora dos botões não faz nada', as
   assert.ok(p.$('#aviso').hidden);
 });
 
-test('currículo com foto guardada em PNG continua com ela ao reabrir', async (t) => {
+test('currículo com foto guardada em PNG continua com ela ao reabrir', async t => {
   const p = await editor(t, { salvo: guardar(docVendedor({ foto: PNG, modelo: 'moderno' })) });
   assert.equal(p.$('#area-foto img').getAttribute('src'), PNG);
   assert.ok(p.$(`#folha img[src="${PNG}"]`));
 });
 
 /** N currículos preenchidos, com nomes "Pessoa 1", "Pessoa 2"… */
-const cheios = (n) => Array.from({ length: n }, (_, i) => ({ ...docVendedor(), id: undefined, titulo: `Pessoa ${i + 1}` }));
+const cheios = n =>
+  Array.from({ length: n }, (_, i) => ({ ...docVendedor(), id: undefined, titulo: `Pessoa ${i + 1}` }));
 
-test('lista cheia: criar, duplicar, importar e abrir exemplo avisam e não apagam nenhum currículo', async (t) => {
+test('lista cheia: criar, duplicar, importar e abrir exemplo avisam e não apagam nenhum currículo', async t => {
   const p = await editor(t, { salvo: guardar(...cheios(30)) });
   const antes = p.estado().ordem;
   assert.equal(antes.length, 30);
@@ -757,7 +829,7 @@ test('lista cheia: criar, duplicar, importar e abrir exemplo avisam e não apaga
   assert.deepEqual(p.estado().ordem, antes);
 });
 
-test('lista cheia com o currículo aberto em branco: o exemplo entra no lugar dele', async (t) => {
+test('lista cheia com o currículo aberto em branco: o exemplo entra no lugar dele', async t => {
   const p = await editor(t, { salvo: guardar({}, ...cheios(29)) });
   const [branco, ...outros] = p.estado().ordem;
   p.$('#exemplos-lista').innerHTML = '<button data-acao="carregar-curriculo-exemplo" data-slug="vendedor"></button>';
@@ -768,10 +840,13 @@ test('lista cheia com o currículo aberto em branco: o exemplo entra no lugar de
   assert.deepEqual(p.estado().ordem.slice(1), outros);
 });
 
-test('importar mais do que cabe: entra o que cabe e o aviso diz quantos ficaram de fora', async (t) => {
+test('importar mais do que cabe: entra o que cabe e o aviso diz quantos ficaram de fora', async t => {
   const p = await editor(t, { salvo: guardar(...cheios(29)) });
   const antes = p.estado().ordem;
-  await p.escolherArquivo('#arquivo-importar', new File([exportarArquivo(['A', 'B', 'C'].map((titulo) => novoDocumento({ ...docVendedor(), titulo })))], 'x.json'));
+  await p.escolherArquivo(
+    '#arquivo-importar',
+    new File([exportarArquivo(['A', 'B', 'C'].map(titulo => novoDocumento({ ...docVendedor(), titulo })))], 'x.json')
+  );
   assert.match(p.aviso(), /Importei 1 de 3 currículos/);
   assert.equal(p.atual().titulo, 'A');
   assert.deepEqual(p.estado().ordem.slice(1), antes);

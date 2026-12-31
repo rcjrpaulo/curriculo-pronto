@@ -6,13 +6,15 @@ import { corValida, linhas, normalizarCurriculo, periodo } from './modelo.js';
 import { criarZip } from './zip.js';
 
 function x(s) {
-  return String(s ?? '')
-    // caracteres de controle não são aceitos em XML 1.0
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return (
+    String(s ?? '')
+      // caracteres de controle não são aceitos em XML 1.0
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+  );
 }
 
 function r(texto, props = '') {
@@ -26,7 +28,10 @@ function p(estilo, conteudo) {
 const CINZA = '<w:color w:val="555F6B"/>';
 
 function itemComPeriodo(titulo, per) {
-  return p('ItemTitulo', r(titulo, '<w:b/>') + (per ? `<w:r><w:tab/></w:r>${r(per, `${CINZA}<w:sz w:val="19"/>`)}` : ''));
+  return p(
+    'ItemTitulo',
+    r(titulo, '<w:b/>') + (per ? `<w:r><w:tab/></w:r>${r(per, `${CINZA}<w:sz w:val="19"/>`)}` : '')
+  );
 }
 
 export function documentoXml(documento) {
@@ -36,17 +41,19 @@ export function documentoXml(documento) {
 
   if (pes.nome.trim()) partes.push(p('Nome', r(pes.nome.trim())));
   if (pes.cargo.trim()) partes.push(p('Cargo', r(pes.cargo.trim())));
-  const contato = [pes.telefone, pes.email, pes.cidade, pes.linkedin, pes.site, pes.idade].map((v) => v.trim()).filter(Boolean);
+  const contato = [pes.telefone, pes.email, pes.cidade, pes.linkedin, pes.site, pes.idade]
+    .map(v => v.trim())
+    .filter(Boolean);
   if (contato.length) partes.push(p('Contato', r(contato.join('  |  '))));
 
-  const secao = (titulo) => partes.push(p('Secao', r(titulo)));
-  const paragrafos = (texto) =>
+  const secao = titulo => partes.push(p('Secao', r(titulo)));
+  const paragrafos = texto =>
     String(texto)
       .split(/\r?\n/)
-      .map((t) => t.trim())
+      .map(t => t.trim())
       .filter(Boolean)
-      .forEach((t) => partes.push(p('Normal', r(t))));
-  const marcadores = (texto) => linhas(texto).forEach((l) => partes.push(p('Marcador', r(l))));
+      .forEach(t => partes.push(p('Normal', r(t))));
+  const marcadores = texto => linhas(texto).forEach(l => partes.push(p('Marcador', r(l))));
 
   if (c.objetivo.trim()) {
     secao('Objetivo');
@@ -57,7 +64,7 @@ export function documentoXml(documento) {
     paragrafos(c.resumo);
   }
 
-  const exps = c.experiencias.filter((e) => e.cargo.trim() || e.empresa.trim() || e.descricao.trim());
+  const exps = c.experiencias.filter(e => e.cargo.trim() || e.empresa.trim() || e.descricao.trim());
   if (exps.length) {
     secao('Experiência profissional');
     for (const e of exps) {
@@ -68,7 +75,7 @@ export function documentoXml(documento) {
     }
   }
 
-  const forms = c.formacao.filter((f) => f.curso.trim() || f.instituicao.trim());
+  const forms = c.formacao.filter(f => f.curso.trim() || f.instituicao.trim());
   if (forms.length) {
     secao('Formação');
     for (const f of forms) {
@@ -80,7 +87,7 @@ export function documentoXml(documento) {
     }
   }
 
-  const cursos = c.cursos.filter((k) => k.nome.trim());
+  const cursos = c.cursos.filter(k => k.nome.trim());
   if (cursos.length) {
     secao('Cursos e certificações');
     for (const k of cursos) {
@@ -89,7 +96,7 @@ export function documentoXml(documento) {
     }
   }
 
-  const idiomas = c.idiomas.filter((k) => k.idioma.trim());
+  const idiomas = c.idiomas.filter(k => k.idioma.trim());
   if (idiomas.length) {
     secao('Idiomas');
     for (const k of idiomas) partes.push(p('Marcador', r(`${k.idioma.trim()}: ${k.nivel}`)));
@@ -128,16 +135,31 @@ function estilosXml(cor) {
     '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
     estilo('Nome', 'Nome', '<w:spacing w:after="20"/>', '<w:b/><w:sz w:val="44"/><w:szCs w:val="44"/>') +
     estilo('Cargo', 'Cargo', '<w:spacing w:after="40"/>', '<w:b/><w:sz w:val="24"/><w:szCs w:val="24"/>') +
-    estilo('Contato', 'Contato', `<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="6" w:color="${cor}"/></w:pBdr><w:spacing w:after="80"/>`, '<w:color w:val="555F6B"/><w:sz w:val="19"/><w:szCs w:val="19"/>') +
+    estilo(
+      'Contato',
+      'Contato',
+      `<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="6" w:color="${cor}"/></w:pBdr><w:spacing w:after="80"/>`,
+      '<w:color w:val="555F6B"/><w:sz w:val="19"/><w:szCs w:val="19"/>'
+    ) +
     estilo(
       'Secao',
       'Seção',
       '<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="2" w:color="D5DADF"/></w:pBdr><w:spacing w:before="260" w:after="90"/>',
-      `<w:b/><w:caps/><w:color w:val="${cor}"/><w:spacing w:val="14"/><w:sz w:val="21"/><w:szCs w:val="21"/>`,
+      `<w:b/><w:caps/><w:color w:val="${cor}"/><w:spacing w:val="14"/><w:sz w:val="21"/><w:szCs w:val="21"/>`
     ) +
-    estilo('ItemTitulo', 'Item', '<w:keepNext/><w:tabs><w:tab w:val="right" w:pos="9638"/></w:tabs><w:spacing w:before="110" w:after="0"/>', '') +
+    estilo(
+      'ItemTitulo',
+      'Item',
+      '<w:keepNext/><w:tabs><w:tab w:val="right" w:pos="9638"/></w:tabs><w:spacing w:before="110" w:after="0"/>',
+      ''
+    ) +
     estilo('ItemSub', 'Item (empresa)', '<w:keepNext/><w:spacing w:after="30"/>', '<w:color w:val="555F6B"/>') +
-    estilo('Marcador', 'Marcador', '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:after="20"/><w:ind w:left="340" w:hanging="227"/>', '') +
+    estilo(
+      'Marcador',
+      'Marcador',
+      '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:after="20"/><w:ind w:left="340" w:hanging="227"/>',
+      ''
+    ) +
     '</w:styles>'
   );
 }
@@ -204,6 +226,6 @@ export function gerarDocx(documento, quando = new Date()) {
       { nome: 'word/_rels/document.xml.rels', dados: RELS_DOCUMENTO },
       { nome: 'docProps/core.xml', dados: propriedadesXml(documento, quando) },
     ],
-    quando,
+    quando
   );
 }

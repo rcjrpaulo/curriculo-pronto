@@ -59,8 +59,10 @@ export function checarFontes(erros, caminho, fontes) {
   fontes.forEach((f, i) => {
     if (!checarChaves(erros, `${caminho}[${i}]`, f, ['titulo', 'url'], ['consultadoEm'])) return;
     checarTexto(erros, `${caminho}[${i}].titulo`, f.titulo, 5, 200);
-    if (typeof f.url !== 'string' || !/^https:\/\/[^\s]+$/.test(f.url)) erros.push(`${caminho}[${i}].url: precisa ser um endereço https`);
-    if (f.consultadoEm !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(f.consultadoEm)) erros.push(`${caminho}[${i}].consultadoEm: use AAAA-MM-DD`);
+    if (typeof f.url !== 'string' || !/^https:\/\/[^\s]+$/.test(f.url))
+      erros.push(`${caminho}[${i}].url: precisa ser um endereço https`);
+    if (f.consultadoEm !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(f.consultadoEm))
+      erros.push(`${caminho}[${i}].consultadoEm: use AAAA-MM-DD`);
   });
 }
 
@@ -68,7 +70,8 @@ export function checarFontes(erros, caminho, fontes) {
 export function validarExemplo(exemplo, caminho = 'exemplo') {
   const erros = [];
   if (!checarChaves(erros, caminho, exemplo, ['modelo', 'cor', 'curriculo'])) return erros;
-  if (!IDS_MODELOS.includes(exemplo.modelo)) erros.push(`${caminho}.modelo: "${exemplo.modelo}" não existe (use ${IDS_MODELOS.join(', ')})`);
+  if (!IDS_MODELOS.includes(exemplo.modelo))
+    erros.push(`${caminho}.modelo: "${exemplo.modelo}" não existe (use ${IDS_MODELOS.join(', ')})`);
   if (!corValida(exemplo.cor)) erros.push(`${caminho}.cor: use uma cor no formato #rrggbb`);
 
   const c = exemplo.curriculo;
@@ -80,22 +83,29 @@ export function validarExemplo(exemplo, caminho = 'exemplo') {
   if (JSON.stringify(normalizado) !== JSON.stringify(c)) {
     erros.push(
       `${caminho}.curriculo: não está no formato canônico. Precisa ter exatamente os campos, na ordem e com os tipos de curriculoVazio() em src/js/modelo.js ` +
-        '(todos os campos presentes, mesmo vazios; "situacao" e "nivel" com valores permitidos; habilidades sem itens vazios).',
+        '(todos os campos presentes, mesmo vazios; "situacao" e "nivel" com valores permitidos; habilidades sem itens vazios).'
     );
     return erros;
   }
   const p = c.pessoal;
-  if (p.nome.trim().split(/\s+/).length < 2) erros.push(`${caminho}.curriculo.pessoal.nome: use nome e sobrenome fictícios`);
-  if (!/^\(\d{2}\) 9\d{4}-0000$/.test(p.telefone)) erros.push(`${caminho}.curriculo.pessoal.telefone: use um número claramente fictício no formato "(DD) 9XXXX-0000"`);
-  if (!/^[a-z0-9._-]+@exemplo\.com$/.test(p.email)) erros.push(`${caminho}.curriculo.pessoal.email: use um e-mail fictício terminado em @exemplo.com`);
+  if (p.nome.trim().split(/\s+/).length < 2)
+    erros.push(`${caminho}.curriculo.pessoal.nome: use nome e sobrenome fictícios`);
+  if (!/^\(\d{2}\) 9\d{4}-0000$/.test(p.telefone))
+    erros.push(`${caminho}.curriculo.pessoal.telefone: use um número claramente fictício no formato "(DD) 9XXXX-0000"`);
+  if (!/^[a-z0-9._-]+@exemplo\.com$/.test(p.email))
+    erros.push(`${caminho}.curriculo.pessoal.email: use um e-mail fictício terminado em @exemplo.com`);
   if (!p.cidade.trim()) erros.push(`${caminho}.curriculo.pessoal.cidade: informe cidade e UF`);
-  if (p.linkedin && !/^linkedin\.com\/in\/[a-z0-9-]+-exemplo$/.test(p.linkedin)) erros.push(`${caminho}.curriculo.pessoal.linkedin: deixe vazio ou use "linkedin.com/in/nome-exemplo"`);
-  if (p.site && !/exemplo\.com/.test(p.site)) erros.push(`${caminho}.curriculo.pessoal.site: deixe vazio ou use um endereço em exemplo.com`);
+  if (p.linkedin && !/^linkedin\.com\/in\/[a-z0-9-]+-exemplo$/.test(p.linkedin))
+    erros.push(`${caminho}.curriculo.pessoal.linkedin: deixe vazio ou use "linkedin.com/in/nome-exemplo"`);
+  if (p.site && !/exemplo\.com/.test(p.site))
+    erros.push(`${caminho}.curriculo.pessoal.site: deixe vazio ou use um endereço em exemplo.com`);
   if (!c.objetivo.trim()) erros.push(`${caminho}.curriculo.objetivo: o exemplo precisa de objetivo`);
   if (c.formacao.length < 1) erros.push(`${caminho}.curriculo.formacao: o exemplo precisa de pelo menos uma formação`);
-  if (c.habilidades.length < 6 || c.habilidades.length > 12) erros.push(`${caminho}.curriculo.habilidades: use de 6 a 12 habilidades (tem ${c.habilidades.length})`);
+  if (c.habilidades.length < 6 || c.habilidades.length > 12)
+    erros.push(`${caminho}.curriculo.habilidades: use de 6 a 12 habilidades (tem ${c.habilidades.length})`);
   for (const [i, e] of c.experiencias.entries()) {
-    if (e.inicio && !lerData(e.inicio)) erros.push(`${caminho}.curriculo.experiencias[${i}].inicio: data inválida "${e.inicio}" (use MM/AAAA ou AAAA)`);
+    if (e.inicio && !lerData(e.inicio))
+      erros.push(`${caminho}.curriculo.experiencias[${i}].inicio: data inválida "${e.inicio}" (use MM/AAAA ou AAAA)`);
     if (e.fim && !lerData(e.fim)) erros.push(`${caminho}.curriculo.experiencias[${i}].fim: data inválida "${e.fim}"`);
     if (e.atual && e.fim) erros.push(`${caminho}.curriculo.experiencias[${i}]: se "atual" é true, deixe "fim" vazio`);
   }
@@ -104,19 +114,35 @@ export function validarExemplo(exemplo, caminho = 'exemplo') {
 
   // O exemplo tem de passar no nosso próprio verificador sem nada a corrigir.
   const avisos = verificar({ modelo: exemplo.modelo, curriculo: c }, { hoje: new Date('2026-12-30T12:00:00Z') });
-  for (const a of avisos.filter((x) => x.nivel === 'corrigir')) {
+  for (const a of avisos.filter(x => x.nivel === 'corrigir')) {
     erros.push(`${caminho}.curriculo: o verificador do site acusa "${a.titulo}" (${a.id})`);
   }
   const tolerados = new Set(['intervalo', 'sem-numeros', 'modelo-sem-experiencia', 'habilidades-poucas']);
-  for (const a of avisos.filter((x) => x.nivel === 'melhorar' && !tolerados.has(x.id))) {
-    erros.push(`${caminho}.curriculo: o verificador do site sugere "${a.titulo}" (${a.id}). O exemplo deve estar limpo.`);
+  for (const a of avisos.filter(x => x.nivel === 'melhorar' && !tolerados.has(x.id))) {
+    erros.push(
+      `${caminho}.curriculo: o verificador do site sugere "${a.titulo}" (${a.id}). O exemplo deve estar limpo.`
+    );
   }
   return erros;
 }
 
 const CAMPOS_PROFISSAO = [
-  'slug', 'profissao', 'area', 'descricao', 'intro', 'recrutador', 'objetivos', 'resumos', 'habilidadesTecnicas',
-  'habilidadesComportamentais', 'verbos', 'realizacoes', 'erros', 'perguntas', 'relacionadas', 'exemplo',
+  'slug',
+  'profissao',
+  'area',
+  'descricao',
+  'intro',
+  'recrutador',
+  'objetivos',
+  'resumos',
+  'habilidadesTecnicas',
+  'habilidadesComportamentais',
+  'verbos',
+  'realizacoes',
+  'erros',
+  'perguntas',
+  'relacionadas',
+  'exemplo',
 ];
 const CAMPOS_PROFISSAO_OPCIONAIS = ['sinonimos', 'fontes'];
 
@@ -125,8 +151,10 @@ export function validarProfissao(obj, ctx = {}) {
   const erros = [];
   if (!checarChaves(erros, 'raiz', obj, CAMPOS_PROFISSAO, CAMPOS_PROFISSAO_OPCIONAIS)) return erros;
 
-  if (typeof obj.slug !== 'string' || !RE_SLUG.test(obj.slug)) erros.push('slug: use minúsculas, números e hífen, sem acento');
-  if (ctx.slugArquivo && obj.slug !== ctx.slugArquivo) erros.push(`slug: "${obj.slug}" é diferente do nome do arquivo "${ctx.slugArquivo}.json"`);
+  if (typeof obj.slug !== 'string' || !RE_SLUG.test(obj.slug))
+    erros.push('slug: use minúsculas, números e hífen, sem acento');
+  if (ctx.slugArquivo && obj.slug !== ctx.slugArquivo)
+    erros.push(`slug: "${obj.slug}" é diferente do nome do arquivo "${ctx.slugArquivo}.json"`);
   checarTexto(erros, 'profissao', obj.profissao, 3, 60);
   if (ctx.areas && !ctx.areas.has(obj.area)) erros.push(`area: "${obj.area}" não existe em conteudo/areas.json`);
   checarTexto(erros, 'descricao', obj.descricao, 110, 165);
@@ -148,7 +176,8 @@ export function validarProfissao(obj, ctx = {}) {
       if (!checarChaves(erros, `perguntas[${i}]`, q, ['p', 'r'])) return;
       checarTexto(erros, `perguntas[${i}].p`, q.p, 15, 140);
       checarTexto(erros, `perguntas[${i}].r`, q.r, 80, 650);
-      if (typeof q.p === 'string' && !q.p.endsWith('?')) erros.push(`perguntas[${i}].p: a pergunta deve terminar com "?"`);
+      if (typeof q.p === 'string' && !q.p.endsWith('?'))
+        erros.push(`perguntas[${i}].p: a pergunta deve terminar com "?"`);
     });
   }
 
@@ -158,7 +187,8 @@ export function validarProfissao(obj, ctx = {}) {
     for (const r of obj.relacionadas) {
       if (typeof r !== 'string' || !RE_SLUG.test(r)) erros.push(`relacionadas: slug inválido "${r}"`);
       else if (r === obj.slug) erros.push('relacionadas: não aponte para a própria página');
-      else if (ctx.slugsExistentes && !ctx.slugsExistentes.has(r)) erros.push(`relacionadas: "${r}" não existe em conteudo/profissoes/`);
+      else if (ctx.slugsExistentes && !ctx.slugsExistentes.has(r))
+        erros.push(`relacionadas: "${r}" não existe em conteudo/profissoes/`);
     }
     if (new Set(obj.relacionadas).size !== obj.relacionadas.length) erros.push('relacionadas: há slug repetido');
   }
@@ -177,7 +207,9 @@ export function validarConjuntoDeProfissoes(profissoes) {
       for (const t of prof[campo] || []) {
         const chave = String(t).toLowerCase().replace(/\s+/g, ' ');
         if (vistos.has(chave) && vistos.get(chave) !== prof.slug) {
-          erros.push(`${prof.slug}: "${campo}" repete um texto de ${vistos.get(chave)}: "${String(t).slice(0, 60)}..."`);
+          erros.push(
+            `${prof.slug}: "${campo}" repete um texto de ${vistos.get(chave)}: "${String(t).slice(0, 60)}..."`
+          );
         }
         vistos.set(chave, prof.slug);
       }
@@ -192,7 +224,8 @@ export function validarConjuntoDeProfissoes(profissoes) {
   for (const prof of profissoes) {
     const nome = prof.exemplo?.curriculo?.pessoal?.nome;
     if (!nome) continue;
-    if (nomesExemplo.has(nome)) erros.push(`${prof.slug}: o nome fictício "${nome}" já é usado em ${nomesExemplo.get(nome)}`);
+    if (nomesExemplo.has(nome))
+      erros.push(`${prof.slug}: o nome fictício "${nome}" já é usado em ${nomesExemplo.get(nome)}`);
     nomesExemplo.set(nome, prof.slug);
   }
   return erros;

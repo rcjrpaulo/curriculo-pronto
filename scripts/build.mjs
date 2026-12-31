@@ -18,7 +18,9 @@ import { criarPaginas } from './lib/paginas.mjs';
 import { arquivoHeaders, arquivoSecurityTxt, validarConfig } from './lib/seguranca.mjs';
 
 // CP_RAIZ existe para os testes rodarem o build sobre uma cópia do projeto com conteúdo quebrado.
-const raiz = process.env.CP_RAIZ ? path.resolve(process.env.CP_RAIZ) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const raiz = process.env.CP_RAIZ
+  ? path.resolve(process.env.CP_RAIZ)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // CP_CONFIG e CP_DIST existem para os testes gerarem uma variante do site (por exemplo, com anúncios
 // ligados) em outra pasta, sem tocar no site.config.json nem em dist/.
 const dist = process.env.CP_DIST ? path.resolve(process.env.CP_DIST) : path.join(raiz, 'dist');
@@ -43,7 +45,8 @@ async function escrever(relativo, conteudo) {
 
 async function principal() {
   const cfg = JSON.parse(await readFile(arquivoConfig, 'utf8'));
-  if (cfg.basePath && /\/$/.test(cfg.basePath)) throw new Error('site.config.json: "basePath" não deve terminar com / (ou fique vazio)');
+  if (cfg.basePath && /\/$/.test(cfg.basePath))
+    throw new Error('site.config.json: "basePath" não deve terminar com / (ou fique vazio)');
   const conferencia = validarConfig(cfg);
   if (conferencia.erros.length) throw new Error(`site.config.json:\n  - ${conferencia.erros.join('\n  - ')}`);
 
@@ -55,7 +58,10 @@ async function principal() {
   }
   const modelosTexto = JSON.parse(await readFile(path.join(raiz, 'conteudo/modelos.json'), 'utf8'));
   for (const m of MODELOS) if (!modelosTexto[m.id]) throw new Error(`conteudo/modelos.json: falta o modelo "${m.id}"`);
-  const datas = [...conteudo.situacoes, ...conteudo.guias, ...conteudo.paginas].map((a) => a.meta.atualizadoEm).filter(Boolean).sort();
+  const datas = [...conteudo.situacoes, ...conteudo.guias, ...conteudo.paginas]
+    .map(a => a.meta.atualizadoEm)
+    .filter(Boolean)
+    .sort();
   conteudo.dataConteudo = datas[datas.length - 1] || new Date().toISOString().slice(0, 10);
 
   // Versão dos arquivos de CSS e JS, para o navegador não usar cópia antiga depois de uma publicação.
@@ -66,7 +72,12 @@ async function principal() {
   const versao = hash.digest('hex').slice(0, 10);
 
   // Proteção: com CP_DIST, só limpa a pasta se ela estiver vazia ou for mesmo uma saída deste build.
-  if (process.env.CP_DIST && existsSync(dist) && readdirSync(dist).length > 0 && !existsSync(path.join(dist, '.nojekyll'))) {
+  if (
+    process.env.CP_DIST &&
+    existsSync(dist) &&
+    readdirSync(dist).length > 0 &&
+    !existsSync(path.join(dist, '.nojekyll'))
+  ) {
     throw new Error(`CP_DIST aponta para uma pasta que não é uma saída deste build: ${dist}`);
   }
   await rm(dist, { recursive: true, force: true });
@@ -84,7 +95,7 @@ async function principal() {
   }
   await cp(path.join(raiz, 'src/estatico'), dist, { recursive: true });
   try {
-    const vendor = (await readdir(path.join(raiz, 'vendor'))).filter((f) => !f.startsWith('.'));
+    const vendor = (await readdir(path.join(raiz, 'vendor'))).filter(f => !f.startsWith('.'));
     if (vendor.length) await cp(path.join(raiz, 'vendor'), path.join(dist, 'vendor'), { recursive: true });
   } catch {
     /* sem vendor/: nada a copiar */
@@ -92,7 +103,7 @@ async function principal() {
 
   // ---------- Dados usados pelo editor ----------
   const sugestoes = {
-    profissoes: conteudo.profissoes.map((p) => ({
+    profissoes: conteudo.profissoes.map(p => ({
       slug: p.slug,
       nome: p.profissao,
       objetivos: p.objetivos,
@@ -116,15 +127,17 @@ async function principal() {
     base.home(),
     { caminho: '/criar-curriculo/', html: paginaEditor(site) },
     base.indiceModelos(),
-    ...MODELOS.map((m) => base.paginaModelo(m)),
+    ...MODELOS.map(m => base.paginaModelo(m)),
     base.indiceProfissoes(),
-    ...conteudo.profissoes.map((p) => base.paginaProfissao(p)),
+    ...conteudo.profissoes.map(p => base.paginaProfissao(p)),
     base.indiceArtigos('situacao'),
-    ...conteudo.situacoes.map((a) => base.paginaArtigo(a)),
+    ...conteudo.situacoes.map(a => base.paginaArtigo(a)),
     base.indiceArtigos('guia'),
-    ...conteudo.guias.map((a) => base.paginaArtigo(a)),
+    ...conteudo.guias.map(a => base.paginaArtigo(a)),
     base.paginaObjetivos(),
-    ...conteudo.areas.filter((a) => conteudo.profissoes.some((p) => p.area === a.slug)).map((a) => base.paginaObjetivosArea(a)),
+    ...conteudo.areas
+      .filter(a => conteudo.profissoes.some(p => p.area === a.slug))
+      .map(a => base.paginaObjetivosArea(a)),
     base.paginaResumos(),
     base.paginaHabilidades(),
     ferramentas.carta(),
@@ -145,10 +158,16 @@ async function principal() {
 
   // ---------- sitemap, robots, manifest ----------
   const hoje = new Date().toISOString().slice(0, 10);
-  const prioridade = (c) => (c === '/' ? '1.0' : c === '/criar-curriculo/' ? '0.9' : c.split('/').length <= 3 ? '0.7' : '0.6');
+  const prioridade = c =>
+    c === '/' ? '1.0' : c === '/criar-curriculo/' ? '0.9' : c.split('/').length <= 3 ? '0.7' : '0.6';
   const sitemap =
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    paginas.map((p) => `  <url><loc>${site.abs(p.caminho)}</loc><lastmod>${hoje}</lastmod><priority>${prioridade(p.caminho)}</priority></url>`).join('\n') +
+    paginas
+      .map(
+        p =>
+          `  <url><loc>${site.abs(p.caminho)}</loc><lastmod>${hoje}</lastmod><priority>${prioridade(p.caminho)}</priority></url>`
+      )
+      .join('\n') +
     '\n</urlset>\n';
   await escrever('sitemap.xml', sitemap);
   await escrever('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.abs('/sitemap.xml')}\n`);
@@ -172,8 +191,8 @@ async function principal() {
         ],
       },
       null,
-      2,
-    ),
+      2
+    )
   );
   if (cfg.adsenseClient) {
     const pub = String(cfg.adsenseClient).replace(/^ca-/, '');
@@ -190,15 +209,15 @@ async function principal() {
   const segundos = ((Date.now() - inicio) / 1000).toFixed(1);
   console.log(
     `Site gerado em ${path.relative(raiz, dist) || '.'}/: ${paginas.length} páginas + 404 (${conteudo.profissoes.length} profissões, ${conteudo.situacoes.length} situações, ${conteudo.guias.length} guias). ` +
-      `basePath "${cfg.basePath || '/'}", versão ${versao}, ${segundos}s.`,
+      `basePath "${cfg.basePath || '/'}", versão ${versao}, ${segundos}s.`
   );
   if (conferencia.avisos.length) {
     const barra = '='.repeat(100);
-    console.warn(`\n${barra}\nATENÇÃO (LGPD)\n${conferencia.avisos.map((a) => `  - ${a}`).join('\n')}\n${barra}\n`);
+    console.warn(`\n${barra}\nATENÇÃO (LGPD)\n${conferencia.avisos.map(a => `  - ${a}`).join('\n')}\n${barra}\n`);
   }
 }
 
-principal().catch((erro) => {
+principal().catch(erro => {
   console.error(`\nFalha no build: ${erro.message}`);
   process.exit(1);
 });

@@ -15,9 +15,9 @@ export function criarSite(cfg, versao) {
   const nome = cfg.nome;
 
   // caminho interno ("/guias/x/") -> href com basePath
-  const url = (caminho) => `${base}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
-  const abs = (caminho) => `${origem}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
-  const recurso = (caminho) => `${url(caminho)}?v=${versao}`;
+  const url = caminho => `${base}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
+  const abs = caminho => `${origem}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
+  const recurso = caminho => `${url(caminho)}?v=${versao}`;
   const temAnuncio = Boolean(cfg.adsenseClient);
   const temGa = Boolean(cfg.ga4Id);
   const temConsentimento = temAnuncio || temGa;
@@ -54,9 +54,10 @@ export function criarSite(cfg, versao) {
   }
 
   function rodape(dados) {
-    const lista = (itens) => `<ul>${itens.map(([href, rotulo]) => `<li><a href="${url(href)}">${e(rotulo)}</a></li>`).join('')}</ul>`;
-    const situacoes = (dados.situacoes || []).slice(0, 5).map((s) => [`/${s.slug}/`, s.meta.tituloCurto]);
-    const guias = (dados.guias || []).slice(0, 5).map((g) => [`/guias/${g.slug}/`, g.meta.tituloCurto]);
+    const lista = itens =>
+      `<ul>${itens.map(([href, rotulo]) => `<li><a href="${url(href)}">${e(rotulo)}</a></li>`).join('')}</ul>`;
+    const situacoes = (dados.situacoes || []).slice(0, 5).map(s => [`/${s.slug}/`, s.meta.tituloCurto]);
+    const guias = (dados.guias || []).slice(0, 5).map(g => [`/guias/${g.slug}/`, g.meta.tituloCurto]);
     const ano = new Date().getFullYear();
     return `<footer class="rodape">
   <div class="contem">
@@ -95,7 +96,11 @@ export function criarSite(cfg, versao) {
     if (!trilha || trilha.length === 0) return '';
     const itens = [['/', 'Início'], ...trilha];
     return `<nav class="migalhas contem" aria-label="Você está em"><ol>${itens
-      .map(([href, rotulo], i) => (i === itens.length - 1 ? `<li aria-current="page">${e(rotulo)}</li>` : `<li><a href="${url(href)}">${e(rotulo)}</a></li>`))
+      .map(([href, rotulo], i) =>
+        i === itens.length - 1
+          ? `<li aria-current="page">${e(rotulo)}</li>`
+          : `<li><a href="${url(href)}">${e(rotulo)}</a></li>`
+      )
       .join('')}</ol></nav>`;
   }
 
@@ -104,7 +109,12 @@ export function criarSite(cfg, versao) {
     return {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: itens.map(([href, rotulo], i) => ({ '@type': 'ListItem', position: i + 1, name: rotulo, item: abs(href) })),
+      itemListElement: itens.map(([href, rotulo], i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: rotulo,
+        item: abs(href),
+      })),
     };
   }
 
@@ -112,7 +122,11 @@ export function criarSite(cfg, versao) {
     return {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: perguntas.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })),
+      mainEntity: perguntas.map(q => ({
+        '@type': 'Question',
+        name: q.p,
+        acceptedAnswer: { '@type': 'Answer', text: q.r },
+      })),
     };
   }
 
@@ -135,14 +149,14 @@ export function criarSite(cfg, versao) {
   function faqHtml(perguntas, titulo = 'Perguntas frequentes', nivel = 2) {
     if (!perguntas || perguntas.length === 0) return '';
     return `<section class="faq"><h${nivel} id="perguntas-frequentes">${e(titulo)}</h${nivel}>${perguntas
-      .map((q) => `<details><summary>${e(q.p)}</summary><div><p>${e(q.r)}</p></div></details>`)
+      .map(q => `<details><summary>${e(q.p)}</summary><div><p>${e(q.r)}</p></div></details>`)
       .join('')}</section>`;
   }
 
   function fontesHtml(fontes) {
     if (!fontes || fontes.length === 0) return '';
     return `<section class="fontes"><h2 id="fontes">Fontes consultadas</h2><ul>${fontes
-      .map((f) => {
+      .map(f => {
         const data = f.consultadoEm ? ` (consulta em ${f.consultadoEm.split('-').reverse().join('/')})` : '';
         return `<li><a href="${e(f.url)}" rel="noopener noreferrer external nofollow">${e(f.titulo)}</a>${data}</li>`;
       })
@@ -156,14 +170,16 @@ export function criarSite(cfg, versao) {
   }
 
   function afiliados() {
-    const itens = Object.values(cfg.afiliados || {}).filter((a) => a && a.url && a.rotulo);
+    const itens = Object.values(cfg.afiliados || {}).filter(a => a && a.url && a.rotulo);
     if (itens.length === 0) return '';
     return `<aside class="afiliados caixa"><p class="afiliados__rotulo">Indicações com link de afiliado</p><ul>${itens
       .map(
-        (a) =>
-          `<li><a href="${e(a.url)}" rel="sponsored noopener noreferrer nofollow" target="_blank">${e(a.rotulo)}</a> <small>(link de afiliado)</small>${a.descricao ? `<br><span>${e(a.descricao)}</span>` : ''}</li>`,
+        a =>
+          `<li><a href="${e(a.url)}" rel="sponsored noopener noreferrer nofollow" target="_blank">${e(a.rotulo)}</a> <small>(link de afiliado)</small>${a.descricao ? `<br><span>${e(a.descricao)}</span>` : ''}</li>`
       )
-      .join('')}</ul><p><small>Se você comprar por estes links, o site pode receber uma comissão, sem custo extra para você.</small></p></aside>`;
+      .join(
+        ''
+      )}</ul><p><small>Se você comprar por estes links, o site pode receber uma comissão, sem custo extra para você.</small></p></aside>`;
   }
 
   function apoio() {
@@ -172,7 +188,12 @@ export function criarSite(cfg, versao) {
 <div class="pix"><code id="chave-pix">${e(cfg.pixChave)}</code><button type="button" class="btn-copiar" data-copiar="#chave-pix">Copiar chave Pix</button></div></section>`;
   }
 
-  function chamadaEditor(titulo = 'Monte o seu agora', texto = 'Grátis de verdade: sem cadastro e sem cobrança para baixar o PDF.', href = '/criar-curriculo/', rotulo = 'Criar meu currículo') {
+  function chamadaEditor(
+    titulo = 'Monte o seu agora',
+    texto = 'Grátis de verdade: sem cadastro e sem cobrança para baixar o PDF.',
+    href = '/criar-curriculo/',
+    rotulo = 'Criar meu currículo'
+  ) {
     return `<aside class="chamada"><div><h2>${e(titulo)}</h2><p>${e(texto)}</p></div><a class="btn btn--grande" href="${url(href)}">${e(rotulo)}</a></aside>`;
   }
 
@@ -221,8 +242,8 @@ ${p.noindex ? '<meta name="robots" content="noindex,follow">' : `<link rel="cano
 <link rel="icon" href="${url('/favicon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${url('/apple-touch-icon.png')}">
 <link rel="manifest" href="${url('/manifest.webmanifest')}">
-${css.map((c) => `<link rel="stylesheet" href="${recurso(c)}">`).join('\n')}
-${temAnuncio ? `<script src="${recurso('/assets/js/inicio.js')}"></script>\n` : ''}${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
+${css.map(c => `<link rel="stylesheet" href="${recurso(c)}">`).join('\n')}
+${temAnuncio ? `<script src="${recurso('/assets/js/inicio.js')}"></script>\n` : ''}${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body${p.corpoClasse ? ` class="${p.corpoClasse}"` : ''}>
 ${p.semMoldura ? '' : cabecalho(p.caminho)}
@@ -232,11 +253,34 @@ ${p.conteudo}
 </main>
 ${p.semMoldura ? '' : rodape(p.dados || {})}
 <script src="${recurso('/assets/js/site.js')}" defer></script>
-${(p.modulos || []).map((m) => `<script type="module" src="${recurso(m)}"></script>`).join('\n')}
+${(p.modulos || []).map(m => `<script type="module" src="${recurso(m)}"></script>`).join('\n')}
 </body>
 </html>
 `;
   }
 
-  return { cfg, nome, base, url, abs, recurso, csp, pagina, migalhas, jsonldFaq, jsonldArtigo, faqHtml, fontesHtml, anuncio, afiliados, apoio, chamadaEditor, temAnuncio, temGa, temConsentimento, cabecalho, rodape };
+  return {
+    cfg,
+    nome,
+    base,
+    url,
+    abs,
+    recurso,
+    csp,
+    pagina,
+    migalhas,
+    jsonldFaq,
+    jsonldArtigo,
+    faqHtml,
+    fontesHtml,
+    anuncio,
+    afiliados,
+    apoio,
+    chamadaEditor,
+    temAnuncio,
+    temGa,
+    temConsentimento,
+    cabecalho,
+    rodape,
+  };
 }

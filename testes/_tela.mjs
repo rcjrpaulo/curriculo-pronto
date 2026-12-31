@@ -12,7 +12,12 @@ import { raiz } from './_apoio.mjs';
 
 export const VERSAO = 'abc1234567';
 export const configPadrao = JSON.parse(readFileSync(path.join(raiz, 'site.config.json'), 'utf8'));
-export const configCompleta = { ...configPadrao, emailContato: 'contato@exemplo.com', adsenseClient: 'ca-pub-0000000000000000', ga4Id: 'G-TESTE12345' };
+export const configCompleta = {
+  ...configPadrao,
+  emailContato: 'contato@exemplo.com',
+  adsenseClient: 'ca-pub-0000000000000000',
+  ga4Id: 'G-TESTE12345',
+};
 
 const conteudo = await carregarConteudo(raiz);
 conteudo.dataConteudo = '2026-12-30';
@@ -27,7 +32,7 @@ export function paginasDe(cfg = configPadrao) {
     home: () => base.home(),
     editor: () => ({ html: paginaEditor(site) }),
     objetivos: () => base.paginaObjetivos(),
-    modelo: (m) => base.paginaModelo(m),
+    modelo: m => base.paginaModelo(m),
     carta: () => ferramentas.carta(),
     email: () => ferramentas.email(),
   };
@@ -38,10 +43,19 @@ export function armazemBloqueado() {
   const nega = () => {
     throw new Error('armazenamento bloqueado');
   };
-  return { getItem: nega, setItem: nega, removeItem: nega, key: nega, get length() { return nega(); } };
+  return {
+    getItem: nega,
+    setItem: nega,
+    removeItem: nega,
+    key: nega,
+    get length() {
+      return nega();
+    },
+  };
 }
 
-const definir = (nome, valor) => Object.defineProperty(globalThis, nome, { value: valor, configurable: true, writable: true });
+const definir = (nome, valor) =>
+  Object.defineProperty(globalThis, nome, { value: valor, configurable: true, writable: true });
 let vez = 0;
 
 /**
@@ -52,29 +66,56 @@ let vez = 0;
  * Relógio: use t.mock.timers antes de abrir, para nada de uma página velha disparar em outra.
  */
 export async function abrirPagina(t, o) {
-  const dom = new JSDOM(o.html, { url: `https://exemplo.invalid/curriculo-pronto/${o.busca || ''}`, virtualConsole: new VirtualConsole() });
+  const dom = new JSDOM(o.html, {
+    url: `https://exemplo.invalid/curriculo-pronto/${o.busca || ''}`,
+    virtualConsole: new VirtualConsole(),
+  });
   const real = dom.window;
   const { document } = real;
   for (const [k, v] of Object.entries(o.salvo || {})) real.localStorage.setItem(k, v);
   if (o.antes) o.antes(document);
 
-  const chamadas = { recargas: 0, impressoes: 0, rolagens: [], downloads: [], copiados: [], perguntas: [], buscas: [], urls: [], liberadas: [], cortes: [], comandos: [] };
+  const chamadas = {
+    recargas: 0,
+    impressoes: 0,
+    rolagens: [],
+    downloads: [],
+    copiados: [],
+    perguntas: [],
+    buscas: [],
+    urls: [],
+    liberadas: [],
+    cortes: [],
+    comandos: [],
+  };
   const medidas = { largura: 0, altura: 0, margem: {}, ...o.medidas };
 
   // ----- o que falta no jsdom -----
   const proto = real.HTMLElement.prototype;
-  Object.defineProperty(proto, 'innerText', { configurable: true, get() { return this.textContent; } });
+  Object.defineProperty(proto, 'innerText', {
+    configurable: true,
+    get() {
+      return this.textContent;
+    },
+  });
   Object.defineProperty(real.Element.prototype, 'clientWidth', { configurable: true, get: () => medidas.largura });
   Object.defineProperty(real.Element.prototype, 'scrollHeight', { configurable: true, get: () => medidas.altura });
   real.Element.prototype.scrollIntoView = function () {
     chamadas.rolagens.push(this.id || this.dataset.item);
   };
   const dialogo = real.HTMLDialogElement.prototype;
-  if (!o.semDialogo) dialogo.showModal = function () { this.setAttribute('open', ''); };
-  dialogo.close = function () { this.removeAttribute('open'); };
+  if (!o.semDialogo)
+    dialogo.showModal = function () {
+      this.setAttribute('open', '');
+    };
+  dialogo.close = function () {
+    this.removeAttribute('open');
+  };
   let selecionado = null;
-  real.HTMLTextAreaElement.prototype.select = function () { selecionado = this.value; };
-  document.execCommand = (comando) => {
+  real.HTMLTextAreaElement.prototype.select = function () {
+    selecionado = this.value;
+  };
+  document.execCommand = comando => {
     chamadas.comandos.push([comando, selecionado]);
     if (o.semCopiar) throw new Error('sem suporte');
     return true;
@@ -82,19 +123,19 @@ export async function abrirPagina(t, o) {
   real.HTMLCanvasElement.prototype.getContext = function () {
     return { fillRect() {}, drawImage: (_img, ...medida) => chamadas.cortes.push(medida) };
   };
-  real.HTMLCanvasElement.prototype.toDataURL = (tipo) => `data:${tipo};base64,/9j/4AAQSkZJRg==`;
-  document.addEventListener('click', (ev) => {
+  real.HTMLCanvasElement.prototype.toDataURL = tipo => `data:${tipo};base64,/9j/4AAQSkZJRg==`;
+  document.addEventListener('click', ev => {
     const link = ev.target.closest('a[download]');
     if (!link) return;
     ev.preventDefault();
-    chamadas.downloads.push({ nome: link.download, blob: chamadas.urls.find((u) => u.url === link.href)?.blob });
+    chamadas.downloads.push({ nome: link.download, blob: chamadas.urls.find(u => u.url === link.href)?.blob });
   });
-  t.mock.method(URL, 'createObjectURL', (blob) => {
+  t.mock.method(URL, 'createObjectURL', blob => {
     const url = `blob:https://exemplo.invalid/${chamadas.urls.length}`;
     chamadas.urls.push({ url, blob });
     return url;
   });
-  t.mock.method(URL, 'revokeObjectURL', (url) => chamadas.liberadas.push(url));
+  t.mock.method(URL, 'revokeObjectURL', url => chamadas.liberadas.push(url));
 
   // ----- a janela: a do jsdom, com os dublês por cima -----
   const quadros = [];
@@ -102,60 +143,81 @@ export async function abrirPagina(t, o) {
   const navigator = {};
   if (o.clipboard) {
     navigator.clipboard = {
-      writeText: (texto) => (o.clipboard === 'recusa' ? Promise.reject(new Error('negado')) : (chamadas.copiados.push(texto), Promise.resolve())),
+      writeText: texto =>
+        o.clipboard === 'recusa'
+          ? Promise.reject(new Error('negado'))
+          : (chamadas.copiados.push(texto), Promise.resolve()),
     };
   }
   const local = o.armazem || real.localStorage;
   const extras = {
-    location: { href: real.location.href, search: real.location.search, pathname: real.location.pathname, reload: () => chamadas.recargas++ },
-    matchMedia: (consulta) => {
+    location: {
+      href: real.location.href,
+      search: real.location.search,
+      pathname: real.location.pathname,
+      reload: () => chamadas.recargas++,
+    },
+    matchMedia: consulta => {
       const [, lado, px] = /\((min|max)-width: (\d+)px\)/.exec(consulta);
       const largura = o.largura || 1280;
       return { matches: lado === 'min' ? largura >= Number(px) : largura <= Number(px) };
     },
     scrollTo() {},
     print: () => chamadas.impressoes++,
-    confirm: (pergunta) => (chamadas.perguntas.push(pergunta), o.confirma !== false),
+    confirm: pergunta => (chamadas.perguntas.push(pergunta), o.confirma !== false),
   };
   if (!o.semResizeObserver) {
     extras.ResizeObserver = class {
-      constructor(aviso) { this.aviso = aviso; }
-      observe(alvo) { observadores.push([alvo, this.aviso]); }
+      constructor(aviso) {
+        this.aviso = aviso;
+      }
+      observe(alvo) {
+        observadores.push([alvo, this.aviso]);
+      }
     };
   }
-  const janela = new Proxy({}, {
-    has: (_a, k) => k in extras || k in real,
-    set: (_a, k, v) => ((extras[k] = v), true),
-    get(_a, k) {
-      if (k === 'localStorage' || k === 'sessionStorage') {
-        if (o.semAcesso) throw new Error('SecurityError: acesso negado');
-        return k === 'localStorage' ? local : o.armazem || real.sessionStorage;
-      }
-      if (k in extras) return extras[k];
-      const v = real[k];
-      return typeof v === 'function' && !v.prototype ? v.bind(real) : v;
-    },
-  });
+  const janela = new Proxy(
+    {},
+    {
+      has: (_a, k) => k in extras || k in real,
+      set: (_a, k, v) => ((extras[k] = v), true),
+      get(_a, k) {
+        if (k === 'localStorage' || k === 'sessionStorage') {
+          if (o.semAcesso) throw new Error('SecurityError: acesso negado');
+          return k === 'localStorage' ? local : o.armazem || real.sessionStorage;
+        }
+        if (k in extras) return extras[k];
+        const v = real[k];
+        return typeof v === 'function' && !v.prototype ? v.bind(real) : v;
+      },
+    }
+  );
   definir('window', janela);
   definir('document', document);
   definir('navigator', navigator);
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, get: () => janela.localStorage });
-  definir('requestAnimationFrame', (fn) => quadros.push(fn));
+  definir('requestAnimationFrame', fn => quadros.push(fn));
   definir('ResizeObserver', extras.ResizeObserver);
-  definir('getComputedStyle', (el) => ({ paddingTop: medidas.margem[el.classList[0]] ?? '', paddingBottom: medidas.margem[el.classList[0]] ?? '' }));
-  definir('fetch', async (url) => {
+  definir('getComputedStyle', el => ({
+    paddingTop: medidas.margem[el.classList[0]] ?? '',
+    paddingBottom: medidas.margem[el.classList[0]] ?? '',
+  }));
+  definir('fetch', async url => {
     chamadas.buscas.push(url);
     return o.fetch ? o.fetch(url) : respostaDoSite(url);
   });
-  definir('Image', class {
-    set src(_url) {
-      const { largura: naturalWidth, altura: naturalHeight, quebrada } = o.imagem || { largura: 800, altura: 1000 };
-      Object.assign(this, { naturalWidth, naturalHeight });
-      queueMicrotask(() => (quebrada ? this.onerror() : this.onload()));
+  definir(
+    'Image',
+    class {
+      set src(_url) {
+        const { largura: naturalWidth, altura: naturalHeight, quebrada } = o.imagem || { largura: 800, altura: 1000 };
+        Object.assign(this, { naturalWidth, naturalHeight });
+        queueMicrotask(() => (quebrada ? this.onerror() : this.onload()));
+      }
     }
-  });
+  );
 
-  const $ = (seletor) => document.querySelector(seletor);
+  const $ = seletor => document.querySelector(seletor);
   const evento = (alvo, tipo, dados = {}) => {
     const ev = Object.assign(new real.Event(tipo, { bubbles: true, cancelable: true }), dados);
     alvo.dispatchEvent(ev);
@@ -168,9 +230,9 @@ export async function abrirPagina(t, o) {
     medidas,
     evento,
     $,
-    $$: (seletor) => [...document.querySelectorAll(seletor)],
-    texto: (seletor) => $(seletor).textContent.replace(/\s+/g, ' ').trim(),
-    guardado: (chave) => JSON.parse(real.localStorage.getItem(chave)),
+    $$: seletor => [...document.querySelectorAll(seletor)],
+    texto: seletor => $(seletor).textContent.replace(/\s+/g, ' ').trim(),
+    guardado: chave => JSON.parse(real.localStorage.getItem(chave)),
     clicar(alvo) {
       const el = typeof alvo === 'string' ? $(alvo) : alvo;
       if (!el) throw new Error(`não achei ${alvo}`);
@@ -199,9 +261,13 @@ export async function abrirPagina(t, o) {
     observados: () => observadores.map(([alvo]) => alvo.id),
     /** Deixa as promessas em andamento terminarem. */
     async esperar() {
-      for (let i = 0; i < 5; i++) await new Promise((ok) => setImmediate(ok));
+      for (let i = 0; i < 5; i++) await new Promise(ok => setImmediate(ok));
     },
-    terceiros: () => p.$$('script[src]').map((s) => s.src).filter((u) => !u.startsWith('https://exemplo.invalid/')),
+    terceiros: () =>
+      p
+        .$$('script[src]')
+        .map(s => s.src)
+        .filter(u => !u.startsWith('https://exemplo.invalid/')),
   };
   for (const s of o.scripts || []) await import(`../src/js/${s}.js?pagina=${++vez}`);
   await p.esperar();
@@ -212,7 +278,7 @@ export async function abrirPagina(t, o) {
 function respostaDoSite(url) {
   const caminho = url.split('?')[0].replace('/curriculo-pronto/dados/', '');
   if (caminho === 'sugestoes.json') {
-    const profissoes = conteudo.profissoes.map((x) => ({
+    const profissoes = conteudo.profissoes.map(x => ({
       slug: x.slug,
       nome: x.profissao,
       objetivos: x.objetivos,
@@ -222,6 +288,6 @@ function respostaDoSite(url) {
     }));
     return { ok: true, json: async () => ({ profissoes }) };
   }
-  const prof = conteudo.profissoes.find((x) => caminho === `exemplos/${x.slug}.json`);
+  const prof = conteudo.profissoes.find(x => caminho === `exemplos/${x.slug}.json`);
   return prof ? { ok: true, json: async () => ({ profissao: prof.profissao, ...prof.exemplo }) } : { ok: false };
 }

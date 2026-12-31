@@ -72,7 +72,7 @@ body.app {
 }
 
 .app-salvo::before {
-  content: "";
+  content: '';
   display: inline-block;
   width: 8px;
   height: 8px;
@@ -81,16 +81,16 @@ body.app {
   margin-right: 6px;
 }
 
-.app-salvo[data-estado="salvando"]::before {
+.app-salvo[data-estado='salvando']::before {
   background: var(--ambar);
 }
 
-.app-salvo[data-estado="erro"] {
+.app-salvo[data-estado='erro'] {
   color: var(--vermelho);
   font-weight: 650;
 }
 
-.app-salvo[data-estado="erro"]::before {
+.app-salvo[data-estado='erro']::before {
   background: var(--vermelho);
 }
 
@@ -142,7 +142,7 @@ body.app {
   padding: 6px 4px;
 }
 
-.app-abas button[aria-selected="true"] {
+.app-abas button[aria-selected='true'] {
   color: var(--verde);
   border-top-color: var(--verde);
   background: var(--verde-suave);
@@ -166,9 +166,9 @@ body.app {
   padding: 14px 12px 26px;
 }
 
-[data-aba="form"] .painel--form,
-[data-aba="previa"] .painel--previa,
-[data-aba="verificar"] .painel--verificar {
+[data-aba='form'] .painel--form,
+[data-aba='previa'] .painel--previa,
+[data-aba='verificar'] .painel--verificar {
   display: block;
 }
 
@@ -321,10 +321,10 @@ body.app {
   margin-left: 4px;
 }
 
-.campo input[type="text"],
-.campo input[type="tel"],
-.campo input[type="email"],
-.campo input[type="url"],
+.campo input[type='text'],
+.campo input[type='tel'],
+.campo input[type='email'],
+.campo input[type='url'],
 .campo select,
 .campo textarea {
   width: 100%;
@@ -651,7 +651,9 @@ body.app {
 
 .mini i:nth-child(2) {
   top: 17px;
-  box-shadow: 0 6px 0 #c3cad2, 0 12px 0 #c3cad2;
+  box-shadow:
+    0 6px 0 #c3cad2,
+    0 12px 0 #c3cad2;
 }
 
 .mini i:nth-child(3) {
@@ -660,7 +662,7 @@ body.app {
 }
 
 .mini--moderno::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0 auto 0 0;
   width: 11px;
@@ -682,22 +684,28 @@ body.app {
 .mini--compacto i:nth-child(2) {
   top: 14px;
   left: 13px;
-  box-shadow: 0 4px 0 #c3cad2, 0 8px 0 #c3cad2, 0 12px 0 #c3cad2, 0 16px 0 #c3cad2;
+  box-shadow:
+    0 4px 0 #c3cad2,
+    0 8px 0 #c3cad2,
+    0 12px 0 #c3cad2,
+    0 16px 0 #c3cad2;
 }
 
 .mini--compacto::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 5px;
   top: 14px;
   width: 5px;
   height: 2px;
   background: var(--m);
-  box-shadow: 0 8px 0 var(--m), 0 16px 0 var(--m);
+  box-shadow:
+    0 8px 0 var(--m),
+    0 16px 0 var(--m);
 }
 
 .mini--primeiro-emprego::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 4px;
   right: 4px;
@@ -718,7 +726,7 @@ body.app {
 }
 
 .mini--executivo::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 5px;
   right: 5px;
@@ -727,7 +735,7 @@ body.app {
 }
 
 .mini--criativo::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0 0 auto 0;
   height: 13px;
@@ -735,7 +743,7 @@ body.app {
 }
 
 .mini--criativo::after {
-  content: "";
+  content: '';
   position: absolute;
   right: 0;
   top: 13px;
@@ -1186,11 +1194,11 @@ body.app {
     background: var(--superficie);
   }
 
-  .app-abas button[aria-selected="true"] {
+  .app-abas button[aria-selected='true'] {
     border-color: var(--verde);
   }
 
-  .app-abas [data-aba-botao="previa"] {
+  .app-abas [data-aba-botao='previa'] {
     display: none;
   }
 
@@ -1215,7 +1223,7 @@ body.app {
     padding: 16px 28px 40px 8px;
   }
 
-  [data-aba="previa"] .painel--form {
+  [data-aba='previa'] .painel--form {
     display: block;
   }
 

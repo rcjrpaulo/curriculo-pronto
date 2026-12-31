@@ -12,7 +12,7 @@ import { raiz } from './_apoio.mjs';
 import { configCompleta, configPadrao } from './_tela.mjs';
 
 const temporarias = [];
-test.after(() => temporarias.forEach((p) => rmSync(p, { recursive: true, force: true })));
+test.after(() => temporarias.forEach(p => rmSync(p, { recursive: true, force: true })));
 const pastaNova = () => {
   const p = mkdtempSync(path.join(tmpdir(), 'cp-unidade-'));
   temporarias.push(p);
@@ -20,7 +20,11 @@ const pastaNova = () => {
 };
 /** Roda um script do projeto. */
 function roda(script, env = {}, argumentos = []) {
-  const r = spawnSync(process.execPath, [path.join(raiz, 'scripts', script), ...argumentos], { cwd: raiz, env: { ...process.env, ...env }, encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [path.join(raiz, 'scripts', script), ...argumentos], {
+    cwd: raiz,
+    env: { ...process.env, ...env },
+    encoding: 'utf8',
+  });
   return { codigo: r.status, saida: r.stdout, erros: r.stderr };
 }
 /** Cópia do projeto (só o que o build lê), para estragar à vontade. */
@@ -31,9 +35,15 @@ function copia(cfg = configPadrao) {
     mkdirSync(path.dirname(path.join(pasta, arq)), { recursive: true });
     writeFileSync(path.join(pasta, arq), typeof texto === 'string' ? texto : JSON.stringify(texto));
   };
-  const le = (arq) => readFileSync(path.join(pasta, arq), 'utf8');
+  const le = arq => readFileSync(path.join(pasta, arq), 'utf8');
   escreve('site.config.json', cfg);
-  return { pasta, escreve, le, existe: (arq) => existsSync(path.join(pasta, arq)), roda: (script, env) => roda(script, { CP_RAIZ: pasta, ...env }) };
+  return {
+    pasta,
+    escreve,
+    le,
+    existe: arq => existsSync(path.join(pasta, arq)),
+    roda: (script, env) => roda(script, { CP_RAIZ: pasta, ...env }),
+  };
 }
 
 const padrao = copia();
@@ -48,9 +58,14 @@ test('build com a configuração do repositório: site completo, aprovado pelo c
   assert.match(conferido.saida, /0 problemas/);
   const home = padrao.le('dist/index.html');
   assert.ok(!/data-ads|data-ga|google|ad-slot/.test(home));
-  assert.ok(!padrao.existe('dist/ads.txt') && !padrao.existe('dist/.well-known/security.txt') && !padrao.existe('dist/vendor'));
+  assert.ok(
+    !padrao.existe('dist/ads.txt') && !padrao.existe('dist/.well-known/security.txt') && !padrao.existe('dist/vendor')
+  );
   assert.match(padrao.le('dist/assets/js/editor.js'), /from '\.\/modelo\.js\?v=[0-9a-f]{10}'/);
-  assert.match(padrao.le('dist/sitemap.xml'), /<loc>https:\/\/[^<]+\/criar-curriculo\/<\/loc><lastmod>[\d-]{10}<\/lastmod><priority>0\.9</);
+  assert.match(
+    padrao.le('dist/sitemap.xml'),
+    /<loc>https:\/\/[^<]+\/criar-curriculo\/<\/loc><lastmod>[\d-]{10}<\/lastmod><priority>0\.9</
+  );
   assert.equal(JSON.parse(padrao.le('dist/manifest.webmanifest')).start_url, '/curriculo-pronto/criar-curriculo/');
   assert.ok(JSON.parse(padrao.le('dist/dados/sugestoes.json')).profissoes.length >= 40);
 });
@@ -61,7 +76,10 @@ test('build com anúncios, estatísticas, afiliados, Pix e contato', () => {
     baseUrl: 'https://curriculo.exemplo.com',
     basePath: '',
     pixChave: 'pix@exemplo.com',
-    afiliados: { livro: { rotulo: 'Livro <1>', url: 'https://loja.exemplo.com/?a=1&b=2', descricao: 'Sobre entrevistas' }, curso: { rotulo: 'Curso', url: 'https://curso.exemplo.com/' } },
+    afiliados: {
+      livro: { rotulo: 'Livro <1>', url: 'https://loja.exemplo.com/?a=1&b=2', descricao: 'Sobre entrevistas' },
+      curso: { rotulo: 'Curso', url: 'https://curso.exemplo.com/' },
+    },
   });
   p.escreve('vendor/.oculto', 'x');
   p.escreve('src/css/extra/a-mais.css', 'a{}');
@@ -74,11 +92,17 @@ test('build com anúncios, estatísticas, afiliados, Pix e contato', () => {
   assert.equal(p.le('dist/ads.txt'), 'google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n');
   assert.match(p.le('dist/.well-known/security.txt'), /^Contact: mailto:contato@exemplo\.com/);
   assert.ok(p.existe('dist/vendor/lib.txt') && p.existe('dist/assets/css/a-mais.css'));
-  assert.match(p.le('dist/index.html'), /<html lang="pt-BR" data-base="" data-v="\w+" data-ads="ca-pub-0000000000000000" data-ga="G-TESTE12345">/);
+  assert.match(
+    p.le('dist/index.html'),
+    /<html lang="pt-BR" data-base="" data-v="\w+" data-ads="ca-pub-0000000000000000" data-ga="G-TESTE12345">/
+  );
   assert.ok(p.le('dist/index.html').includes('/assets/js/inicio.js?v='));
   const carta = p.le('dist/gerador-de-carta-de-apresentacao/index.html');
   assert.match(carta, /class="ad-slot" data-ad-slot="ferramenta-meio"/);
-  assert.match(carta, /<a href="https:\/\/loja\.exemplo\.com\/\?a=1&amp;b=2" rel="sponsored noopener noreferrer nofollow" target="_blank">Livro &lt;1&gt;<\/a> <small>\(link de afiliado\)<\/small><br><span>Sobre entrevistas/);
+  assert.match(
+    carta,
+    /<a href="https:\/\/loja\.exemplo\.com\/\?a=1&amp;b=2" rel="sponsored noopener noreferrer nofollow" target="_blank">Livro &lt;1&gt;<\/a> <small>\(link de afiliado\)<\/small><br><span>Sobre entrevistas/
+  );
   assert.match(p.le('dist/sobre/index.html'), /<code id="chave-pix">pix@exemplo\.com<\/code>/);
   assert.match(p.le('dist/contato/index.html'), /mailto:contato@exemplo\.com/);
   const privacidade = p.le('dist/privacidade/index.html');
@@ -166,23 +190,40 @@ test('validar arquivos avulsos: mostra o que está certo e o que falta', () => {
 // ----- check: um site mínimo certo, e cada defeito que ele precisa apontar -----
 
 const ORIGEM = 'https://exemplo.invalid/s';
-const pagina = ({ caminho = '/', titulo = `Título ${caminho}`, descricao = `Descrição da página ${caminho} com tamanho suficiente para passar na conferência de setenta letras.`, corpo = '<h1>Oi</h1>', cabeca = '' } = {}) =>
+const pagina = ({
+  caminho = '/',
+  titulo = `Título ${caminho}`,
+  descricao = `Descrição da página ${caminho} com tamanho suficiente para passar na conferência de setenta letras.`,
+  corpo = '<h1>Oi</h1>',
+  cabeca = '',
+} = {}) =>
   `<!doctype html><html lang="pt-BR"><head><title>${titulo}</title><meta name="description" content="${descricao}">
 <link rel="canonical" href="${ORIGEM}${caminho}"><meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta property="og:title"><meta property="og:image"><meta name="twitter:card">
 <link rel="manifest" href="/s/manifest.webmanifest"><link rel="icon" href="/s/favicon.svg">${cabeca}</head><body>${corpo}</body></html>`;
 const bons = () => ({
-  'index.html': pagina({ corpo: '<h1 id="topo">Oi</h1><a href="#topo">a</a><a href="#">b</a><a href="/s/dois/#fim">c</a><a href="/s/dois/?x=1">d</a><a href="mailto:a@exemplo.com">e</a><a href="https://fora.invalid/" rel="noopener noreferrer">f</a><a href="/s/og.png#x">g</a><a href="/s">h</a>' }),
+  'index.html': pagina({
+    corpo:
+      '<h1 id="topo">Oi</h1><a href="#topo">a</a><a href="#">b</a><a href="/s/dois/#fim">c</a><a href="/s/dois/?x=1">d</a><a href="mailto:a@exemplo.com">e</a><a href="https://fora.invalid/" rel="noopener noreferrer">f</a><a href="/s/og.png#x">g</a><a href="/s">h</a>',
+  }),
   'dois/index.html': pagina({ caminho: '/dois/', corpo: '<h1>Dois</h1><p id="fim"></p>' }),
   '404.html': pagina({ corpo: '<h1>404</h1>' }),
   'sitemap.xml': `<loc>${ORIGEM}/</loc><loc>${ORIGEM}/dois/</loc>`,
   'assets/site.css': 'a{background:url(/s/og.png)}',
   'assets/site.js': '',
-  'robots.txt': '', 'manifest.webmanifest': '{}', 'favicon.svg': '', 'og.png': '', _headers: '', '.nojekyll': '',
+  'robots.txt': '',
+  'manifest.webmanifest': '{}',
+  'favicon.svg': '',
+  'og.png': '',
+  _headers: '',
+  '.nojekyll': '',
 });
 function confere(arquivos, cfg = { baseUrl: `${ORIGEM}/`, basePath: '/s/' }) {
   const pasta = pastaNova();
-  for (const [arq, texto] of Object.entries({ 'site.config.json': JSON.stringify(cfg), ...Object.fromEntries(Object.entries(arquivos).map(([k, v]) => [`dist/${k}`, v])) })) {
+  for (const [arq, texto] of Object.entries({
+    'site.config.json': JSON.stringify(cfg),
+    ...Object.fromEntries(Object.entries(arquivos).map(([k, v]) => [`dist/${k}`, v])),
+  })) {
     if (texto === null) continue;
     mkdirSync(path.dirname(path.join(pasta, arq)), { recursive: true });
     writeFileSync(path.join(pasta, arq), texto);
@@ -193,7 +234,10 @@ function confere(arquivos, cfg = { baseUrl: `${ORIGEM}/`, basePath: '/s/' }) {
 test('check: o site mínimo passa', () => {
   const r = confere(bons());
   assert.equal(r.erros, '');
-  assert.match(r.saida, /OK: 3 páginas HTML, \d+ links e recursos internos conferidos, 1 links externos com rel seguro, 2 endereços/);
+  assert.match(
+    r.saida,
+    /OK: 3 páginas HTML, \d+ links e recursos internos conferidos, 1 links externos com rel seguro, 2 endereços/
+  );
 });
 
 test('check: aponta cada problema de link, SEO e segurança', () => {
@@ -205,10 +249,22 @@ test('check: aponta cada problema de link, SEO e segurança', () => {
   const r = confere({ ...bons(), 'index.html': ruim, 'assets/site.css': '@import "x";' });
   assert.equal(r.codigo, 1);
   for (const trecho of [
-    'mais de um <h1>', 'âncora #nada não existe na página', 'endereço relativo "relativo/"', 'link quebrado ou fora do basePath: /s/nao-existe/', 'link quebrado ou fora do basePath: /fora/',
-    'link para pasta sem barra no fim: /s/dois', 'âncora #nada não existe em /s/dois/', 'link externo sem rel', 'recurso carregado de outro site', 'script em linha', '<style> em linha',
-    'atributo style em linha', 'manipulador de evento em linha', '/assets/site.css: carrega recurso de outro site',
-  ]) assert.ok(r.erros.includes(trecho), `faltou "${trecho}" em:\n${r.erros}`);
+    'mais de um <h1>',
+    'âncora #nada não existe na página',
+    'endereço relativo "relativo/"',
+    'link quebrado ou fora do basePath: /s/nao-existe/',
+    'link quebrado ou fora do basePath: /fora/',
+    'link para pasta sem barra no fim: /s/dois',
+    'âncora #nada não existe em /s/dois/',
+    'link externo sem rel',
+    'recurso carregado de outro site',
+    'script em linha',
+    '<style> em linha',
+    'atributo style em linha',
+    'manipulador de evento em linha',
+    '/assets/site.css: carrega recurso de outro site',
+  ])
+    assert.ok(r.erros.includes(trecho), `faltou "${trecho}" em:\n${r.erros}`);
   assert.equal(r.erros.match(/script em linha/g).length, 1, 'dados estruturados não são script');
 });
 
@@ -222,23 +278,45 @@ test('check: página sem o básico, repetida, com textos fora do tamanho e sitem
     'robots.txt': null,
   });
   for (const trecho of [
-    'título repetido (igual a ', 'descrição repetida (igual a ', `diferente de "${ORIGEM}/dois/"`, 'título com 91 caracteres', 'descrição com 5 caracteres', 'falta <html lang="pt-BR">', '/quatro/index.html: sem <title>',
-    'sem meta description', 'falta rel="icon"', 'sem <h1>', 'sem Content-Security-Policy', 'sem meta referrer', 'https://outro.invalid/ fora do baseUrl', '/sumiu/ não existe em dist/',
-    'sitemap: 3 endereços para 4 páginas', 'falta robots.txt em dist/',
-  ]) assert.ok(r.erros.includes(trecho), `faltou "${trecho}" em:\n${r.erros}`);
+    'título repetido (igual a ',
+    'descrição repetida (igual a ',
+    `diferente de "${ORIGEM}/dois/"`,
+    'título com 91 caracteres',
+    'descrição com 5 caracteres',
+    'falta <html lang="pt-BR">',
+    '/quatro/index.html: sem <title>',
+    'sem meta description',
+    'falta rel="icon"',
+    'sem <h1>',
+    'sem Content-Security-Policy',
+    'sem meta referrer',
+    'https://outro.invalid/ fora do baseUrl',
+    '/sumiu/ não existe em dist/',
+    'sitemap: 3 endereços para 4 páginas',
+    'falta robots.txt em dist/',
+  ])
+    assert.ok(r.erros.includes(trecho), `faltou "${trecho}" em:\n${r.erros}`);
 });
 
 test('check: muitos problemas são resumidos, e site na raiz do domínio também é conferido', () => {
-  const muitos = confere({ ...bons(), 'index.html': pagina({ corpo: `<h1>a</h1>${'<a href="x">x</a>'.repeat(100)}` }) });
+  const muitos = confere({
+    ...bons(),
+    'index.html': pagina({ corpo: `<h1>a</h1>${'<a href="x">x</a>'.repeat(100)}` }),
+  });
   assert.match(muitos.erros, /\.\.\. e mais \d+/);
-  const naRaiz = Object.fromEntries(Object.entries(bons()).map(([k, v]) => [k, v.replaceAll(ORIGEM, 'https://exemplo.invalid').replaceAll(/"\/s\/?/g, '"/')]));
+  const naRaiz = Object.fromEntries(
+    Object.entries(bons()).map(([k, v]) => [
+      k,
+      v.replaceAll(ORIGEM, 'https://exemplo.invalid').replaceAll(/"\/s\/?/g, '"/'),
+    ])
+  );
   assert.equal(confere(naRaiz, { baseUrl: 'https://exemplo.invalid' }).erros, '');
   assert.match(confere(bons(), {}).erros, /canonical/);
 });
 
 // ----- apoio do e2e -----
 
-test('leitura de PDF: usa a ferramenta que existir na máquina', (t) => {
+test('leitura de PDF: usa a ferramenta que existir na máquina', t => {
   const pasta = pastaNova();
   const pdf = path.join(pasta, 'x.pdf');
   writeFileSync(pdf, '/Type /Pages /Type /Page\n/Type/Page>>');
@@ -255,7 +333,7 @@ test('leitura de PDF: usa a ferramenta que existir na máquina', (t) => {
     Object.defineProperty(process, 'platform', antes.platform);
   });
   process.env.PATH = bin;
-  const sistema = (value) => Object.defineProperty(process, 'platform', { ...antes.platform, value });
+  const sistema = value => Object.defineProperty(process, 'platform', { ...antes.platform, value });
   sistema('linux');
   assert.equal(lerPdf(pdf), null);
   sistema('darwin');
@@ -268,21 +346,30 @@ test('leitura de PDF: usa a ferramenta que existir na máquina', (t) => {
   assert.deepEqual(lerPdf(pdf), { texto: 'texto', paginas: 2, ferramenta: 'pdftotext' });
 });
 
-test('servidor local: respeita o basePath e não entrega nada de fora da pasta', async (t) => {
+test('servidor local: respeita o basePath e não entrega nada de fora da pasta', async t => {
   const pasta = pastaNova();
-  for (const [arq, texto] of Object.entries({ 'segredo.txt': 'segredo', 'dist/404.html': 'nada aqui', 'dist/sobre/index.html': 'sobre', 'dist-outra/x.txt': 'segredo' })) {
+  for (const [arq, texto] of Object.entries({
+    'segredo.txt': 'segredo',
+    'dist/404.html': 'nada aqui',
+    'dist/sobre/index.html': 'sobre',
+    'dist-outra/x.txt': 'segredo',
+  })) {
     mkdirSync(path.dirname(path.join(pasta, arq)), { recursive: true });
     writeFileSync(path.join(pasta, arq), texto);
   }
   const servidor = criarServidor({ dist: path.join(pasta, 'dist'), base: '/s' });
-  await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
+  await new Promise(ok => servidor.listen(0, '127.0.0.1', ok));
   t.after(() => servidor.close());
-  const pede = (caminho) =>
+  const pede = caminho =>
     new Promise((ok, falha) => {
-      request({ host: '127.0.0.1', port: servidor.address().port, path: caminho, agent: false }, (res) => {
+      request({ host: '127.0.0.1', port: servidor.address().port, path: caminho, agent: false }, res => {
         let corpo = '';
-        res.on('data', (x) => (corpo += x)).on('end', () => ok({ codigo: res.statusCode, corpo, para: res.headers.location }));
-      }).on('error', falha).end();
+        res
+          .on('data', x => (corpo += x))
+          .on('end', () => ok({ codigo: res.statusCode, corpo, para: res.headers.location }));
+      })
+        .on('error', falha)
+        .end();
     });
   assert.equal((await pede('/s/sobre/')).corpo, 'sobre');
   assert.equal((await pede('/')).para, '/s/');

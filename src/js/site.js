@@ -8,7 +8,9 @@
   'use strict';
 
   var raiz = document.documentElement;
-  var BASE = /^(\/[A-Za-z0-9._~-]+)*$/.test(raiz.getAttribute('data-base') || '') ? raiz.getAttribute('data-base') || '' : '';
+  var BASE = /^(\/[A-Za-z0-9._~-]+)*$/.test(raiz.getAttribute('data-base') || '')
+    ? raiz.getAttribute('data-base') || ''
+    : '';
   var ADS = /^ca-pub-\d{10,20}$/.test(raiz.getAttribute('data-ads') || '') ? raiz.getAttribute('data-ads') : '';
   var GA = /^G-[A-Z0-9]{4,20}$/.test(raiz.getAttribute('data-ga') || '') ? raiz.getAttribute('data-ga') : '';
   var PREFIXO = 'curriculo-pronto:';
@@ -148,7 +150,7 @@
 
   function pedirParaApagar(saida) {
     var ok = window.confirm(
-      'Apagar todos os dados que este site guardou neste aparelho? Isso inclui currículos, fotos, rascunhos de carta e de mensagem e as preferências de privacidade. Não dá para desfazer.',
+      'Apagar todos os dados que este site guardou neste aparelho? Isso inclui currículos, fotos, rascunhos de carta e de mensagem e as preferências de privacidade. Não dá para desfazer.'
     );
     if (!ok) return;
     apagarDadosLocais();
@@ -174,7 +176,12 @@
     try {
       window.localStorage.setItem(
         CHAVE_CONSENTIMENTO,
-        JSON.stringify({ v: 1, anuncios: escolha.anuncios === true, estatisticas: escolha.estatisticas === true, em: new Date().toISOString() }),
+        JSON.stringify({
+          v: 1,
+          anuncios: escolha.anuncios === true,
+          estatisticas: escolha.estatisticas === true,
+          em: new Date().toISOString(),
+        })
       );
     } catch (e) {
       /* sem armazenamento: a escolha vale só para esta página */
@@ -199,7 +206,8 @@
     var s = document.createElement('script');
     s.async = true;
     s.src = src;
-    for (var k in atributos || {}) if (Object.prototype.hasOwnProperty.call(atributos, k)) s.setAttribute(k, atributos[k]);
+    for (var k in atributos || {})
+      if (Object.prototype.hasOwnProperty.call(atributos, k)) s.setAttribute(k, atributos[k]);
     document.head.appendChild(s);
   }
 
@@ -226,10 +234,18 @@
       raiz.setAttribute('data-anuncios', '1');
       window.adsbygoogle = window.adsbygoogle || [];
       window.adsbygoogle.requestNonPersonalizedAds = 1;
-      carregarScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(ADS), { crossorigin: 'anonymous' });
+      carregarScript(
+        'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(ADS),
+        { crossorigin: 'anonymous' }
+      );
       var espacos = document.querySelectorAll('.ad-slot');
       for (var i = 0; i < espacos.length; i++) {
-        var ins = criar('ins', { classe: 'adsbygoogle', 'data-ad-client': ADS, 'data-ad-format': 'auto', 'data-full-width-responsive': 'true' });
+        var ins = criar('ins', {
+          classe: 'adsbygoogle',
+          'data-ad-client': ADS,
+          'data-ad-format': 'auto',
+          'data-full-width-responsive': 'true',
+        });
         espacos[i].appendChild(ins);
         window.adsbygoogle.push({});
       }
@@ -271,31 +287,53 @@
     var marcar = {};
     var filhos = [
       criar('h2', { id: 'pref-titulo', texto: 'Preferências de privacidade' }),
-      criar('p', { texto: 'O seu currículo, a foto e tudo o que você digita ficam guardados só neste aparelho. O site não envia esses dados para lugar nenhum.' }),
+      criar('p', {
+        texto:
+          'O seu currículo, a foto e tudo o que você digita ficam guardados só neste aparelho. O site não envia esses dados para lugar nenhum.',
+      }),
     ];
 
     function opcao(nome, titulo, descricao) {
       var caixa = criar('input', { type: 'checkbox', id: 'pref-' + nome });
       caixa.checked = atual[nome] === true; // nunca vem marcada por conta própria
       marcar[nome] = caixa;
-      return criar('div', { classe: 'pref__opcao' }, [caixa, criar('label', { for: 'pref-' + nome }, [criar('strong', { texto: titulo }), criar('span', { texto: descricao })])]);
+      return criar('div', { classe: 'pref__opcao' }, [
+        caixa,
+        criar('label', { for: 'pref-' + nome }, [
+          criar('strong', { texto: titulo }),
+          criar('span', { texto: descricao }),
+        ]),
+      ]);
     }
 
     if (temTerceiros) {
-      var grupo = criar('fieldset', { classe: 'pref__grupo' }, [criar('legend', { texto: 'Serviços de terceiros (opcionais)' })]);
+      var grupo = criar('fieldset', { classe: 'pref__grupo' }, [
+        criar('legend', { texto: 'Serviços de terceiros (opcionais)' }),
+      ]);
       if (ADS) {
         grupo.appendChild(
-          opcao('anuncios', 'Anúncios (Google AdSense)', 'Permite carregar anúncios do Google, que usam cookies para exibir e medir a publicidade. Os anúncios não são personalizados.'),
+          opcao(
+            'anuncios',
+            'Anúncios (Google AdSense)',
+            'Permite carregar anúncios do Google, que usam cookies para exibir e medir a publicidade. Os anúncios não são personalizados.'
+          )
         );
       }
       if (GA) {
         grupo.appendChild(
-          opcao('estatisticas', 'Estatísticas de acesso (Google Analytics)', 'Permite contar visitas e páginas mais lidas, de forma agregada. O conteúdo do seu currículo nunca é incluído.'),
+          opcao(
+            'estatisticas',
+            'Estatísticas de acesso (Google Analytics)',
+            'Permite contar visitas e páginas mais lidas, de forma agregada. O conteúdo do seu currículo nunca é incluído.'
+          )
         );
       }
       filhos.push(grupo);
       var lerMarcados = function () {
-        return { anuncios: Boolean(marcar.anuncios && marcar.anuncios.checked), estatisticas: Boolean(marcar.estatisticas && marcar.estatisticas.checked) };
+        return {
+          anuncios: Boolean(marcar.anuncios && marcar.anuncios.checked),
+          estatisticas: Boolean(marcar.estatisticas && marcar.estatisticas.checked),
+        };
       };
       var recusar = criar('button', { type: 'button', classe: 'btn btn--p btn--claro', texto: 'Recusar tudo' });
       var salvar = criar('button', { type: 'button', classe: 'btn btn--p btn--claro', texto: 'Salvar escolha' });
@@ -314,21 +352,38 @@
         decidir({ anuncios: Boolean(ADS), estatisticas: Boolean(GA) });
       });
       filhos.push(criar('div', { classe: 'pref__acoes' }, [recusar, salvar, aceitar]));
-      filhos.push(criar('p', { classe: 'pref__nota', texto: 'Sem a sua autorização, nenhum serviço de terceiros é carregado. Você pode mudar ou retirar a escolha aqui, quando quiser.' }));
+      filhos.push(
+        criar('p', {
+          classe: 'pref__nota',
+          texto:
+            'Sem a sua autorização, nenhum serviço de terceiros é carregado. Você pode mudar ou retirar a escolha aqui, quando quiser.',
+        })
+      );
     } else {
-      filhos.push(criar('p', { texto: 'No momento este site não usa cookies, anúncios nem estatísticas de acesso. Não há nada para autorizar.' }));
+      filhos.push(
+        criar('p', {
+          texto:
+            'No momento este site não usa cookies, anúncios nem estatísticas de acesso. Não há nada para autorizar.',
+        })
+      );
     }
 
     var saida = criar('p', { classe: 'pref__saida', role: 'status', 'aria-live': 'polite' });
-    var apagar = criar('button', { type: 'button', classe: 'btn btn--p btn--claro btn--perigo', texto: 'Apagar meus dados deste aparelho' });
+    var apagar = criar('button', {
+      type: 'button',
+      classe: 'btn btn--p btn--claro btn--perigo',
+      texto: 'Apagar meus dados deste aparelho',
+    });
     apagar.addEventListener('click', function () {
       pedirParaApagar(saida);
     });
     filhos.push(
       criar('h3', { texto: 'Dados guardados neste aparelho' }),
-      criar('p', { texto: 'Apaga currículos, fotos, rascunhos de carta e de mensagem e as preferências guardados neste navegador.' }),
+      criar('p', {
+        texto: 'Apaga currículos, fotos, rascunhos de carta e de mensagem e as preferências guardados neste navegador.',
+      }),
       apagar,
-      saida,
+      saida
     );
 
     var fechar = criar('button', { type: 'button', classe: 'btn btn--p', texto: 'Fechar' });
@@ -367,7 +422,9 @@
     var escolher = criar('button', { type: 'button', classe: 'btn btn--p btn--claro', texto: 'Escolher' });
     var faixa = criar('div', { classe: 'consentimento', role: 'region', 'aria-label': 'Privacidade' }, [
       criar('p', {}, [
-        'Você autoriza o uso de serviços do Google para ' + oque + '? Eles usam cookies. O seu currículo nunca é enviado: fica só neste aparelho. ',
+        'Você autoriza o uso de serviços do Google para ' +
+          oque +
+          '? Eles usam cookies. O seu currículo nunca é enviado: fica só neste aparelho. ',
         criar('a', { href: BASE + '/privacidade/', texto: 'Política de privacidade' }),
       ]),
       criar('div', { classe: 'consentimento__acoes' }, [recusar, aceitar, escolher]),

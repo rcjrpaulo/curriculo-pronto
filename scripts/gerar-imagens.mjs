@@ -24,8 +24,10 @@ const icone = (tamanho, folga) => ({
     <div style="width:${100 - folga * 2}%;height:${100 - folga * 2}%">${marca}</div></body>`,
 });
 
-const linhas = (larguras) =>
-  larguras.map((w) => `<div style="height:9px;width:${w}%;background:#e2dacd;border-radius:3px;margin-top:11px"></div>`).join('');
+const linhas = larguras =>
+  larguras
+    .map(w => `<div style="height:9px;width:${w}%;background:#e2dacd;border-radius:3px;margin-top:11px"></div>`)
+    .join('');
 
 const og = {
   arquivo: 'og.png',
@@ -55,7 +57,12 @@ const tarefas = [icone(48, 0), icone(180, 8), icone(192, 8), icone(512, 10), og]
 
 await mkdir(destino, { recursive: true });
 const perfil = mkdtempSync(path.join(process.env.CP_TMP || os.tmpdir(), 'cp-imagens-'));
-const navegador = await puppeteer.launch({ executablePath: caminhoDoChrome(), headless: true, userDataDir: perfil, args: ['--disable-gpu'] });
+const navegador = await puppeteer.launch({
+  executablePath: caminhoDoChrome(),
+  headless: true,
+  userDataDir: perfil,
+  args: ['--disable-gpu'],
+});
 try {
   const pagina = await navegador.newPage();
   for (const t of tarefas) {

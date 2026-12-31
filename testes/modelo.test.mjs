@@ -24,7 +24,14 @@ test('há 6 modelos com ids únicos e 7 cores válidas', () => {
 });
 
 test('normalizarCurriculo aceita lixo e devolve o formato completo', () => {
-  for (const lixo of [null, undefined, 42, 'texto', [], { pessoal: 'x', experiencias: 'y', habilidades: [1, null, {}] }]) {
+  for (const lixo of [
+    null,
+    undefined,
+    42,
+    'texto',
+    [],
+    { pessoal: 'x', experiencias: 'y', habilidades: [1, null, {}] },
+  ]) {
     const c = normalizarCurriculo(lixo);
     assert.deepEqual(Object.keys(c), Object.keys(curriculoVazio()));
     assert.equal(typeof c.pessoal.nome, 'string');
@@ -89,7 +96,14 @@ test('linhas tira marcadores digitados', () => {
 });
 
 test('novoDocumento só aceita modelo, cor, foto e id válidos', () => {
-  const d = novoDocumento({ modelo: '<x>', cor: 'red;background:url(//x)', foto: 'https://exemplo.invalid/a.png', id: '__proto__', criadoEm: 'ontem', titulo: 5 });
+  const d = novoDocumento({
+    modelo: '<x>',
+    cor: 'red;background:url(//x)',
+    foto: 'https://exemplo.invalid/a.png',
+    id: '__proto__',
+    criadoEm: 'ontem',
+    titulo: 5,
+  });
   assert.equal(d.modelo, 'classico');
   assert.ok(corValida(d.cor));
   assert.equal(d.foto, '');
@@ -120,6 +134,7 @@ test('fotoValida só aceita data URL de JPEG, PNG ou WebP em base64, até o limi
 });
 
 test('idValido recusa nomes especiais e formatos estranhos', () => {
-  for (const ruim of ['__proto__', 'constructor', 'prototype', '', 'c', 'c12"><b>', 'C123456789', 123, null]) assert.equal(idValido(ruim), false, String(ruim));
+  for (const ruim of ['__proto__', 'constructor', 'prototype', '', 'c', 'c12"><b>', 'C123456789', 123, null])
+    assert.equal(idValido(ruim), false, String(ruim));
   assert.ok(idValido('cmabc123xyz9'));
 });

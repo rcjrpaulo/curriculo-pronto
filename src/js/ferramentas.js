@@ -15,10 +15,10 @@ if (raiz) {
   const NAO_GUARDAR = new Set(['paraQuem']);
 
   // O formulário nunca é enviado: o texto é montado aqui mesmo, no navegador.
-  for (const f of raiz.querySelectorAll('form')) f.addEventListener('submit', (ev) => ev.preventDefault());
-  if (raiz.tagName === 'FORM') raiz.addEventListener('submit', (ev) => ev.preventDefault());
+  for (const f of raiz.querySelectorAll('form')) f.addEventListener('submit', ev => ev.preventDefault());
+  if (raiz.tagName === 'FORM') raiz.addEventListener('submit', ev => ev.preventDefault());
 
-  const ler = () => Object.fromEntries(campos.map((c) => [c.dataset.campo, c.value]));
+  const ler = () => Object.fromEntries(campos.map(c => [c.dataset.campo, c.value]));
 
   function guardar() {
     try {
@@ -58,7 +58,7 @@ if (raiz) {
       const v = Object.hasOwn(dados, nome) ? dados[nome] : '';
       if (typeof v !== 'string' || !v) continue;
       if (c.tagName === 'SELECT') {
-        if (Array.from(c.options).some((o) => o.value === v)) c.value = v;
+        if (Array.from(c.options).some(o => o.value === v)) c.value = v;
       } else {
         c.value = v.slice(0, 2000);
       }
@@ -99,11 +99,12 @@ if (raiz) {
     const botaoEmail = document.querySelector('[data-abrir-email]');
     const botaoZap = document.querySelector('[data-abrir-whatsapp]');
     const destino = String(dados.paraQuem || '').trim();
-    if (botaoEmail) botaoEmail.href = linkMailto(destino.includes('@') ? destino : '', assunto ? assunto.value : '', saida.value);
+    if (botaoEmail)
+      botaoEmail.href = linkMailto(destino.includes('@') ? destino : '', assunto ? assunto.value : '', saida.value);
     if (botaoZap) botaoZap.href = linkWhatsApp(saida.value, destino.includes('@') ? '' : destino);
   }
 
-  raiz.addEventListener('input', (ev) => {
+  raiz.addEventListener('input', ev => {
     if (ev.target.matches('[data-campo]')) {
       guardar();
       montar();
@@ -111,7 +112,7 @@ if (raiz) {
       atualizarLinks();
     }
   });
-  raiz.addEventListener('change', (ev) => {
+  raiz.addEventListener('change', ev => {
     if (ev.target.matches('select[data-campo]')) {
       guardar();
       montar();
@@ -126,7 +127,7 @@ if (raiz) {
     }, 1600);
   }
 
-  document.addEventListener('click', async (ev) => {
+  document.addEventListener('click', async ev => {
     const copiar = ev.target.closest('[data-copiar-saida]');
     if (copiar) {
       const alvo = document.querySelector(copiar.dataset.copiarSaida);
@@ -152,7 +153,9 @@ if (raiz) {
       return;
     }
     if (ev.target.closest('[data-imprimir]')) {
-      const folha = document.querySelector('#carta-impressao') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'carta-impressao' }));
+      const folha =
+        document.querySelector('#carta-impressao') ||
+        document.body.appendChild(Object.assign(document.createElement('div'), { id: 'carta-impressao' }));
       folha.textContent = saida.value;
       window.print();
       return;

@@ -4,17 +4,17 @@ import { MODELOS } from '../../src/js/modelo.js';
 import { renderCurriculo } from '../../src/js/render.js';
 import { escaparHtml as e, markdownParaHtml } from './markdown.mjs';
 
-const dataBr = (iso) => iso.split('-').reverse().join('/');
+const dataBr = iso => iso.split('-').reverse().join('/');
 
 export function criarPaginas(site, conteudo, modelosTexto) {
   const { url } = site;
   const { areas, profissoes, situacoes, guias, paginas } = conteudo;
-  const porSlug = new Map(profissoes.map((p) => [p.slug, p]));
+  const porSlug = new Map(profissoes.map(p => [p.slug, p]));
   const dadosRodape = { situacoes, guias };
-  const pagina = (p) => ({ caminho: p.caminho, html: site.pagina({ ...p, dados: dadosRodape }) });
-  const md = (fonte) => markdownParaHtml(fonte, { resolverLink: (u) => (u.startsWith('/') ? url(u) : u) });
-  const textoDaPagina = (slug) => {
-    const p = paginas.find((x) => x.slug === slug);
+  const pagina = p => ({ caminho: p.caminho, html: site.pagina({ ...p, dados: dadosRodape }) });
+  const md = fonte => markdownParaHtml(fonte, { resolverLink: u => (u.startsWith('/') ? url(u) : u) });
+  const textoDaPagina = slug => {
+    const p = paginas.find(x => x.slug === slug);
     if (!p) throw new Error(`falta o arquivo conteudo/paginas/${slug}.md`);
     return p;
   };
@@ -25,7 +25,7 @@ export function criarPaginas(site, conteudo, modelosTexto) {
     return `<div class="folha" data-folha="${inteira ? 'inteira' : 'capa'}"${attrs}>${renderCurriculo(documento, { h })}</div>`;
   }
 
-  const exemploDe = (slug) => porSlug.get(slug)?.exemplo || profissoes[0].exemplo;
+  const exemploDe = slug => porSlug.get(slug)?.exemplo || profissoes[0].exemplo;
 
   // Em cada modelo mostramos o exemplo de uma profissão diferente.
   const VITRINE = {
@@ -36,14 +36,14 @@ export function criarPaginas(site, conteudo, modelosTexto) {
     executivo: 'contador',
     criativo: 'designer',
   };
-  const docDoModelo = (idModelo) => {
+  const docDoModelo = idModelo => {
     const ex = exemploDe(VITRINE[idModelo]);
     return { modelo: idModelo, cor: ex.cor, curriculo: ex.curriculo };
   };
-  const profissaoDaVitrine = (idModelo) => porSlug.get(VITRINE[idModelo]) || profissoes[0];
+  const profissaoDaVitrine = idModelo => porSlug.get(VITRINE[idModelo]) || profissoes[0];
 
   function gradeModelos(nivel = 3) {
-    return `<ul class="modelos">${MODELOS.map((m) => {
+    return `<ul class="modelos">${MODELOS.map(m => {
       const prof = profissaoDaVitrine(m.id);
       return `<li class="modelo">
   <a class="modelo__folha" href="${url(`/modelos-de-curriculo/${m.id}/`)}" aria-label="Ver o modelo ${e(m.nome)}">${folha(docDoModelo(m.id), { h: 5, decorativa: true })}</a>
@@ -54,7 +54,7 @@ export function criarPaginas(site, conteudo, modelosTexto) {
     }).join('')}</ul>`;
   }
 
-  const cartaoProfissao = (p) =>
+  const cartaoProfissao = p =>
     `<li><a class="cartao" href="${url(`/curriculo-de-${p.slug}/`)}"><strong>Currículo de ${e(p.profissao)}</strong><span>Exemplo pronto, objetivos e habilidades</span></a></li>`;
   const cartaoArtigo = (a, prefixo) =>
     `<li><a class="cartao" href="${url(`${prefixo}${a.slug}/`)}"><strong>${e(a.meta.tituloCurto)}</strong><span>${e(a.meta.resumo)}</span></a></li>`;
@@ -63,19 +63,53 @@ export function criarPaginas(site, conteudo, modelosTexto) {
   // Home
   // ------------------------------------------------------------------------------------------
   const FAQ_HOME = [
-    { p: 'É grátis mesmo? Em que momento cobram?', r: 'Em nenhum. Criar, editar, trocar de modelo e baixar o currículo em PDF ou Word é gratuito, sem limite de downloads e sem marca d\'água. Não existe plano pago nem cadastro de cartão.' },
-    { p: 'Preciso criar conta ou informar e-mail?', r: 'Não. O editor abre direto e não pede cadastro. O e-mail que você digita é só o que vai aparecer no seu currículo.' },
-    { p: 'Para onde vão os meus dados?', r: 'Para lugar nenhum. Tudo o que você digita, inclusive a foto, fica guardado no armazenamento do próprio navegador, no seu aparelho. O site não tem servidor que receba currículos. Você pode apagar tudo a qualquer momento pelo botão "Apagar tudo".' },
-    { p: 'O PDF passa nos sistemas de triagem (ATS)?', r: 'O PDF é gerado com texto de verdade, selecionável, que é o que esses sistemas conseguem ler. O modelo Clássico é o mais seguro, por ter uma coluna só. Nenhum formato garante aprovação: o que mais pesa é o conteúdo ter relação com a vaga.' },
-    { p: 'Consigo continuar depois ou em outro aparelho?', r: 'Sim. O currículo fica salvo automaticamente no navegador em que você criou. Para levar a outro aparelho ou guardar uma cópia, use "Exportar" para baixar um arquivo .json e "Importar" no outro aparelho.' },
-    { p: 'Funciona no celular?', r: 'Funciona. O editor foi pensado primeiro para o celular: você preenche em uma aba, vê o currículo em outra e salva o PDF pela opção de imprimir do próprio navegador.' },
-    { p: 'Como o site se mantém?', r: 'É um projeto independente. As páginas de conteúdo podem exibir anúncios identificados como publicidade. O editor continua gratuito e nenhum dado de currículo é coletado, até porque o site não os recebe.' },
+    {
+      p: 'É grátis mesmo? Em que momento cobram?',
+      r: "Em nenhum. Criar, editar, trocar de modelo e baixar o currículo em PDF ou Word é gratuito, sem limite de downloads e sem marca d'água. Não existe plano pago nem cadastro de cartão.",
+    },
+    {
+      p: 'Preciso criar conta ou informar e-mail?',
+      r: 'Não. O editor abre direto e não pede cadastro. O e-mail que você digita é só o que vai aparecer no seu currículo.',
+    },
+    {
+      p: 'Para onde vão os meus dados?',
+      r: 'Para lugar nenhum. Tudo o que você digita, inclusive a foto, fica guardado no armazenamento do próprio navegador, no seu aparelho. O site não tem servidor que receba currículos. Você pode apagar tudo a qualquer momento pelo botão "Apagar tudo".',
+    },
+    {
+      p: 'O PDF passa nos sistemas de triagem (ATS)?',
+      r: 'O PDF é gerado com texto de verdade, selecionável, que é o que esses sistemas conseguem ler. O modelo Clássico é o mais seguro, por ter uma coluna só. Nenhum formato garante aprovação: o que mais pesa é o conteúdo ter relação com a vaga.',
+    },
+    {
+      p: 'Consigo continuar depois ou em outro aparelho?',
+      r: 'Sim. O currículo fica salvo automaticamente no navegador em que você criou. Para levar a outro aparelho ou guardar uma cópia, use "Exportar" para baixar um arquivo .json e "Importar" no outro aparelho.',
+    },
+    {
+      p: 'Funciona no celular?',
+      r: 'Funciona. O editor foi pensado primeiro para o celular: você preenche em uma aba, vê o currículo em outra e salva o PDF pela opção de imprimir do próprio navegador.',
+    },
+    {
+      p: 'Como o site se mantém?',
+      r: 'É um projeto independente. As páginas de conteúdo podem exibir anúncios identificados como publicidade. O editor continua gratuito e nenhum dado de currículo é coletado, até porque o site não os recebe.',
+    },
   ];
 
   function home() {
     const heroiDoc = docDoModelo('moderno');
-    const destaque = ['auxiliar-administrativo', 'vendedor', 'atendente', 'recepcionista', 'operador-de-caixa', 'motorista', 'auxiliar-de-producao', 'tecnico-de-enfermagem', 'jovem-aprendiz', 'estoquista', 'professor', 'auxiliar-de-limpeza']
-      .map((s) => porSlug.get(s))
+    const destaque = [
+      'auxiliar-administrativo',
+      'vendedor',
+      'atendente',
+      'recepcionista',
+      'operador-de-caixa',
+      'motorista',
+      'auxiliar-de-producao',
+      'tecnico-de-enfermagem',
+      'jovem-aprendiz',
+      'estoquista',
+      'professor',
+      'auxiliar-de-limpeza',
+    ]
+      .map(s => porSlug.get(s))
       .filter(Boolean);
     const conteudoHtml = `
 <section class="heroi">
@@ -129,7 +163,7 @@ export function criarPaginas(site, conteudo, modelosTexto) {
 <section class="bloco">
   <div class="contem">
     <div class="bloco__cab"><div><h2>Currículo para a sua situação</h2><p>Primeiro emprego, tempo parado, mudança de área: cada caso pede uma ordem diferente das informações.</p></div><a href="${url('/curriculo-para-cada-situacao/')}">Todas as situações →</a></div>
-    <ul class="etiquetas">${situacoes.map((s) => `<li><a href="${url(`/${s.slug}/`)}">${e(s.meta.tituloCurto)}</a></li>`).join('')}</ul>
+    <ul class="etiquetas">${situacoes.map(s => `<li><a href="${url(`/${s.slug}/`)}">${e(s.meta.tituloCurto)}</a></li>`).join('')}</ul>
   </div>
 </section>
 
@@ -149,7 +183,10 @@ export function criarPaginas(site, conteudo, modelosTexto) {
 <section class="bloco">
   <div class="contem">
     <div class="bloco__cab"><div><h2>Guias diretos ao ponto</h2></div><a href="${url('/guias/')}">Todos os guias →</a></div>
-    <ul class="cartoes">${guias.slice(0, 6).map((g) => cartaoArtigo(g, '/guias/')).join('')}</ul>
+    <ul class="cartoes">${guias
+      .slice(0, 6)
+      .map(g => cartaoArtigo(g, '/guias/'))
+      .join('')}</ul>
   </div>
 </section>
 
@@ -164,7 +201,8 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
       caminho: '/',
       titulo: 'Currículo Pronto: criar currículo grátis em PDF, sem cadastro',
       tituloCompleto: 'Criar currículo grátis em PDF, sem cadastro | Currículo Pronto',
-      descricao: 'Gerador de currículo gratuito de verdade: 6 modelos, download em PDF e Word sem cadastro e sem cobrança. Seus dados ficam só no seu aparelho.',
+      descricao:
+        'Gerador de currículo gratuito de verdade: 6 modelos, download em PDF e Word sem cadastro e sem cobrança. Seus dados ficam só no seu aparelho.',
       conteudo: conteudoHtml,
       css: ['/assets/css/curriculo.css'],
       jsonld: [
@@ -209,7 +247,7 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
   function paginaModelo(m) {
     const t = modelosTexto[m.id];
     const prof = profissaoDaVitrine(m.id);
-    const outros = MODELOS.filter((x) => x.id !== m.id);
+    const outros = MODELOS.filter(x => x.id !== m.id);
     return pagina({
       caminho: `/modelos-de-curriculo/${m.id}/`,
       titulo: t.titulo,
@@ -238,17 +276,17 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
         </div>
       </div>
       <div class="texto">
-        ${t.texto.map((par) => `<p>${e(par)}</p>`).join('')}
+        ${t.texto.map(par => `<p>${e(par)}</p>`).join('')}
         <h2>Para quem o modelo ${e(m.nome)} funciona melhor</h2>
-        <ul>${t.indicado.map((i) => `<li>${e(i)}</li>`).join('')}</ul>
+        <ul>${t.indicado.map(i => `<li>${e(i)}</li>`).join('')}</ul>
         <h2>Quando escolher outro modelo</h2>
-        <ul>${t.evite.map((i) => `<li>${e(i)}</li>`).join('')}</ul>
+        <ul>${t.evite.map(i => `<li>${e(i)}</li>`).join('')}</ul>
         ${site.anuncio('modelo-meio')}
         ${site.faqHtml(t.perguntas)}
       </div>
     </div>
     <aside class="lateral">
-      <div class="caixa"><h2>Outros modelos</h2><ul>${outros.map((o) => `<li><a href="${url(`/modelos-de-curriculo/${o.id}/`)}">${e(o.nome)}</a>: ${e(o.resumo)}</li>`).join('')}</ul></div>
+      <div class="caixa"><h2>Outros modelos</h2><ul>${outros.map(o => `<li><a href="${url(`/modelos-de-curriculo/${o.id}/`)}">${e(o.nome)}</a>: ${e(o.resumo)}</li>`).join('')}</ul></div>
       <div class="caixa caixa--destaque"><h2>Todos são gratuitos</h2><p>Dá para trocar de modelo a qualquer momento no editor, sem perder o que já foi digitado.</p><a class="btn btn--p" href="${url('/criar-curriculo/')}">Abrir o editor</a></div>
     </aside>
   </div>
@@ -259,16 +297,17 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
   // ------------------------------------------------------------------------------------------
   // Profissões
   // ------------------------------------------------------------------------------------------
-  const listaCopiavel = (itens) => `<ul class="lista-copiavel">${itens.map((t) => `<li><span>${e(t)}</span><button type="button" class="btn-copiar" data-copiar-anterior>Copiar</button></li>`).join('')}</ul>`;
-  const nomeArea = (slug) => areas.find((a) => a.slug === slug);
+  const listaCopiavel = itens =>
+    `<ul class="lista-copiavel">${itens.map(t => `<li><span>${e(t)}</span><button type="button" class="btn-copiar" data-copiar-anterior>Copiar</button></li>`).join('')}</ul>`;
+  const nomeArea = slug => areas.find(a => a.slug === slug);
 
   function paginaProfissao(p) {
     const caminho = `/curriculo-de-${p.slug}/`;
     const area = nomeArea(p.area);
     const nomeMin = p.profissao.toLowerCase();
     const titulo = `Currículo de ${p.profissao}: exemplo pronto e como fazer`;
-    const relacionadas = p.relacionadas.map((s) => porSlug.get(s)).filter(Boolean);
-    const modelo = MODELOS.find((m) => m.id === p.exemplo.modelo);
+    const relacionadas = p.relacionadas.map(s => porSlug.get(s)).filter(Boolean);
+    const modelo = MODELOS.find(m => m.id === p.exemplo.modelo);
     const sumario = [
       ['exemplo', `Exemplo de currículo de ${nomeMin}`],
       ['recrutador', 'O que o recrutador procura'],
@@ -289,7 +328,10 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
         [caminho, p.profissao],
       ],
       css: ['/assets/css/curriculo.css'],
-      jsonld: [site.jsonldArtigo({ titulo, descricao: p.descricao, caminho, atualizadoEm: conteudo.dataConteudo }), site.jsonldFaq(p.perguntas)],
+      jsonld: [
+        site.jsonldArtigo({ titulo, descricao: p.descricao, caminho, atualizadoEm: conteudo.dataConteudo }),
+        site.jsonldFaq(p.perguntas),
+      ],
       conteudo: `
 <div class="contem">
   <header class="cab-pagina">
@@ -316,7 +358,7 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
       </section>
       <div class="texto">
         <h2 id="recrutador">O que o recrutador procura em um currículo de ${e(nomeMin)}</h2>
-        <ul>${p.recrutador.map((i) => `<li>${e(i)}</li>`).join('')}</ul>
+        <ul>${p.recrutador.map(i => `<li>${e(i)}</li>`).join('')}</ul>
 
         <h2 id="objetivos">Objetivos prontos para currículo de ${e(nomeMin)}</h2>
         <p>Escolha o que mais parece com a sua situação e troque os detalhes. O objetivo deve mudar a cada vaga.</p>
@@ -331,19 +373,19 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
 
         <h2 id="habilidades">Habilidades para currículo de ${e(nomeMin)}</h2>
         <h3>Técnicas</h3>
-        <ul class="tags-lista">${p.habilidadesTecnicas.map((h) => `<li>${e(h)}</li>`).join('')}</ul>
+        <ul class="tags-lista">${p.habilidadesTecnicas.map(h => `<li>${e(h)}</li>`).join('')}</ul>
         <h3>Comportamentais</h3>
-        <ul class="tags-lista">${p.habilidadesComportamentais.map((h) => `<li>${e(h)}</li>`).join('')}</ul>
+        <ul class="tags-lista">${p.habilidadesComportamentais.map(h => `<li>${e(h)}</li>`).join('')}</ul>
         <p>Liste só o que você consegue comprovar em uma conversa. De 6 a 10 itens é o bastante.</p>
 
         <h2 id="realizacoes">Verbos e realizações típicas</h2>
         <p>Comece cada linha da experiência por um verbo de ação:</p>
-        <ul class="tags-lista">${p.verbos.map((v) => `<li>${e(v)}</li>`).join('')}</ul>
+        <ul class="tags-lista">${p.verbos.map(v => `<li>${e(v)}</li>`).join('')}</ul>
         <p>Exemplos de como transformar tarefa em resultado. Os números são ilustrativos: use os seus.</p>
-        <ul>${p.realizacoes.map((r) => `<li>${e(r)}</li>`).join('')}</ul>
+        <ul>${p.realizacoes.map(r => `<li>${e(r)}</li>`).join('')}</ul>
 
         <h2 id="erros">Erros comuns no currículo de ${e(nomeMin)}</h2>
-        <ul>${p.erros.map((r) => `<li>${e(r)}</li>`).join('')}</ul>
+        <ul>${p.erros.map(r => `<li>${e(r)}</li>`).join('')}</ul>
 
         ${site.faqHtml(p.perguntas)}
         ${site.fontesHtml(p.fontes)}
@@ -353,7 +395,7 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
     </div>
     <aside class="lateral">
       <nav class="caixa sumario" aria-label="Nesta página"><h2>Nesta página</h2><ol>${sumario.map(([id, rot]) => `<li><a href="#${id}">${e(rot)}</a></li>`).join('')}</ol></nav>
-      <div class="caixa"><h2>Profissões parecidas</h2><ul>${relacionadas.map((r) => `<li><a href="${url(`/curriculo-de-${r.slug}/`)}">Currículo de ${e(r.profissao)}</a></li>`).join('')}</ul></div>
+      <div class="caixa"><h2>Profissões parecidas</h2><ul>${relacionadas.map(r => `<li><a href="${url(`/curriculo-de-${r.slug}/`)}">Currículo de ${e(r.profissao)}</a></li>`).join('')}</ul></div>
       <div class="caixa"><h2>Leia também</h2><ul>
         <li><a href="${url('/guias/como-fazer-um-curriculo/')}">Como fazer um currículo passo a passo</a></li>
         <li><a href="${url('/guias/como-passar-na-triagem-automatica-ats/')}">Como passar na triagem automática (ATS)</a></li>
@@ -369,8 +411,8 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
   function indiceProfissoes() {
     const caminho = '/exemplos-de-curriculo/';
     const grupos = areas
-      .map((a) => ({ area: a, lista: profissoes.filter((p) => p.area === a.slug) }))
-      .filter((g) => g.lista.length);
+      .map(a => ({ area: a, lista: profissoes.filter(p => p.area === a.slug) }))
+      .filter(g => g.lista.length);
     return pagina({
       caminho,
       titulo: `Exemplos de currículo por profissão: ${profissoes.length} modelos prontos`,
@@ -381,7 +423,12 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
           '@context': 'https://schema.org',
           '@type': 'ItemList',
           name: 'Exemplos de currículo por profissão',
-          itemListElement: profissoes.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: `Currículo de ${p.profissao}`, url: site.abs(`/curriculo-de-${p.slug}/`) })),
+          itemListElement: profissoes.map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: `Currículo de ${p.profissao}`,
+            url: site.abs(`/curriculo-de-${p.slug}/`),
+          })),
         },
       ],
       conteudo: `
@@ -393,7 +440,8 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
   <div class="mt-m">
   ${grupos
     .map(
-      (g) => `<section class="grupo-area"><h2 id="${g.area.slug}">${e(g.area.nome)}</h2><ul class="cartoes">${g.lista.map(cartaoProfissao).join('')}</ul></section>`,
+      g =>
+        `<section class="grupo-area"><h2 id="${g.area.slug}">${e(g.area.nome)}</h2><ul class="cartoes">${g.lista.map(cartaoProfissao).join('')}</ul></section>`
     )
     .join('')}
   </div>
@@ -411,10 +459,10 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
     const caminho = ehGuia ? `/guias/${artigo.slug}/` : `/${artigo.slug}/`;
     const m = artigo.meta;
     const corpo = md(artigo.corpo);
-    const h2 = corpo.titulos.filter((t) => t.nivel === 2);
+    const h2 = corpo.titulos.filter(t => t.nivel === 2);
     const prof = m.exemplo ? porSlug.get(m.exemplo) : null;
-    const irmaos = (ehGuia ? guias : situacoes).filter((x) => x.slug !== artigo.slug);
-    const posicao = (ehGuia ? guias : situacoes).findIndex((x) => x.slug === artigo.slug);
+    const irmaos = (ehGuia ? guias : situacoes).filter(x => x.slug !== artigo.slug);
+    const posicao = (ehGuia ? guias : situacoes).findIndex(x => x.slug === artigo.slug);
     const vizinhos = [...irmaos.slice(posicao), ...irmaos.slice(0, posicao)].slice(0, 4);
     const prefixo = ehGuia ? '/guias/' : '/';
     const blocoExemplo = prof
@@ -428,7 +476,9 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
   </div>
 </div></section>`
       : '';
-    const jsonld = [site.jsonldArtigo({ titulo: m.titulo, descricao: m.descricao, caminho, atualizadoEm: m.atualizadoEm })];
+    const jsonld = [
+      site.jsonldArtigo({ titulo: m.titulo, descricao: m.descricao, caminho, atualizadoEm: m.atualizadoEm }),
+    ];
     if (m.perguntas?.length) jsonld.push(site.jsonldFaq(m.perguntas));
     return pagina({
       caminho,
@@ -463,11 +513,11 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
         ${site.fontesHtml(m.fontes)}
         ${site.afiliados()}
       </div>
-      ${site.chamadaEditor(m.modelo ? `Comece pelo modelo ${MODELOS.find((x) => x.id === m.modelo).nome}` : 'Coloque em prática agora', 'O editor é gratuito, não pede cadastro e guarda tudo só no seu aparelho.', m.modelo ? `/criar-curriculo/?modelo=${m.modelo}` : '/criar-curriculo/')}
+      ${site.chamadaEditor(m.modelo ? `Comece pelo modelo ${MODELOS.find(x => x.id === m.modelo).nome}` : 'Coloque em prática agora', 'O editor é gratuito, não pede cadastro e guarda tudo só no seu aparelho.', m.modelo ? `/criar-curriculo/?modelo=${m.modelo}` : '/criar-curriculo/')}
     </article>
     <aside class="lateral">
-      <nav class="caixa sumario" aria-label="Nesta página"><h2>Nesta página</h2><ol>${h2.map((t) => `<li><a href="#${t.id}">${e(t.texto)}</a></li>`).join('')}</ol></nav>
-      <div class="caixa"><h2>${ehGuia ? 'Outros guias' : 'Outras situações'}</h2><ul>${vizinhos.map((v) => `<li><a href="${url(`${prefixo}${v.slug}/`)}">${e(v.meta.tituloCurto)}</a></li>`).join('')}</ul></div>
+      <nav class="caixa sumario" aria-label="Nesta página"><h2>Nesta página</h2><ol>${h2.map(t => `<li><a href="#${t.id}">${e(t.texto)}</a></li>`).join('')}</ol></nav>
+      <div class="caixa"><h2>${ehGuia ? 'Outros guias' : 'Outras situações'}</h2><ul>${vizinhos.map(v => `<li><a href="${url(`${prefixo}${v.slug}/`)}">${e(v.meta.tituloCurto)}</a></li>`).join('')}</ul></div>
       <div class="caixa caixa--destaque"><h2>Criar currículo grátis</h2><p>Sem cadastro e sem cobrança para baixar o PDF.</p><a class="btn btn--p" href="${url('/criar-curriculo/')}">Abrir o editor</a></div>
     </aside>
   </div>
@@ -489,7 +539,7 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
       conteudo: `
 <div class="contem">
   <header class="cab-pagina"><h1>${e(t.meta.titulo)}</h1><p class="lide">${e(t.meta.resumo)}</p></header>
-  <ul class="cartoes mt-m">${lista.map((a) => cartaoArtigo(a, prefixo)).join('')}</ul>
+  <ul class="cartoes mt-m">${lista.map(a => cartaoArtigo(a, prefixo)).join('')}</ul>
   <div class="texto mt-g">${md(t.corpo).html}</div>
   ${site.chamadaEditor()}
 </div>`,
@@ -499,14 +549,22 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
   // ------------------------------------------------------------------------------------------
   // Objetivos, resumo e habilidades (texto + listas geradas a partir das profissões)
   // ------------------------------------------------------------------------------------------
-  const gruposPorArea = () => areas.map((a) => ({ area: a, lista: profissoes.filter((p) => p.area === a.slug) })).filter((g) => g.lista.length);
+  const gruposPorArea = () =>
+    areas.map(a => ({ area: a, lista: profissoes.filter(p => p.area === a.slug) })).filter(g => g.lista.length);
 
   function paginaComListas({ slug, caminho, gerado, sumarioExtra = [] }) {
     const t = textoDaPagina(slug);
     const corpo = md(t.corpo);
-    const jsonld = [site.jsonldArtigo({ titulo: t.meta.titulo, descricao: t.meta.descricao, caminho, atualizadoEm: t.meta.atualizadoEm })];
+    const jsonld = [
+      site.jsonldArtigo({
+        titulo: t.meta.titulo,
+        descricao: t.meta.descricao,
+        caminho,
+        atualizadoEm: t.meta.atualizadoEm,
+      }),
+    ];
     if (t.meta.perguntas?.length) jsonld.push(site.jsonldFaq(t.meta.perguntas));
-    const h2 = [...corpo.titulos.filter((x) => x.nivel === 2), ...sumarioExtra];
+    const h2 = [...corpo.titulos.filter(x => x.nivel === 2), ...sumarioExtra];
     return pagina({
       caminho,
       titulo: t.meta.tituloSeo || t.meta.titulo,
@@ -526,7 +584,7 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
       ${site.chamadaEditor('Use no seu currículo', 'No editor, estas frases aparecem por profissão e entram com um toque.')}
     </article>
     <aside class="lateral">
-      <nav class="caixa sumario" aria-label="Nesta página"><h2>Nesta página</h2><ol>${h2.map((x) => `<li><a href="#${x.id}">${e(x.texto)}</a></li>`).join('')}</ol></nav>
+      <nav class="caixa sumario" aria-label="Nesta página"><h2>Nesta página</h2><ol>${h2.map(x => `<li><a href="#${x.id}">${e(x.texto)}</a></li>`).join('')}</ol></nav>
       <div class="caixa"><h2>Relacionado</h2><ul>
         <li><a href="${url('/objetivo-para-curriculo/')}">Objetivo para currículo</a></li>
         <li><a href="${url('/resumo-profissional/')}">Resumo profissional</a></li>
@@ -544,24 +602,29 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
     const gerado =
       '<h2 id="exemplos-por-area">Exemplos de objetivo por área</h2><p>Dois exemplos de cada área. Na página da área há todos, separados por profissão.</p>' +
       grupos
-        .map((g) => {
-          const amostra = g.lista.slice(0, 2).map((p) => p.objetivos[0]);
+        .map(g => {
+          const amostra = g.lista.slice(0, 2).map(p => p.objetivos[0]);
           return `<h3 id="area-${g.area.slug}">${e(g.area.nome)}</h3>${listaCopiavel(amostra)}<p><a href="${url(`/objetivo-para-curriculo/${g.area.slug}/`)}">Ver todos os objetivos de ${e(g.area.nomeCurto)} →</a></p>`;
         })
         .join('');
-    return paginaComListas({ slug: 'objetivo-para-curriculo', caminho: '/objetivo-para-curriculo/', gerado, sumarioExtra: [{ id: 'exemplos-por-area', texto: 'Exemplos por área' }] });
+    return paginaComListas({
+      slug: 'objetivo-para-curriculo',
+      caminho: '/objetivo-para-curriculo/',
+      gerado,
+      sumarioExtra: [{ id: 'exemplos-por-area', texto: 'Exemplos por área' }],
+    });
   }
 
   function paginaObjetivosArea(area) {
-    const lista = profissoes.filter((p) => p.area === area.slug);
+    const lista = profissoes.filter(p => p.area === area.slug);
     const caminho = `/objetivo-para-curriculo/${area.slug}/`;
     const total = lista.reduce((s, p) => s + p.objetivos.length, 0);
     const titulo = `Objetivo para currículo: ${total} exemplos para ${area.nomeCurto}`;
     const descricao = `${total} exemplos de objetivo para currículo em ${area.nomeCurto}: ${lista
       .slice(0, 4)
-      .map((p) => p.profissao.toLowerCase())
+      .map(p => p.profissao.toLowerCase())
       .join(', ')} e mais. Copie e adapte.`.slice(0, 165);
-    const outras = areas.filter((a) => a.slug !== area.slug && profissoes.some((p) => p.area === a.slug));
+    const outras = areas.filter(a => a.slug !== area.slug && profissoes.some(p => p.area === a.slug));
     return pagina({
       caminho,
       titulo,
@@ -580,7 +643,8 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
       <div class="texto">
       ${lista
         .map(
-          (p) => `<h2 id="${p.slug}">Objetivo para currículo de ${e(p.profissao.toLowerCase())}</h2>${listaCopiavel(p.objetivos)}<p>Veja o <a href="${url(`/curriculo-de-${p.slug}/`)}">exemplo completo de currículo de ${e(p.profissao.toLowerCase())}</a>.</p>`,
+          p =>
+            `<h2 id="${p.slug}">Objetivo para currículo de ${e(p.profissao.toLowerCase())}</h2>${listaCopiavel(p.objetivos)}<p>Veja o <a href="${url(`/curriculo-de-${p.slug}/`)}">exemplo completo de currículo de ${e(p.profissao.toLowerCase())}</a>.</p>`
         )
         .join('')}
       ${site.anuncio('objetivo-area-meio')}
@@ -596,8 +660,8 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
       ${site.chamadaEditor('Use no seu currículo', 'No editor, os objetivos aparecem por profissão e entram com um toque.')}
     </article>
     <aside class="lateral">
-      <nav class="caixa sumario" aria-label="Nesta página"><h2>Nesta página</h2><ol>${lista.map((p) => `<li><a href="#${p.slug}">${e(p.profissao)}</a></li>`).join('')}</ol></nav>
-      <div class="caixa"><h2>Outras áreas</h2><ul>${outras.map((a) => `<li><a href="${url(`/objetivo-para-curriculo/${a.slug}/`)}">${e(a.nome)}</a></li>`).join('')}</ul></div>
+      <nav class="caixa sumario" aria-label="Nesta página"><h2>Nesta página</h2><ol>${lista.map(p => `<li><a href="#${p.slug}">${e(p.profissao)}</a></li>`).join('')}</ol></nav>
+      <div class="caixa"><h2>Outras áreas</h2><ul>${outras.map(a => `<li><a href="${url(`/objetivo-para-curriculo/${a.slug}/`)}">${e(a.nome)}</a></li>`).join('')}</ul></div>
     </aside>
   </div>
 </div>`,
@@ -609,37 +673,46 @@ ${site.apoio() ? `<section class="bloco"><div class="contem texto">${site.apoio(
       '<h2 id="exemplos-por-profissao">Exemplos de resumo profissional por profissão</h2><p>Um exemplo de cada profissão, para adaptar. Na página de cada profissão há mais versões, inclusive para quem está começando.</p>' +
       gruposPorArea()
         .map(
-          (g) =>
+          g =>
             `<h3 id="area-${g.area.slug}">${e(g.area.nome)}</h3>` +
             g.lista
               .map(
-                (p) =>
-                  `<figure class="exemplo"><figcaption><a href="${url(`/curriculo-de-${p.slug}/`)}">${e(p.profissao)}</a></figcaption><div class="exemplo__texto"><p>${e(p.resumos[0])}</p></div><button type="button" class="btn-copiar" data-copiar-anterior>Copiar</button></figure>`,
+                p =>
+                  `<figure class="exemplo"><figcaption><a href="${url(`/curriculo-de-${p.slug}/`)}">${e(p.profissao)}</a></figcaption><div class="exemplo__texto"><p>${e(p.resumos[0])}</p></div><button type="button" class="btn-copiar" data-copiar-anterior>Copiar</button></figure>`
               )
-              .join(''),
+              .join('')
         )
         .join('');
-    return paginaComListas({ slug: 'resumo-profissional', caminho: '/resumo-profissional/', gerado, sumarioExtra: [{ id: 'exemplos-por-profissao', texto: 'Exemplos por profissão' }] });
+    return paginaComListas({
+      slug: 'resumo-profissional',
+      caminho: '/resumo-profissional/',
+      gerado,
+      sumarioExtra: [{ id: 'exemplos-por-profissao', texto: 'Exemplos por profissão' }],
+    });
   }
 
   function paginaHabilidades() {
     const contagem = new Map();
-    for (const p of profissoes) for (const h of p.habilidadesComportamentais) contagem.set(h, (contagem.get(h) || 0) + 1);
-    const comuns = [...contagem.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR')).slice(0, 24).map(([h]) => h);
+    for (const p of profissoes)
+      for (const h of p.habilidadesComportamentais) contagem.set(h, (contagem.get(h) || 0) + 1);
+    const comuns = [...contagem.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'))
+      .slice(0, 24)
+      .map(([h]) => h);
     const gerado =
       '<h2 id="comportamentais-mais-pedidas">Habilidades comportamentais mais citadas</h2><p>As que mais aparecem nas profissões deste site. Escolha três ou quatro que você consegue provar com um exemplo.</p>' +
-      `<ul class="tags-lista">${comuns.map((h) => `<li>${e(h)}</li>`).join('')}</ul>` +
+      `<ul class="tags-lista">${comuns.map(h => `<li>${e(h)}</li>`).join('')}</ul>` +
       '<h2 id="tecnicas-por-profissao">Habilidades técnicas por profissão</h2><p>Use as palavras que aparecem no anúncio da vaga quando elas descreverem algo que você sabe fazer.</p>' +
       gruposPorArea()
         .map(
-          (g) =>
+          g =>
             `<h3 id="area-${g.area.slug}">${e(g.area.nome)}</h3>` +
             g.lista
               .map(
-                (p) =>
-                  `<p><strong><a href="${url(`/curriculo-de-${p.slug}/`)}">${e(p.profissao)}</a></strong></p><ul class="tags-lista">${p.habilidadesTecnicas.map((h) => `<li>${e(h)}</li>`).join('')}</ul>`,
+                p =>
+                  `<p><strong><a href="${url(`/curriculo-de-${p.slug}/`)}">${e(p.profissao)}</a></strong></p><ul class="tags-lista">${p.habilidadesTecnicas.map(h => `<li>${e(h)}</li>`).join('')}</ul>`
               )
-              .join(''),
+              .join('')
         )
         .join('');
     return paginaComListas({

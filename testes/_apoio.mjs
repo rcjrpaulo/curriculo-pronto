@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { novoDocumento } from '../src/js/modelo.js';
 
 export const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const lerJson = (relativo) => JSON.parse(readFileSync(path.join(raiz, relativo), 'utf8'));
+export const lerJson = relativo => JSON.parse(readFileSync(path.join(raiz, relativo), 'utf8'));
 
 export function docVendedor(extra = {}) {
   const p = lerJson('conteudo/profissoes/vendedor.json');
@@ -30,10 +30,10 @@ export function armazemFalso(inicial = {}) {
     get length() {
       return dados.size;
     },
-    key: (i) => [...dados.keys()][i] ?? null,
-    getItem: (k) => (dados.has(k) ? dados.get(k) : null),
+    key: i => [...dados.keys()][i] ?? null,
+    getItem: k => (dados.has(k) ? dados.get(k) : null),
     setItem: (k, v) => dados.set(k, String(v)),
-    removeItem: (k) => dados.delete(k),
+    removeItem: k => dados.delete(k),
     _dados: dados,
   };
 }

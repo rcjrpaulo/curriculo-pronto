@@ -22,7 +22,7 @@ export function slugificar(s) {
 }
 
 // resolverLink(url) recebe o destino escrito no texto ("/guias/x/" ou "https://...") e devolve o href final.
-export function formatarLinha(texto, resolverLink = (u) => u) {
+export function formatarLinha(texto, resolverLink = u => u) {
   let s = escaparHtml(texto);
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, rotulo, url) => {
     const destino = url.replace(/&amp;/g, '&');
@@ -31,7 +31,9 @@ export function formatarLinha(texto, resolverLink = (u) => u) {
     // Qualquer outro esquema (javascript:, data:, etc.) interrompe o build.
     if (!externo && !/^[/#]/.test(destino)) throw new Error(`link com destino não permitido: ${destino}`);
     const href = escaparHtml(resolverLink(destino));
-    return externo ? `<a href="${href}" rel="noopener noreferrer external">${rotulo}</a>` : `<a href="${href}">${rotulo}</a>`;
+    return externo
+      ? `<a href="${href}" rel="noopener noreferrer external">${rotulo}</a>`
+      : `<a href="${href}">${rotulo}</a>`;
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   // itálico: *texto*, sem espaço logo depois do primeiro asterisco nem antes do último
@@ -54,19 +56,19 @@ export function separarCabecalho(fonte) {
 
 // Devolve { html, titulos: [{ nivel, texto, id }], links: [destinos escritos no texto] }
 export function markdownParaHtml(fonte, opcoes = {}) {
-  const resolverLink = opcoes.resolverLink || ((u) => u);
+  const resolverLink = opcoes.resolverLink || (u => u);
   const linhasFonte = String(fonte).replace(/\r\n/g, '\n').split('\n');
   const saida = [];
   const titulos = [];
   const links = [];
   const idsUsados = new Set();
-  const fmt = (t) => {
+  const fmt = t => {
     for (const m of t.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) links.push(m[2]);
     return formatarLinha(t, resolverLink);
   };
 
   let i = 0;
-  const vazia = (l) => l === undefined || l.trim() === '';
+  const vazia = l => l === undefined || l.trim() === '';
 
   while (i < linhasFonte.length) {
     const linha = linhasFonte[i];
@@ -103,18 +105,20 @@ export function markdownParaHtml(fonte, opcoes = {}) {
       const cru = dentro.join('\n').trim();
       const paragrafos = cru
         .split(/\n\s*\n/)
-        .map((par) => `<p>${par.split('\n').map(fmt).join('<br>')}</p>`)
+        .map(par => `<p>${par.split('\n').map(fmt).join('<br>')}</p>`)
         .join('');
       if (tipo === 'exemplo') {
         saida.push(
           `<figure class="exemplo"><figcaption>${titulo ? fmt(titulo) : 'Exemplo'}</figcaption><div class="exemplo__texto" data-copiavel>${paragrafos}</div>` +
-            `<button type="button" class="btn-copiar" data-copiar-anterior>Copiar</button></figure>`,
+            `<button type="button" class="btn-copiar" data-copiar-anterior>Copiar</button></figure>`
         );
       } else if (tipo === 'nota') {
         saida.push(`<aside class="nota">${titulo ? `<strong>${fmt(titulo)}</strong>` : ''}${paragrafos}</aside>`);
       } else {
         const rotulo = titulo || (tipo === 'bom' ? 'Melhor assim' : 'Evite');
-        saida.push(`<div class="compara compara--${tipo}"><span class="compara__rotulo">${fmt(rotulo)}</span>${paragrafos}</div>`);
+        saida.push(
+          `<div class="compara compara--${tipo}"><span class="compara__rotulo">${fmt(rotulo)}</span>${paragrafos}</div>`
+        );
       }
       continue;
     }
@@ -135,15 +139,27 @@ export function markdownParaHtml(fonte, opcoes = {}) {
         tabela.push(linhasFonte[i]);
         i++;
       }
-      const celulas = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const celulas = l =>
+        l
+          .trim()
+          .replace(/^\||\|$/g, '')
+          .split('|')
+          .map(c => c.trim());
       const cabecalho = celulas(tabela[0]);
-      const corpo = tabela.slice(1).filter((l) => !/^\|[\s:|-]+\|?$/.test(l.trim()));
+      const corpo = tabela.slice(1).filter(l => !/^\|[\s:|-]+\|?$/.test(l.trim()));
       saida.push(
         '<div class="tabela-rolavel"><table><thead><tr>' +
-          cabecalho.map((c) => `<th scope="col">${fmt(c)}</th>`).join('') +
+          cabecalho.map(c => `<th scope="col">${fmt(c)}</th>`).join('') +
           '</tr></thead><tbody>' +
-          corpo.map((l) => `<tr>${celulas(l).map((c) => `<td>${fmt(c)}</td>`).join('')}</tr>`).join('') +
-          '</tbody></table></div>',
+          corpo
+            .map(
+              l =>
+                `<tr>${celulas(l)
+                  .map(c => `<td>${fmt(c)}</td>`)
+                  .join('')}</tr>`
+            )
+            .join('') +
+          '</tbody></table></div>'
       );
       continue;
     }
@@ -158,7 +174,7 @@ export function markdownParaHtml(fonte, opcoes = {}) {
         i++;
       }
       const tag = ordenada ? 'ol' : 'ul';
-      saida.push(`<${tag}>${itens.map((t) => `<li>${fmt(t)}</li>`).join('')}</${tag}>`);
+      saida.push(`<${tag}>${itens.map(t => `<li>${fmt(t)}</li>`).join('')}</${tag}>`);
       continue;
     }
 

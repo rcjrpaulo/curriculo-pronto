@@ -136,7 +136,8 @@ export function paginaEditor(site) {
   return site.pagina({
     caminho: '/criar-curriculo/',
     titulo: 'Criar currículo grátis e baixar em PDF',
-    descricao: 'Editor de currículo gratuito de verdade: preencha, escolha entre 6 modelos e baixe em PDF ou Word. Sem cadastro, e os dados ficam só no seu aparelho.',
+    descricao:
+      'Editor de currículo gratuito de verdade: preencha, escolha entre 6 modelos e baixe em PDF ou Word. Sem cadastro, e os dados ficam só no seu aparelho.',
     conteudo,
     semMoldura: true,
     corpoClasse: 'app',

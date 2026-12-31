@@ -1,6 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SITUACOES_CARTA, TIPOS_MENSAGEM, dataPorExtenso, frase, gerarCarta, gerarMensagem, linkMailto, linkWhatsApp, trecho } from '../src/js/carta.js';
+import {
+  SITUACOES_CARTA,
+  TIPOS_MENSAGEM,
+  dataPorExtenso,
+  frase,
+  gerarCarta,
+  gerarMensagem,
+  linkMailto,
+  linkWhatsApp,
+  trecho,
+} from '../src/js/carta.js';
 import { SECOES, estimarPaginas, mascararData, mascararTelefone } from '../src/js/editor-campos.js';
 import { curriculoVazio, itemVazio } from '../src/js/modelo.js';
 
@@ -34,9 +44,16 @@ test('gerarCarta: estrutura completa com os campos preenchidos', () => {
       motivo: 'moro no bairro',
       disponibilidade: 'início imediato',
     },
-    new Date(2026, 11, 30),
+    new Date(2026, 11, 30)
   );
-  for (const t of ['Recife, 30 de dezembro de 2026', 'auxiliar administrativo', 'Transportes Boa Viagem', 'Ana Paula Ferreira', '(81) 90000-0000', 'Prezada equipe de seleção,']) {
+  for (const t of [
+    'Recife, 30 de dezembro de 2026',
+    'auxiliar administrativo',
+    'Transportes Boa Viagem',
+    'Ana Paula Ferreira',
+    '(81) 90000-0000',
+    'Prezada equipe de seleção,',
+  ]) {
     assert.ok(carta.includes(t), t);
   }
   assert.equal(/undefined|null|\[object/.test(carta), false);
@@ -56,7 +73,14 @@ test('gerarCarta: todas as situações e campos vazios produzem texto limpo', ()
 
 test('gerarMensagem: e-mail tem assunto; WhatsApp não', () => {
   for (const t of TIPOS_MENSAGEM) {
-    const email = gerarMensagem({ tipo: t.id, canal: 'email', nome: 'Rafael Prado', vaga: 'vendedor', empresa: 'Passo Certo', telefone: '(31) 90000-0000' });
+    const email = gerarMensagem({
+      tipo: t.id,
+      canal: 'email',
+      nome: 'Rafael Prado',
+      vaga: 'vendedor',
+      empresa: 'Passo Certo',
+      telefone: '(31) 90000-0000',
+    });
     assert.ok(email.assunto.length > 5, t.id);
     assert.ok(email.corpo.includes('Rafael Prado'), t.id);
     assert.equal(/undefined|null|\[object/.test(email.assunto + email.corpo), false, t.id);
@@ -66,7 +90,10 @@ test('gerarMensagem: e-mail tem assunto; WhatsApp não', () => {
     const vazio = gerarMensagem({ tipo: t.id });
     assert.equal(/undefined|null|  +| [.,]/.test(vazio.corpo), false, `${t.id}: ${vazio.corpo}`);
   }
-  assert.match(gerarMensagem({ tipo: 'resposta', vaga: 'vendedor', nome: 'Rafael Prado' }).assunto, /^Currículo - vendedor - Rafael Prado$/);
+  assert.match(
+    gerarMensagem({ tipo: 'resposta', vaga: 'vendedor', nome: 'Rafael Prado' }).assunto,
+    /^Currículo - vendedor - Rafael Prado$/
+  );
 });
 
 test('gerarMensagem: indicação sem o nome de quem indicou não usa palavra com gênero', () => {
@@ -80,7 +107,10 @@ test('tipo de mensagem desconhecido cai no padrão', () => {
 });
 
 test('linkMailto e linkWhatsApp', () => {
-  assert.equal(linkMailto('rh@exemplo.com', 'Currículo - Vendedor', 'Olá.\n\nSegue.'), 'mailto:rh@exemplo.com?subject=Curr%C3%ADculo%20-%20Vendedor&body=Ol%C3%A1.%0A%0ASegue.');
+  assert.equal(
+    linkMailto('rh@exemplo.com', 'Currículo - Vendedor', 'Olá.\n\nSegue.'),
+    'mailto:rh@exemplo.com?subject=Curr%C3%ADculo%20-%20Vendedor&body=Ol%C3%A1.%0A%0ASegue.'
+  );
   assert.equal(linkMailto('', 'a', 'b'), 'mailto:?subject=a&body=b');
   assert.equal(linkWhatsApp('Olá, tudo bem?'), 'https://wa.me/?text=Ol%C3%A1%2C%20tudo%20bem%3F');
   assert.equal(linkWhatsApp('oi', '(31) 91234-5678'), 'https://wa.me/5531912345678?text=oi');
@@ -122,12 +152,22 @@ test('estimarPaginas', () => {
 
 test('o formulário cobre todos os campos do currículo, sem campo órfão', () => {
   const vazio = curriculoVazio();
-  const idsSecoes = SECOES.map((s) => s.id);
-  assert.deepEqual(idsSecoes, ['pessoal', 'objetivo', 'resumo', 'experiencias', 'formacao', 'cursos', 'idiomas', 'habilidades', 'adicionais']);
-  const pessoal = SECOES.find((s) => s.id === 'pessoal');
-  assert.deepEqual(pessoal.campos.map((c) => c.id).sort(), Object.keys(vazio.pessoal).sort());
+  const idsSecoes = SECOES.map(s => s.id);
+  assert.deepEqual(idsSecoes, [
+    'pessoal',
+    'objetivo',
+    'resumo',
+    'experiencias',
+    'formacao',
+    'cursos',
+    'idiomas',
+    'habilidades',
+    'adicionais',
+  ]);
+  const pessoal = SECOES.find(s => s.id === 'pessoal');
+  assert.deepEqual(pessoal.campos.map(c => c.id).sort(), Object.keys(vazio.pessoal).sort());
   for (const lista of ['experiencias', 'formacao', 'cursos', 'idiomas']) {
-    const secao = SECOES.find((s) => s.id === lista);
-    assert.deepEqual(secao.campos.map((c) => c.id).sort(), Object.keys(itemVazio[lista]()).sort(), lista);
+    const secao = SECOES.find(s => s.id === lista);
+    assert.deepEqual(secao.campos.map(c => c.id).sort(), Object.keys(itemVazio[lista]()).sort(), lista);
   }
 });

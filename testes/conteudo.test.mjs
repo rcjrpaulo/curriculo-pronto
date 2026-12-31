@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { contarPalavras, escaparHtml, formatarLinha, markdownParaHtml, separarCabecalho, slugificar } from '../scripts/lib/markdown.mjs';
+import {
+  contarPalavras,
+  escaparHtml,
+  formatarLinha,
+  markdownParaHtml,
+  separarCabecalho,
+  slugificar,
+} from '../scripts/lib/markdown.mjs';
 import { carregarConteudo, validarTudo } from '../scripts/lib/conteudo.mjs';
 import { validarConjuntoDeProfissoes, validarExemplo, validarProfissao } from '../scripts/lib/validacao.mjs';
 import { verificar } from '../src/js/verificador.js';
@@ -22,9 +29,12 @@ test('separarCabecalho lê o JSON entre as linhas ---', () => {
 });
 
 test('markdown: títulos com id, parágrafos, listas, negrito, itálico e links', () => {
-  const { html, titulos, links } = markdownParaHtml('## Primeiro passo\n\nTexto com **negrito**, *itálico* e [link](/guias/x/).\n\n- um\n- dois\n\n1. a\n2. b\n\n### Detalhe\n\n> Uma nota.', {
-    resolverLink: (u) => `/base${u}`,
-  });
+  const { html, titulos, links } = markdownParaHtml(
+    '## Primeiro passo\n\nTexto com **negrito**, *itálico* e [link](/guias/x/).\n\n- um\n- dois\n\n1. a\n2. b\n\n### Detalhe\n\n> Uma nota.',
+    {
+      resolverLink: u => `/base${u}`,
+    }
+  );
   assert.deepEqual(titulos, [
     { nivel: 2, texto: 'Primeiro passo', id: 'primeiro-passo' },
     { nivel: 3, texto: 'Detalhe', id: 'detalhe' },
@@ -40,8 +50,14 @@ test('markdown: títulos com id, parágrafos, listas, negrito, itálico e links'
 });
 
 test('markdown: tabela e blocos :::exemplo, :::bom, :::ruim, :::nota', () => {
-  const { html } = markdownParaHtml('| A | B |\n| --- | --- |\n| 1 | 2 |\n\n:::exemplo Objetivo\nLinha um\nLinha dois\n:::\n\n:::bom\nAssim.\n:::\n\n:::ruim Vago\nAssim não.\n:::\n\n:::nota Atenção\nCuidado.\n:::');
-  assert.ok(html.includes('<div class="tabela-rolavel"><table><thead><tr><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div>'));
+  const { html } = markdownParaHtml(
+    '| A | B |\n| --- | --- |\n| 1 | 2 |\n\n:::exemplo Objetivo\nLinha um\nLinha dois\n:::\n\n:::bom\nAssim.\n:::\n\n:::ruim Vago\nAssim não.\n:::\n\n:::nota Atenção\nCuidado.\n:::'
+  );
+  assert.ok(
+    html.includes(
+      '<div class="tabela-rolavel"><table><thead><tr><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table></div>'
+    )
+  );
   assert.ok(html.includes('<figcaption>Objetivo</figcaption>'));
   assert.ok(html.includes('Linha um<br>Linha dois'));
   assert.ok(html.includes('btn-copiar'));
@@ -53,7 +69,7 @@ test('markdown: tabela e blocos :::exemplo, :::bom, :::ruim, :::nota', () => {
 
 test('ids de títulos repetidos não se repetem', () => {
   const { titulos } = markdownParaHtml('## Igual\n\na\n\n## Igual\n\nb');
-  assert.equal(new Set(titulos.map((t) => t.id)).size, 2);
+  assert.equal(new Set(titulos.map(t => t.id)).size, 2);
 });
 
 test('contarPalavras ignora a marcação', () => {
@@ -75,8 +91,15 @@ test('quantidades mínimas pedidas: 40 profissões, 10 situações, 10 guias, 6 
   assert.ok(conteudo.guias.length >= 10);
   const modelos = lerJson('conteudo/modelos.json');
   assert.deepEqual(Object.keys(modelos).sort(), [...IDS_MODELOS].sort());
-  for (const slug of ['como-fazer-um-curriculo', 'como-passar-na-triagem-automatica-ats', 'como-enviar-curriculo-por-email-e-whatsapp']) {
-    assert.ok(conteudo.guias.some((g) => g.slug === slug), `guia ${slug} é citado pelas páginas`);
+  for (const slug of [
+    'como-fazer-um-curriculo',
+    'como-passar-na-triagem-automatica-ats',
+    'como-enviar-curriculo-por-email-e-whatsapp',
+  ]) {
+    assert.ok(
+      conteudo.guias.some(g => g.slug === slug),
+      `guia ${slug} é citado pelas páginas`
+    );
   }
 });
 
@@ -89,16 +112,29 @@ test('exemplos das profissões: dados claramente fictícios e sem nada para corr
     assert.equal(nomes.has(c.pessoal.nome), false, `nome repetido: ${c.pessoal.nome}`);
     nomes.add(c.pessoal.nome);
     assert.ok(IDS_MODELOS.includes(p.exemplo.modelo), p.slug);
-    const corrigir = verificar(novoDocumento(p.exemplo), { paginas: 1, hoje: new Date('2026-12-30T12:00:00') }).filter((a) => a.nivel === 'corrigir');
-    assert.deepEqual(corrigir.map((a) => a.id), [], p.slug);
-    for (const rel of p.relacionadas) assert.ok(conteudo.profissoes.some((x) => x.slug === rel), `${p.slug} -> ${rel}`);
-    assert.ok(conteudo.areas.some((a) => a.slug === p.area), `${p.slug}: área ${p.area}`);
+    const corrigir = verificar(novoDocumento(p.exemplo), { paginas: 1, hoje: new Date('2026-12-30T12:00:00') }).filter(
+      a => a.nivel === 'corrigir'
+    );
+    assert.deepEqual(
+      corrigir.map(a => a.id),
+      [],
+      p.slug
+    );
+    for (const rel of p.relacionadas)
+      assert.ok(
+        conteudo.profissoes.some(x => x.slug === rel),
+        `${p.slug} -> ${rel}`
+      );
+    assert.ok(
+      conteudo.areas.some(a => a.slug === p.area),
+      `${p.slug}: área ${p.area}`
+    );
   }
 });
 
 test('validarProfissao aponta o que falta em um arquivo incompleto', () => {
   const boa = lerJson('conteudo/profissoes/vendedor.json');
-  const ctx = { slugArquivo: 'vendedor', areas: new Set(conteudo.areas.map((a) => a.slug)) };
+  const ctx = { slugArquivo: 'vendedor', areas: new Set(conteudo.areas.map(a => a.slug)) };
   assert.deepEqual(validarProfissao(boa, ctx), []);
   const semObjetivos = { ...boa, objetivos: ['curto'] };
   assert.ok(validarProfissao(semObjetivos, ctx).length >= 1);
@@ -114,7 +150,9 @@ test('validador acusa texto repetido entre profissões e relacionada inexistente
   const boa = lerJson('conteudo/profissoes/vendedor.json');
   assert.ok(validarConjuntoDeProfissoes([boa, structuredClone(boa)]).length >= 1);
   const ctx = { slugArquivo: 'vendedor', slugsExistentes: new Set(['vendedor', 'atendente']) };
-  assert.ok(validarProfissao({ ...boa, relacionadas: ['nao-existe', 'atendente'] }, ctx).some((e) => e.includes('nao-existe')));
+  assert.ok(
+    validarProfissao({ ...boa, relacionadas: ['nao-existe', 'atendente'] }, ctx).some(e => e.includes('nao-existe'))
+  );
 });
 
 test('fontes citadas no conteúdo são https e têm data de consulta', () => {

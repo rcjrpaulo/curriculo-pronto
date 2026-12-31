@@ -77,12 +77,17 @@ test('exportar vários currículos e importar de volta', () => {
   assert.equal(dados.formato, 'curriculo-pronto');
   assert.equal(dados.versao, 1);
   const docs = importarArquivo(arquivo);
-  assert.deepEqual(docs.map((d) => d.titulo), ['Um', 'Dois']);
+  assert.deepEqual(
+    docs.map(d => d.titulo),
+    ['Um', 'Dois']
+  );
   assert.equal(docs[1].modelo, 'executivo');
 });
 
 test('importa também um arquivo de exemplo do site ({ modelo, cor, curriculo })', () => {
-  const [d] = importarArquivo(JSON.stringify({ modelo: 'moderno', cor: '#1f6f54', curriculo: { pessoal: { nome: 'Ana' } } }));
+  const [d] = importarArquivo(
+    JSON.stringify({ modelo: 'moderno', cor: '#1f6f54', curriculo: { pessoal: { nome: 'Ana' } } })
+  );
   assert.equal(d.modelo, 'moderno');
   assert.equal(d.curriculo.pessoal.nome, 'Ana');
 });

@@ -42,7 +42,7 @@ export const MODELOS = [
   },
 ];
 
-export const IDS_MODELOS = MODELOS.map((m) => m.id);
+export const IDS_MODELOS = MODELOS.map(m => m.id);
 
 export const CORES = [
   { id: 'grafite', nome: 'Grafite', hex: '#2b3440' },
@@ -135,7 +135,7 @@ export function normalizarCurriculo(bruto) {
     },
     objetivo: texto(b.objetivo, 1000),
     resumo: texto(b.resumo, 3000),
-    experiencias: lista(b.experiencias, 30, (e) => {
+    experiencias: lista(b.experiencias, 30, e => {
       const x = e && typeof e === 'object' ? e : {};
       return {
         cargo: texto(x.cargo, 120),
@@ -147,7 +147,7 @@ export function normalizarCurriculo(bruto) {
         descricao: texto(x.descricao, 3000),
       };
     }),
-    formacao: lista(b.formacao, 20, (e) => {
+    formacao: lista(b.formacao, 20, e => {
       const x = e && typeof e === 'object' ? e : {};
       return {
         curso: texto(x.curso, 160),
@@ -158,7 +158,7 @@ export function normalizarCurriculo(bruto) {
         detalhe: texto(x.detalhe, 600),
       };
     }),
-    cursos: lista(b.cursos, 40, (e) => {
+    cursos: lista(b.cursos, 40, e => {
       const x = e && typeof e === 'object' ? e : {};
       return {
         nome: texto(x.nome, 160),
@@ -167,14 +167,14 @@ export function normalizarCurriculo(bruto) {
         carga: texto(x.carga, 20),
       };
     }),
-    idiomas: lista(b.idiomas, 12, (e) => {
+    idiomas: lista(b.idiomas, 12, e => {
       const x = e && typeof e === 'object' ? e : {};
       return {
         idioma: texto(x.idioma, 60),
         nivel: NIVEIS_IDIOMA.includes(x.nivel) ? x.nivel : 'Básico',
       };
     }),
-    habilidades: lista(b.habilidades, 40, (h) => texto(h, 80).trim()).filter(Boolean),
+    habilidades: lista(b.habilidades, 40, h => texto(h, 80).trim()).filter(Boolean),
     adicionais: texto(b.adicionais, 2000),
   };
 }
@@ -210,7 +210,7 @@ export function gerarId() {
 export function linhas(textoLivre) {
   return String(textoLivre || '')
     .split(/\r?\n/)
-    .map((l) => l.replace(/^\s*[-•*·–]\s+/, '').trim())
+    .map(l => l.replace(/^\s*[-•*·–]\s+/, '').trim())
     .filter(Boolean);
 }
 
@@ -218,7 +218,7 @@ export function curriculoEstaVazio(c) {
   const n = normalizarCurriculo(c);
   const p = n.pessoal;
   return (
-    !Object.values(p).some((v) => v.trim()) &&
+    !Object.values(p).some(v => v.trim()) &&
     !n.objetivo.trim() &&
     !n.resumo.trim() &&
     !n.adicionais.trim() &&

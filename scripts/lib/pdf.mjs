@@ -15,7 +15,11 @@ export function contarPaginas(arquivo) {
 
 function tentar(comando, argumentos) {
   try {
-    return execFileSync(comando, argumentos, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 120000 });
+    return execFileSync(comando, argumentos, {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 120000,
+    });
   } catch {
     return null;
   }
@@ -31,7 +35,11 @@ export function lerPdf(arquivo) {
     const saida = tentar('arch', ['-arm64', 'swift', roteiro, arquivo]) ?? tentar('swift', [roteiro, arquivo]);
     if (saida !== null) {
       const m = /^PAGINAS=(\d+)\n/.exec(saida);
-      return { texto: saida.replace(/^PAGINAS=\d+\n/, ''), paginas: m ? Number(m[1]) : contarPaginas(arquivo), ferramenta: 'PDFKit' };
+      return {
+        texto: saida.replace(/^PAGINAS=\d+\n/, ''),
+        paginas: m ? Number(m[1]) : contarPaginas(arquivo),
+        ferramenta: 'PDFKit',
+      };
     }
   }
   return null;

@@ -54,8 +54,12 @@ ${site.apoio()}
 
   function contato() {
     const canais = [];
-    if (cfg.emailContato) canais.push(`<li>E-mail: <a href="mailto:${e(cfg.emailContato)}">${e(cfg.emailContato)}</a></li>`);
-    if (urlRepo) canais.push(`<li>Página do projeto no GitHub, na aba de <a href="${e(urlRepo)}/issues" rel="noopener noreferrer external">problemas e sugestões</a> (é preciso ter conta no GitHub).</li>`);
+    if (cfg.emailContato)
+      canais.push(`<li>E-mail: <a href="mailto:${e(cfg.emailContato)}">${e(cfg.emailContato)}</a></li>`);
+    if (urlRepo)
+      canais.push(
+        `<li>Página do projeto no GitHub, na aba de <a href="${e(urlRepo)}/issues" rel="noopener noreferrer external">problemas e sugestões</a> (é preciso ter conta no GitHub).</li>`
+      );
     return simples({
       caminho: '/contato/',
       titulo: 'Contato',
@@ -81,10 +85,14 @@ ${canais.length ? `<ul>${canais.join('')}</ul>` : '<p>O canal de contato está s
       : `pelos canais da <a href="${url('/contato/')}">página de contato</a>`;
     const linhasTerceiros = [];
     if (site.temAnuncio) {
-      linhasTerceiros.push(`<tr><td>Anúncios (Google AdSense)</td><td>Cookies e identificadores do navegador, endereço IP, páginas visitadas neste site</td><td>Exibir e medir anúncios <strong>não personalizados</strong></td><td>Consentimento (art. 7º, I)</td><td>Google</td></tr>`);
+      linhasTerceiros.push(
+        `<tr><td>Anúncios (Google AdSense)</td><td>Cookies e identificadores do navegador, endereço IP, páginas visitadas neste site</td><td>Exibir e medir anúncios <strong>não personalizados</strong></td><td>Consentimento (art. 7º, I)</td><td>Google</td></tr>`
+      );
     }
     if (site.temGa) {
-      linhasTerceiros.push(`<tr><td>Estatísticas (Google Analytics 4)</td><td>Cookies de medição, endereço IP abreviado, páginas visitadas, tipo de aparelho e cidade aproximada</td><td>Saber quais páginas são úteis e corrigir problemas</td><td>Consentimento (art. 7º, I)</td><td>Google</td></tr>`);
+      linhasTerceiros.push(
+        `<tr><td>Estatísticas (Google Analytics 4)</td><td>Cookies de medição, endereço IP abreviado, páginas visitadas, tipo de aparelho e cidade aproximada</td><td>Saber quais páginas são úteis e corrigir problemas</td><td>Consentimento (art. 7º, I)</td><td>Google</td></tr>`
+      );
     }
     return simples({
       caminho: '/privacidade/',
@@ -94,7 +102,9 @@ ${canais.length ? `<ul>${canais.join('')}</ul>` : '<p>O canal de contato está s
       corpo: `
 <p><em>Atualizada em ${dataBr}.</em></p>
 <p>Resumo: <strong>o seu currículo nunca é enviado para nós.</strong> Tudo o que você digita no editor, inclusive a foto, fica guardado apenas no navegador do seu aparelho. O site não tem cadastro, não tem banco de dados e não tem servidor que receba currículos.${
-        temTerceiros ? ' Serviços de terceiros só são carregados se você autorizar.' : ' Com a configuração atual, o site não faz nenhuma conexão com terceiros.'
+        temTerceiros
+          ? ' Serviços de terceiros só são carregados se você autorizar.'
+          : ' Com a configuração atual, o site não faz nenhuma conexão com terceiros.'
       }</p>
 
 <h2 id="quem-somos">Quem é o responsável (controlador)</h2>

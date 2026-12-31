@@ -27,7 +27,11 @@ export function urlSegura(valor) {
 }
 
 function semProtocolo(valor) {
-  return String(valor || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '');
+  return String(valor || '')
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/^www\./i, '')
+    .replace(/\/$/, '');
 }
 
 const REL_EXTERNO = 'rel="noopener noreferrer"';
@@ -46,18 +50,33 @@ function contatos(p) {
   if (p.email.trim()) {
     const e = p.email.trim();
     const ok = /^[^\s@]+@[^\s@]+$/.test(e);
-    itens.push({ tipo: 'email', rotulo: 'E-mail', n: e.length, html: ok ? `<a href="mailto:${esc(e)}">${esc(e)}</a>` : esc(e) });
+    itens.push({
+      tipo: 'email',
+      rotulo: 'E-mail',
+      n: e.length,
+      html: ok ? `<a href="mailto:${esc(e)}">${esc(e)}</a>` : esc(e),
+    });
   }
   if (p.cidade.trim()) itens.push({ tipo: 'cidade', rotulo: 'Cidade', html: esc(p.cidade.trim()) });
   if (p.linkedin.trim()) {
     const href = urlSegura(p.linkedin);
     const txt = esc(semProtocolo(p.linkedin));
-    itens.push({ tipo: 'linkedin', rotulo: 'LinkedIn', n: semProtocolo(p.linkedin).length, html: href ? `<a href="${esc(href)}" ${REL_EXTERNO}>${txt}</a>` : txt });
+    itens.push({
+      tipo: 'linkedin',
+      rotulo: 'LinkedIn',
+      n: semProtocolo(p.linkedin).length,
+      html: href ? `<a href="${esc(href)}" ${REL_EXTERNO}>${txt}</a>` : txt,
+    });
   }
   if (p.site.trim()) {
     const href = urlSegura(p.site);
     const txt = esc(semProtocolo(p.site));
-    itens.push({ tipo: 'site', rotulo: 'Link', n: semProtocolo(p.site).length, html: href ? `<a href="${esc(href)}" ${REL_EXTERNO}>${txt}</a>` : txt });
+    itens.push({
+      tipo: 'site',
+      rotulo: 'Link',
+      n: semProtocolo(p.site).length,
+      html: href ? `<a href="${esc(href)}" ${REL_EXTERNO}>${txt}</a>` : txt,
+    });
   }
   if (p.idade.trim()) itens.push({ tipo: 'idade', rotulo: 'Idade', html: esc(p.idade.trim()) });
   return itens;
@@ -66,16 +85,16 @@ function contatos(p) {
 function paragrafos(texto) {
   return String(texto || '')
     .split(/\r?\n\s*\r?\n|\r?\n/)
-    .map((t) => t.trim())
+    .map(t => t.trim())
     .filter(Boolean)
-    .map((t) => `<p>${esc(t)}</p>`)
+    .map(t => `<p>${esc(t)}</p>`)
     .join('');
 }
 
 function listaDeLinhas(texto, classe = 'cv-lista') {
   const itens = linhas(texto);
   if (!itens.length) return '';
-  return `<ul class="${classe}">${itens.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
+  return `<ul class="${classe}">${itens.map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
 }
 
 function criarContexto(documento, opcoes) {
@@ -90,7 +109,9 @@ function criarContexto(documento, opcoes) {
   const tagItem = `h${h + 2}`;
 
   const sec = (classe, titulo, corpo) =>
-    corpo ? `<section class="cv-sec cv-sec--${classe}"><${tagSecao} class="cv-tit">${esc(titulo)}</${tagSecao}>${corpo}</section>` : '';
+    corpo
+      ? `<section class="cv-sec cv-sec--${classe}"><${tagSecao} class="cv-tit">${esc(titulo)}</${tagSecao}>${corpo}</section>`
+      : '';
 
   const blocos = {
     secao: sec,
@@ -111,13 +132,16 @@ function criarContexto(documento, opcoes) {
     contatoLinha(separador = ' · ') {
       const itens = contatos(c.pessoal);
       if (!itens.length) return rascunho ? '<p class="cv-contato cv-vazio">Telefone · E-mail · Cidade, UF</p>' : '';
-      return `<p class="cv-contato">${itens.map((i) => `<span class="cv-contato__item">${i.html}</span>`).join(`<span class="cv-sep" aria-hidden="true">${separador}</span>`)}</p>`;
+      return `<p class="cv-contato">${itens.map(i => `<span class="cv-contato__item">${i.html}</span>`).join(`<span class="cv-sep" aria-hidden="true">${separador}</span>`)}</p>`;
     },
     contatoLista(comRotulo = true) {
       const itens = contatos(c.pessoal);
       if (!itens.length) return '';
       return `<ul class="cv-contatos">${itens
-        .map((i) => `<li class="cv-contatos__item">${comRotulo ? `<span class="cv-rot">${i.rotulo}</span> ` : ''}<span class="cv-val${classeDeTamanho(i.n)}">${i.html}</span></li>`)
+        .map(
+          i =>
+            `<li class="cv-contatos__item">${comRotulo ? `<span class="cv-rot">${i.rotulo}</span> ` : ''}<span class="cv-val${classeDeTamanho(i.n)}">${i.html}</span></li>`
+        )
         .join('')}</ul>`;
     },
     objetivo(titulo = 'Objetivo') {
@@ -128,8 +152,8 @@ function criarContexto(documento, opcoes) {
     },
     experiencias(titulo = 'Experiência profissional') {
       const itens = c.experiencias
-        .filter((e) => e.cargo.trim() || e.empresa.trim() || e.descricao.trim())
-        .map((e) => {
+        .filter(e => e.cargo.trim() || e.empresa.trim() || e.descricao.trim())
+        .map(e => {
           const per = periodo(e);
           const sub = [e.empresa.trim(), e.local.trim()].filter(Boolean).map(esc).join(' · ');
           return (
@@ -147,8 +171,8 @@ function criarContexto(documento, opcoes) {
     },
     formacao(titulo = 'Formação') {
       const itens = c.formacao
-        .filter((f) => f.curso.trim() || f.instituicao.trim())
-        .map((f) => {
+        .filter(f => f.curso.trim() || f.instituicao.trim())
+        .map(f => {
           const per = periodo(f);
           const situacao = f.situacao && f.situacao !== 'Concluído' ? f.situacao : '';
           const sub = [f.instituicao.trim(), situacao].filter(Boolean).map(esc).join(' · ');
@@ -167,8 +191,8 @@ function criarContexto(documento, opcoes) {
     },
     cursos(titulo = 'Cursos') {
       const itens = c.cursos
-        .filter((k) => k.nome.trim())
-        .map((k) => {
+        .filter(k => k.nome.trim())
+        .map(k => {
           const extra = [k.instituicao.trim(), k.ano.trim(), k.carga.trim()].filter(Boolean).map(esc).join(', ');
           return `<li><span class="cv-curso__nome">${esc(k.nome.trim())}</span>${extra ? `<span class="cv-curso__extra"> – ${extra}</span>` : ''}</li>`;
         })
@@ -177,13 +201,16 @@ function criarContexto(documento, opcoes) {
     },
     idiomas(titulo = 'Idiomas') {
       const itens = c.idiomas
-        .filter((k) => k.idioma.trim())
-        .map((k) => `<li><span class="cv-idioma__nome">${esc(k.idioma.trim())}</span><span class="cv-idioma__nivel">: ${esc(k.nivel)}</span></li>`)
+        .filter(k => k.idioma.trim())
+        .map(
+          k =>
+            `<li><span class="cv-idioma__nome">${esc(k.idioma.trim())}</span><span class="cv-idioma__nivel">: ${esc(k.nivel)}</span></li>`
+        )
         .join('');
       return sec('idiomas', titulo, itens ? `<ul class="cv-simples cv-idiomas">${itens}</ul>` : '');
     },
     habilidades(titulo = 'Habilidades') {
-      const itens = c.habilidades.map((hab) => `<li>${esc(hab)}</li>`).join('');
+      const itens = c.habilidades.map(hab => `<li>${esc(hab)}</li>`).join('');
       return sec('habilidades', titulo, itens ? `<ul class="cv-tags">${itens}</ul>` : '');
     },
     adicionais(titulo = 'Informações adicionais') {
@@ -191,7 +218,8 @@ function criarContexto(documento, opcoes) {
     },
     dicaVazio() {
       if (!rascunho) return '';
-      const vazio = !c.objetivo.trim() && !c.resumo.trim() && !c.experiencias.length && !c.formacao.length && !c.habilidades.length;
+      const vazio =
+        !c.objetivo.trim() && !c.resumo.trim() && !c.experiencias.length && !c.formacao.length && !c.habilidades.length;
       return vazio ? '<p class="cv-dica-vazio">O seu currículo aparece aqui enquanto você preenche.</p>' : '';
     },
   };
@@ -307,7 +335,8 @@ export function nomeDeArquivo(documento, prefixo = 'Curriculo') {
 
 // Aplica a cor de destaque de cada currículo dentro de "raiz" (no navegador).
 export function aplicarCores(raiz) {
-  const alvos = raiz.matches && raiz.matches('.cv[data-cor]') ? [raiz] : Array.from(raiz.querySelectorAll('.cv[data-cor]'));
+  const alvos =
+    raiz.matches && raiz.matches('.cv[data-cor]') ? [raiz] : Array.from(raiz.querySelectorAll('.cv[data-cor]'));
   for (const cv of alvos) {
     const cor = cv.getAttribute('data-cor');
     if (corValida(cor)) cv.style.setProperty('--cor', cor);

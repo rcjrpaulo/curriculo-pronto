@@ -34,7 +34,7 @@ function dataDos(d) {
 // arquivos: [{ nome: 'word/document.xml', dados: Uint8Array | string }]
 export function criarZip(arquivos, quando = new Date()) {
   const { hora, dia } = dataDos(quando);
-  const entradas = arquivos.map((a) => {
+  const entradas = arquivos.map(a => {
     const dados = typeof a.dados === 'string' ? utf8(a.dados) : a.dados;
     return { nome: utf8(a.nome), dados, crc: crc32(dados) };
   });

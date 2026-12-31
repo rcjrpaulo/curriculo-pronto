@@ -12,8 +12,18 @@ const GOOGLE_ANUNCIOS = {
     'https://*.gstatic.com',
     'https://*.adtrafficquality.google',
   ],
-  frame: ['https://*.googlesyndication.com', 'https://*.doubleclick.net', 'https://*.google.com', 'https://*.adtrafficquality.google'],
-  conexao: ['https://*.googlesyndication.com', 'https://*.doubleclick.net', 'https://*.google.com', 'https://*.adtrafficquality.google'],
+  frame: [
+    'https://*.googlesyndication.com',
+    'https://*.doubleclick.net',
+    'https://*.google.com',
+    'https://*.adtrafficquality.google',
+  ],
+  conexao: [
+    'https://*.googlesyndication.com',
+    'https://*.doubleclick.net',
+    'https://*.google.com',
+    'https://*.adtrafficquality.google',
+  ],
 };
 
 const GOOGLE_ESTATISTICAS = {
@@ -46,7 +56,7 @@ export function diretivasCsp(cfg = {}, { paraCabecalho = false } = {}) {
     if (!imagem.includes('https:')) imagem.push('https://*.google-analytics.com', 'https://*.googletagmanager.com');
   }
 
-  const unicos = (lista) => [...new Set(lista)];
+  const unicos = lista => [...new Set(lista)];
   const diretivas = [
     ['default-src', ["'self'"]],
     ['script-src', unicos(script)],
@@ -116,17 +126,22 @@ export function validarConfig(cfg) {
   const avisos = [];
   if (!cfg || typeof cfg !== 'object') return { erros: ['site.config.json inválido'], avisos };
   if (!cfg.nome || typeof cfg.nome !== 'string') erros.push('"nome" é obrigatório');
-  if (!/^https:\/\/[a-z0-9.-]+(\/[A-Za-z0-9._~/-]*)?$/i.test(cfg.baseUrl || '')) erros.push('"baseUrl" precisa ser uma URL https, sem barra no fim');
-  if (cfg.basePath && !/^\/[A-Za-z0-9._~/-]*$/.test(cfg.basePath)) erros.push('"basePath" precisa começar com / e ter só letras, números, ponto, traço e barra');
-  if (cfg.adsenseClient && !/^ca-pub-\d{10,20}$/.test(cfg.adsenseClient)) erros.push('"adsenseClient" precisa ter o formato ca-pub-0000000000000000');
+  if (!/^https:\/\/[a-z0-9.-]+(\/[A-Za-z0-9._~/-]*)?$/i.test(cfg.baseUrl || ''))
+    erros.push('"baseUrl" precisa ser uma URL https, sem barra no fim');
+  if (cfg.basePath && !/^\/[A-Za-z0-9._~/-]*$/.test(cfg.basePath))
+    erros.push('"basePath" precisa começar com / e ter só letras, números, ponto, traço e barra');
+  if (cfg.adsenseClient && !/^ca-pub-\d{10,20}$/.test(cfg.adsenseClient))
+    erros.push('"adsenseClient" precisa ter o formato ca-pub-0000000000000000');
   if (cfg.ga4Id && !/^G-[A-Z0-9]{4,20}$/.test(cfg.ga4Id)) erros.push('"ga4Id" precisa ter o formato G-XXXXXXXXXX');
   if (cfg.emailContato && !emailValido(cfg.emailContato)) erros.push('"emailContato" não parece um e-mail válido');
   for (const [chave, a] of Object.entries(cfg.afiliados || {})) {
-    if (!a || typeof a !== 'object' || !/^https:\/\//i.test(a.url || '') || !a.rotulo) erros.push(`afiliados.${chave}: informe "rotulo" e "url" (https)`);
+    if (!a || typeof a !== 'object' || !/^https:\/\//i.test(a.url || '') || !a.rotulo)
+      erros.push(`afiliados.${chave}: informe "rotulo" e "url" (https)`);
   }
   if (!cfg.emailContato) {
     const liga = cfg.adsenseClient || cfg.ga4Id;
-    const msg = '"emailContato" está vazio: a política de privacidade fica sem canal direto do controlador (LGPD) e o security.txt não é gerado.';
+    const msg =
+      '"emailContato" está vazio: a política de privacidade fica sem canal direto do controlador (LGPD) e o security.txt não é gerado.';
     if (liga) erros.push(`${msg} Preencha antes de ligar anúncios ou estatísticas.`);
     else avisos.push(`${msg} Preencha antes de ligar anúncios ou estatísticas.`);
   }

@@ -138,10 +138,13 @@ function avisar(mensagem, comDesfazer = false) {
   clearTimeout(temporizadorAviso);
   el.aviso.innerHTML = `<span>${esc(mensagem)}</span>${comDesfazer ? '<button type="button" data-acao="desfazer">Desfazer</button>' : ''}`;
   el.aviso.hidden = false;
-  temporizadorAviso = setTimeout(() => {
-    el.aviso.hidden = true;
-    if (comDesfazer) desfazer = null;
-  }, comDesfazer ? 8000 : 3500);
+  temporizadorAviso = setTimeout(
+    () => {
+      el.aviso.hidden = true;
+      if (comDesfazer) desfazer = null;
+    },
+    comDesfazer ? 8000 : 3500
+  );
 }
 
 function guardarParaDesfazer() {
@@ -169,14 +172,16 @@ function htmlCampo(campo, caminho, valor, item) {
   }
   if (campo.tipo === 'select') {
     return `<div class="${classe}"><label for="${id}">${rotulo}</label><select id="${id}" data-caminho="${caminho}">${campo.opcoes
-      .map((o) => `<option${o === valor ? ' selected' : ''}>${esc(o)}</option>`)
+      .map(o => `<option${o === valor ? ' selected' : ''}>${esc(o)}</option>`)
       .join('')}</select>${dica}</div>`;
   }
   if (campo.tipo === 'textarea') {
     return (
       `<div class="${classe} campo--largo"><label for="${id}">${rotulo}</label>` +
       `<textarea id="${id}" data-caminho="${caminho}" rows="${campo.linhas}" placeholder="${esc(campo.exemplo || '')}"${descrito}>${esc(valor)}</textarea>${dica}` +
-      (campo.exemplos ? `<button type="button" class="btn-exemplos" data-acao="exemplos" data-tipo="${campo.exemplos}" data-caminho-alvo="${caminho}">Ver frases prontas por profissão</button>` : '') +
+      (campo.exemplos
+        ? `<button type="button" class="btn-exemplos" data-acao="exemplos" data-tipo="${campo.exemplos}" data-caminho-alvo="${caminho}">Ver frases prontas por profissão</button>`
+        : '') +
       '</div>'
     );
   }
@@ -190,7 +195,7 @@ function htmlCampo(campo, caminho, valor, item) {
 
 function htmlSecaoCampos(secao) {
   const c = doc().curriculo;
-  return `<div class="campos">${secao.campos.map((campo) => htmlCampo(campo, `${secao.id}.${campo.id}`, c[secao.id][campo.id])).join('')}</div>`;
+  return `<div class="campos">${secao.campos.map(campo => htmlCampo(campo, `${secao.id}.${campo.id}`, c[secao.id][campo.id])).join('')}</div>`;
 }
 
 function htmlSecaoTexto(secao) {
@@ -199,14 +204,19 @@ function htmlSecaoTexto(secao) {
   const valor = c[secao.id];
   const rapidos = secao.rapidos
     ? `<div class="rapidos" aria-label="Sugestões para inserir"><span class="rapidos__rotulo">Toque para inserir:</span>${secao.rapidos
-        .map((r) => `<button type="button" class="chip" data-acao="inserir-linha" data-alvo="${secao.id}" data-texto="${esc(r)}">+ ${esc(r.trim())}${r.endsWith(' ') ? '...' : ''}</button>`)
+        .map(
+          r =>
+            `<button type="button" class="chip" data-acao="inserir-linha" data-alvo="${secao.id}" data-texto="${esc(r)}">+ ${esc(r.trim())}${r.endsWith(' ') ? '...' : ''}</button>`
+        )
         .join('')}</div>`
     : '';
   return (
     `<div class="campo campo--largo"><label for="${id}">${esc(secao.rotulo)}</label>` +
     `<textarea id="${id}" data-caminho="${secao.id}" rows="${secao.linhas}" placeholder="${esc(secao.exemplo)}" aria-describedby="${id}-dica">${esc(valor)}</textarea>` +
     `<p class="dica" id="${id}-dica">${esc(secao.dica)}${secao.max ? ` <span class="contagem" data-contagem="${secao.id}" data-max="${secao.max}"></span>` : ''}</p>` +
-    (secao.exemplos ? `<button type="button" class="btn-exemplos" data-acao="exemplos" data-tipo="${secao.exemplos}" data-caminho-alvo="${secao.id}">Ver exemplos prontos por profissão</button>` : '') +
+    (secao.exemplos
+      ? `<button type="button" class="btn-exemplos" data-acao="exemplos" data-tipo="${secao.exemplos}" data-caminho-alvo="${secao.id}">Ver exemplos prontos por profissão</button>`
+      : '') +
     rapidos +
     '</div>'
   );
@@ -216,7 +226,9 @@ function htmlSecaoLista(secao) {
   const itens = doc().curriculo[secao.id];
   const cartoes = itens
     .map((item, i) => {
-      const titulo = secao.tituloItem(item).trim() || `Nova ${secao.nomeItem}`.replace('Nova curso', 'Novo curso').replace('Nova idioma', 'Novo idioma');
+      const titulo =
+        secao.tituloItem(item).trim() ||
+        `Nova ${secao.nomeItem}`.replace('Nova curso', 'Novo curso').replace('Nova idioma', 'Novo idioma');
       return (
         `<fieldset class="item" data-item="${secao.id}.${i}"><legend class="item__titulo" data-titulo-item="${secao.id}.${i}">${esc(titulo)}</legend>` +
         '<div class="item__acoes">' +
@@ -224,7 +236,7 @@ function htmlSecaoLista(secao) {
         `<button type="button" class="icone" data-acao="descer" data-lista="${secao.id}" data-i="${i}" aria-label="Mover para baixo"${i === itens.length - 1 ? ' disabled' : ''}>↓</button>` +
         `<button type="button" class="icone icone--perigo" data-acao="remover" data-lista="${secao.id}" data-i="${i}" aria-label="Remover ${esc(secao.nomeItem)}">✕</button>` +
         '</div>' +
-        `<div class="campos">${secao.campos.map((campo) => htmlCampo(campo, `${secao.id}.${i}.${campo.id}`, item[campo.id], item)).join('')}</div>` +
+        `<div class="campos">${secao.campos.map(campo => htmlCampo(campo, `${secao.id}.${i}.${campo.id}`, item[campo.id], item)).join('')}</div>` +
         '</fieldset>'
       );
     })
@@ -235,11 +247,11 @@ function htmlSecaoLista(secao) {
 }
 
 function sugestoesDeHabilidades() {
-  const atuais = new Set(doc().curriculo.habilidades.map((h) => h.toLowerCase()));
+  const atuais = new Set(doc().curriculo.habilidades.map(h => h.toLowerCase()));
   let fonte = HABILIDADES_COMUNS;
-  const prof = sugestoes && profissaoEscolhida ? sugestoes.profissoes.find((p) => p.slug === profissaoEscolhida) : null;
+  const prof = sugestoes && profissaoEscolhida ? sugestoes.profissoes.find(p => p.slug === profissaoEscolhida) : null;
   if (prof) fonte = prof.habilidades;
-  return { lista: fonte.filter((h) => !atuais.has(h.toLowerCase())).slice(0, 12), prof };
+  return { lista: fonte.filter(h => !atuais.has(h.toLowerCase())).slice(0, 12), prof };
 }
 
 function htmlSecaoTags(secao) {
@@ -251,7 +263,7 @@ function htmlSecaoTags(secao) {
         (h, i) =>
           `<li><span>${esc(h)}</span>` +
           `<button type="button" data-acao="hab-esq" data-i="${i}" aria-label="Mover ${esc(h)} para antes"${i === 0 ? ' disabled' : ''}>←</button>` +
-          `<button type="button" data-acao="hab-remover" data-i="${i}" aria-label="Remover ${esc(h)}">✕</button></li>`,
+          `<button type="button" data-acao="hab-remover" data-i="${i}" aria-label="Remover ${esc(h)}">✕</button></li>`
       )
       .join('')}</ul>` +
     '<div class="campo campo--largo"><label for="nova-habilidade">Adicionar habilidade</label>' +
@@ -259,7 +271,10 @@ function htmlSecaoTags(secao) {
     '<p class="dica">Digite uma por vez e toque em Adicionar (ou separe por vírgula).</p></div>' +
     (lista.length
       ? `<div class="rapidos"><span class="rapidos__rotulo">${prof ? `Sugestões para ${esc(prof.nome)}:` : 'Toque para inserir:'}</span>${lista
-          .map((h) => `<button type="button" class="chip" data-acao="hab-sugestao" data-texto="${esc(h)}">+ ${esc(h)}</button>`)
+          .map(
+            h =>
+              `<button type="button" class="chip" data-acao="hab-sugestao" data-texto="${esc(h)}">+ ${esc(h)}</button>`
+          )
           .join('')}</div>`
       : '') +
     `<button type="button" class="btn-exemplos" data-acao="exemplos" data-tipo="habilidades" data-caminho-alvo="habilidades">Ver habilidades por profissão</button>`
@@ -269,7 +284,7 @@ function htmlSecaoTags(secao) {
 function situacaoDaSecao(secao) {
   const c = doc().curriculo;
   if (secao.tipo === 'campos') {
-    const preenchidos = ['nome', 'telefone', 'email', 'cidade'].filter((k) => c.pessoal[k].trim()).length;
+    const preenchidos = ['nome', 'telefone', 'email', 'cidade'].filter(k => c.pessoal[k].trim()).length;
     return preenchidos === 4 ? 'ok' : preenchidos ? `${preenchidos} de 4` : '';
   }
   if (secao.tipo === 'texto') return c[secao.id].trim() ? 'ok' : '';
@@ -321,7 +336,7 @@ function renderForm() {
 }
 
 function renderMiolo(idSecao) {
-  const secao = SECOES.find((s) => s.id === idSecao);
+  const secao = SECOES.find(s => s.id === idSecao);
   const alvo = $(`[data-miolo="${idSecao}"]`, el.form);
   if (secao && alvo) alvo.innerHTML = htmlMiolo(secao);
   atualizarSituacoes();
@@ -370,18 +385,20 @@ function lerCaminho(caminho) {
   const partes = String(caminho || '').split('.');
   let alvo = doc().curriculo;
   for (let i = 0; i < partes.length - 1; i++) {
-    if (alvo === null || typeof alvo !== 'object' || !Object.hasOwn(alvo, partes[i])) return { alvo: null, chave: '', partes };
+    if (alvo === null || typeof alvo !== 'object' || !Object.hasOwn(alvo, partes[i]))
+      return { alvo: null, chave: '', partes };
     alvo = alvo[partes[i]];
   }
   const chave = partes[partes.length - 1];
-  if (alvo === null || typeof alvo !== 'object' || !Object.hasOwn(alvo, chave)) return { alvo: null, chave: '', partes };
+  if (alvo === null || typeof alvo !== 'object' || !Object.hasOwn(alvo, chave))
+    return { alvo: null, chave: '', partes };
   return { alvo, chave, partes };
 }
 
 // O formulário nunca é enviado: tudo fica no navegador.
-el.form.addEventListener('submit', (ev) => ev.preventDefault());
+el.form.addEventListener('submit', ev => ev.preventDefault());
 
-el.form.addEventListener('input', (ev) => {
+el.form.addEventListener('input', ev => {
   const campo = ev.target;
   const caminho = campo.dataset && campo.dataset.caminho;
   if (!caminho) return;
@@ -412,7 +429,7 @@ el.form.addEventListener('input', (ev) => {
   }
 
   if (partes.length === 3) {
-    const secao = SECOES.find((s) => s.id === partes[0]);
+    const secao = SECOES.find(s => s.id === partes[0]);
     const titulo = $(`[data-titulo-item="${partes[0]}.${partes[1]}"]`, el.form);
     if (secao && titulo) titulo.textContent = secao.tituloItem(alvo).trim() || titulo.textContent;
   }
@@ -421,7 +438,7 @@ el.form.addEventListener('input', (ev) => {
   tocar();
 });
 
-el.form.addEventListener('keydown', (ev) => {
+el.form.addEventListener('keydown', ev => {
   if (ev.target.id === 'nova-habilidade' && (ev.key === 'Enter' || ev.key === ',')) {
     ev.preventDefault();
     adicionarHabilidades(ev.target.value);
@@ -431,13 +448,13 @@ el.form.addEventListener('keydown', (ev) => {
 function adicionarHabilidades(texto) {
   const novas = String(texto)
     .split(/[,;\n]/)
-    .map((t) => t.trim())
+    .map(t => t.trim())
     .filter(Boolean);
   if (novas.length === 0) return;
   const habs = doc().curriculo.habilidades;
   for (const h of novas) {
     if (habs.length >= 40) break;
-    if (!habs.some((x) => x.toLowerCase() === h.toLowerCase())) habs.push(h.slice(0, 80));
+    if (!habs.some(x => x.toLowerCase() === h.toLowerCase())) habs.push(h.slice(0, 80));
   }
   renderMiolo('habilidades');
   tocar();
@@ -451,7 +468,7 @@ function mover(lista, de, para) {
   lista.splice(para, 0, item);
 }
 
-document.addEventListener('click', (ev) => {
+document.addEventListener('click', ev => {
   const botao = ev.target.closest('[data-acao]');
   if (!botao) return;
   const acao = botao.dataset.acao;
@@ -547,7 +564,7 @@ document.addEventListener('click', (ev) => {
       }
       break;
     case 'modelo':
-      if (!MODELOS.some((m) => m.id === botao.dataset.modelo)) break;
+      if (!MODELOS.some(m => m.id === botao.dataset.modelo)) break;
       doc().modelo = botao.dataset.modelo;
       renderAparencia();
       tocar();
@@ -590,7 +607,11 @@ document.addEventListener('click', (ev) => {
         avisar(LISTA_CHEIA);
         break;
       }
-      estado = adicionarDocumento(estado, { titulo: `Currículo ${estado.ordem.length + 1}`, modelo: doc().modelo, cor: doc().cor });
+      estado = adicionarDocumento(estado, {
+        titulo: `Currículo ${estado.ordem.length + 1}`,
+        modelo: doc().modelo,
+        cor: doc().cor,
+      });
       salvarAgora();
       secaoAberta = 'pessoal';
       renderTudo();
@@ -609,21 +630,34 @@ document.addEventListener('click', (ev) => {
       avisar('Cópia criada. Você já está editando a cópia.');
       break;
     case 'doc-remover':
-      confirmar('Apagar este currículo?', `"${estado.docs[botao.dataset.id].titulo}" será apagado deste aparelho.`, 'Apagar', () => {
-        guardarParaDesfazer();
-        estado = removerDocumento(estado, botao.dataset.id);
-        salvarAgora();
-        renderTudo();
-        renderCurriculos();
-        avisar('Currículo apagado.', true);
-      });
+      confirmar(
+        'Apagar este currículo?',
+        `"${estado.docs[botao.dataset.id].titulo}" será apagado deste aparelho.`,
+        'Apagar',
+        () => {
+          guardarParaDesfazer();
+          estado = removerDocumento(estado, botao.dataset.id);
+          salvarAgora();
+          renderTudo();
+          renderCurriculos();
+          avisar('Currículo apagado.', true);
+        }
+      );
       break;
     case 'doc-exportar':
-      baixarArquivo(`${nomeDeArquivo(doc(), 'curriculo')}.json`.toLowerCase(), exportarArquivo(doc()), 'application/json');
+      baixarArquivo(
+        `${nomeDeArquivo(doc(), 'curriculo')}.json`.toLowerCase(),
+        exportarArquivo(doc()),
+        'application/json'
+      );
       avisar('Arquivo .json baixado. Guarde para continuar em outro aparelho.');
       break;
     case 'doc-exportar-todos':
-      baixarArquivo('meus-curriculos.json', exportarArquivo(estado.ordem.map((id) => estado.docs[id])), 'application/json');
+      baixarArquivo(
+        'meus-curriculos.json',
+        exportarArquivo(estado.ordem.map(id => estado.docs[id])),
+        'application/json'
+      );
       break;
     case 'doc-importar':
       $('#arquivo-importar').click();
@@ -641,7 +675,7 @@ document.addEventListener('click', (ev) => {
           renderTudo();
           el.dlgDocs.close();
           avisar('Tudo apagado. Você está com um currículo em branco.');
-        },
+        }
       );
       break;
     case 'ir-campo':
@@ -659,33 +693,33 @@ document.addEventListener('click', (ev) => {
 function renderAparencia() {
   const d = doc();
   el.modelos.innerHTML = MODELOS.map(
-    (m) =>
+    m =>
       `<button type="button" class="opcao-modelo${m.id === d.modelo ? ' opcao-modelo--ativa' : ''}" data-acao="modelo" data-modelo="${m.id}" aria-pressed="${m.id === d.modelo}" title="${esc(m.resumo)}">` +
-      `<span class="mini mini--${m.id}" aria-hidden="true"><i></i><i></i><i></i></span>${esc(m.nome)}</button>`,
+      `<span class="mini mini--${m.id}" aria-hidden="true"><i></i><i></i><i></i></span>${esc(m.nome)}</button>`
   ).join('');
-  const personalizada = !CORES.some((c) => c.hex === d.cor);
+  const personalizada = !CORES.some(c => c.hex === d.cor);
   el.cores.innerHTML =
     CORES.map(
-      (c) =>
-        `<button type="button" class="opcao-cor${c.hex === d.cor ? ' opcao-cor--ativa' : ''}" data-acao="cor" data-cor="${c.hex}" data-amostra="${c.hex}" aria-label="Cor ${esc(c.nome)}" aria-pressed="${c.hex === d.cor}" title="${esc(c.nome)}"></button>`,
+      c =>
+        `<button type="button" class="opcao-cor${c.hex === d.cor ? ' opcao-cor--ativa' : ''}" data-acao="cor" data-cor="${c.hex}" data-amostra="${c.hex}" aria-label="Cor ${esc(c.nome)}" aria-pressed="${c.hex === d.cor}" title="${esc(c.nome)}"></button>`
     ).join('') +
     `<label class="opcao-cor opcao-cor--livre${personalizada ? ' opcao-cor--ativa' : ''}" data-amostra="${personalizada ? esc(d.cor) : 'transparent'}" title="Escolher outra cor"><span class="so-leitor">Escolher outra cor</span><input type="color" id="cor-livre" value="${esc(d.cor)}"></label>`;
   for (const amostra of $$('[data-amostra]', el.cores)) {
     const cor = amostra.dataset.amostra;
     if (cor === 'transparent' || corValida(cor)) amostra.style.setProperty('--amostra', cor);
   }
-  const modelo = MODELOS.find((m) => m.id === d.modelo);
+  const modelo = MODELOS.find(m => m.id === d.modelo);
   el.foto.innerHTML = d.foto
     ? `<img src="${esc(d.foto)}" alt="" width="36" height="36"><button type="button" class="link" data-acao="foto-escolher">Trocar foto</button><button type="button" class="link link--perigo" data-acao="foto-remover">Remover</button>` +
       (modelo.foto ? '' : '<span class="nota-foto">O modelo ' + esc(modelo.nome) + ' não mostra foto.</span>')
     : `<button type="button" class="link" data-acao="foto-escolher">+ Adicionar foto (opcional)</button>${modelo.foto ? '' : '<span class="nota-foto">O modelo ' + esc(modelo.nome) + ' não mostra foto.</span>'}`;
 }
 
-document.addEventListener('input', (ev) => {
+document.addEventListener('input', ev => {
   if (ev.target.id === 'cor-livre' && corValida(ev.target.value)) {
     doc().cor = ev.target.value.toLowerCase();
     const livre = ev.target.closest('.opcao-cor');
-    $$('.opcao-cor', el.cores).forEach((b) => b.classList.toggle('opcao-cor--ativa', b === livre));
+    $$('.opcao-cor', el.cores).forEach(b => b.classList.toggle('opcao-cor--ativa', b === livre));
     livre.style.setProperty('--amostra', doc().cor);
     tocar();
   }
@@ -734,7 +768,7 @@ function lerFoto(arquivo) {
   });
 }
 
-$('#arquivo-foto').addEventListener('change', async (ev) => {
+$('#arquivo-foto').addEventListener('change', async ev => {
   const arquivo = ev.target.files[0];
   ev.target.value = '';
   if (!arquivo) return;
@@ -742,8 +776,12 @@ $('#arquivo-foto').addEventListener('change', async (ev) => {
     doc().foto = await lerFoto(arquivo);
     renderAparencia();
     tocar();
-    const modelo = MODELOS.find((m) => m.id === doc().modelo);
-    avisar(modelo.foto ? 'Foto adicionada. Ela fica só neste aparelho.' : `Foto guardada, mas o modelo ${modelo.nome} não mostra foto.`);
+    const modelo = MODELOS.find(m => m.id === doc().modelo);
+    avisar(
+      modelo.foto
+        ? 'Foto adicionada. Ela fica só neste aparelho.'
+        : `Foto guardada, mas o modelo ${modelo.nome} não mostra foto.`
+    );
   } catch (e) {
     avisar(e.message);
   }
@@ -784,7 +822,7 @@ function ajustarEscala() {
   paginasEstimadas = paginas;
   el.folha.dataset.paginas = String(paginas);
   // marcas de quebra de página (aproximadas)
-  $$('.quebra', el.folha).forEach((q) => q.remove());
+  $$('.quebra', el.folha).forEach(q => q.remove());
   const total = Math.ceil(paginas - 0.001);
   const util = ALTURA_A4 - margem;
   for (let n = 1; n < total; n++) {
@@ -807,7 +845,7 @@ function atualizarPrevia() {
     const d = doc();
     const marcas = $$('.quebra', el.folha);
     el.folha.innerHTML = renderCurriculo(d, { h: 2, rascunho: true });
-    marcas.forEach((m) => el.folha.appendChild(m));
+    marcas.forEach(m => el.folha.appendChild(m));
     el.impressao.innerHTML = renderCurriculo(d, { h: 1 });
     aplicarCores(el.folha);
     aplicarCores(el.impressao);
@@ -829,18 +867,20 @@ function renderVerificador() {
   const vazio = curriculoEstaVazio(d.curriculo);
   const avisos = vazio ? [] : verificar(d, { paginas: paginasEstimadas });
   const r = resumoDaVerificacao(avisos);
-  el.contador.forEach((c) => {
+  el.contador.forEach(c => {
     c.textContent = r.total ? String(r.total) : '';
     c.hidden = r.total === 0;
   });
 
   if (vazio) {
-    el.resumoAvisos.textContent = 'Preencha o currículo e volte aqui: o verificador aponta o que falta e o que pode melhorar.';
+    el.resumoAvisos.textContent =
+      'Preencha o currículo e volte aqui: o verificador aponta o que falta e o que pode melhorar.';
     el.avisos.innerHTML = '';
     return;
   }
   if (r.total === 0) {
-    el.resumoAvisos.innerHTML = '<strong>Nenhum problema encontrado pelas regras do verificador.</strong> Releia uma última vez em voz alta e peça para alguém conferir a ortografia.';
+    el.resumoAvisos.innerHTML =
+      '<strong>Nenhum problema encontrado pelas regras do verificador.</strong> Releia uma última vez em voz alta e peça para alguém conferir a ortografia.';
     el.avisos.innerHTML = '';
     return;
   }
@@ -851,13 +891,13 @@ function renderVerificador() {
   const ordenados = [...avisos].sort((a, b) => (a.nivel === b.nivel ? 0 : a.nivel === 'corrigir' ? -1 : 1));
   el.avisos.innerHTML = ordenados
     .map(
-      (a) =>
+      a =>
         `<li class="aviso-item aviso-item--${a.nivel}"><span class="aviso-item__nivel">${ROTULOS_NIVEL[a.nivel]}</span>` +
         `<strong>${esc(a.titulo)}</strong><p>${esc(a.detalhe)}</p>` +
         (a.secao === 'modelo'
           ? '<button type="button" class="link" data-acao="ir-aba" data-aba="previa">Ver modelos</button>'
           : `<button type="button" class="link" data-acao="ir-campo" data-secao="${a.secao}" data-indice="${a.indice ?? ''}">Ir para o campo</button>`) +
-        '</li>',
+        '</li>'
     )
     .join('');
 }
@@ -866,7 +906,8 @@ function irParaCampo(secao, indice) {
   irParaAba('form');
   secaoAberta = secao;
   renderForm();
-  const alvo = indice !== '' && indice !== undefined ? $(`[data-item="${secao}.${indice}"]`, el.form) : $(`#sec-${secao}`);
+  const alvo =
+    indice !== '' && indice !== undefined ? $(`[data-item="${secao}.${indice}"]`, el.form) : $(`#sec-${secao}`);
   if (alvo) {
     alvo.scrollIntoView({ block: 'start', behavior: 'smooth' });
     const campo = $('input, textarea, select', alvo.matches('.sec') ? $('.sec__miolo', alvo) : alvo);
@@ -881,7 +922,7 @@ function irParaCampo(secao, indice) {
 function irParaAba(aba) {
   abaAtiva = aba;
   el.corpo.dataset.aba = aba;
-  $$('[data-aba-botao]').forEach((b) => {
+  $$('[data-aba-botao]').forEach(b => {
     const ativa = b.dataset.abaBotao === aba;
     b.setAttribute('aria-selected', String(ativa));
     b.tabIndex = ativa ? 0 : -1;
@@ -890,9 +931,9 @@ function irParaAba(aba) {
   window.scrollTo({ top: 0 });
 }
 
-$$('[data-aba-botao]').forEach((b) => {
+$$('[data-aba-botao]').forEach(b => {
   b.addEventListener('click', () => irParaAba(b.dataset.abaBotao));
-  b.addEventListener('keydown', (ev) => {
+  b.addEventListener('keydown', ev => {
     if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
     const grupo = $$('[data-aba-botao]', b.parentElement);
     const prox = grupo[(grupo.indexOf(b) + (ev.key === 'ArrowRight' ? 1 : grupo.length - 1)) % grupo.length];
@@ -964,7 +1005,7 @@ function dataCurta(iso) {
 function renderCurriculos() {
   const lista = $('#lista-curriculos');
   lista.innerHTML = estado.ordem
-    .map((id) => {
+    .map(id => {
       const d = estado.docs[id];
       const ativo = id === estado.ativo;
       const nome = d.curriculo.pessoal.nome.trim();
@@ -972,7 +1013,9 @@ function renderCurriculos() {
         `<li class="doc${ativo ? ' doc--ativo' : ''}"><div class="doc__info"><strong>${esc(d.titulo)}</strong>` +
         `<span>${esc(nome || 'Sem nome ainda')} · alterado em ${dataCurta(d.atualizadoEm)}${ativo ? ' · aberto agora' : ''}</span></div>` +
         '<div class="doc__acoes">' +
-        (ativo ? '' : `<button type="button" class="btn btn--p" data-acao="doc-abrir" data-id="${esc(id)}">Abrir</button>`) +
+        (ativo
+          ? ''
+          : `<button type="button" class="btn btn--p" data-acao="doc-abrir" data-id="${esc(id)}">Abrir</button>`) +
         `<button type="button" class="btn btn--p btn--claro" data-acao="doc-duplicar" data-id="${esc(id)}">Duplicar</button>` +
         `<button type="button" class="btn btn--p btn--claro btn--perigo" data-acao="doc-remover" data-id="${esc(id)}">Apagar</button>` +
         '</div></li>'
@@ -987,12 +1030,13 @@ function abrirCurriculos() {
   el.dlgDocs.showModal();
 }
 
-$('#arquivo-importar').addEventListener('change', async (ev) => {
+$('#arquivo-importar').addEventListener('change', async ev => {
   const arquivo = ev.target.files[0];
   ev.target.value = '';
   if (!arquivo) return;
   try {
-    if (arquivo.size > LIMITE_ARQUIVO) throw new Error('Este arquivo é grande demais para ser um currículo exportado pelo site.');
+    if (arquivo.size > LIMITE_ARQUIVO)
+      throw new Error('Este arquivo é grande demais para ser um currículo exportado pelo site.');
     const lidos = importarArquivo(await arquivo.text());
     if (!vagas(estado)) throw new Error(LISTA_CHEIA);
     const docs = lidos.slice(0, vagas(estado));
@@ -1001,7 +1045,10 @@ $('#arquivo-importar').addEventListener('change', async (ev) => {
     secaoAberta = 'pessoal';
     renderTudo();
     renderCurriculos();
-    if (docs.length < lidos.length) avisar(`Importei ${docs.length} de ${lidos.length} currículos: o limite é ${MAX_DOCUMENTOS}. Apague algum e importe de novo.`);
+    if (docs.length < lidos.length)
+      avisar(
+        `Importei ${docs.length} de ${lidos.length} currículos: o limite é ${MAX_DOCUMENTOS}. Apague algum e importe de novo.`
+      );
     else avisar(docs.length === 1 ? 'Currículo importado.' : `${docs.length} currículos importados.`);
   } catch (e) {
     avisar(e.message);
@@ -1051,19 +1098,20 @@ async function abrirExemplos(tipo, caminho) {
     if (seletor.options.length <= 1) {
       seletor.innerHTML =
         '<option value="">Escolha a profissão</option>' +
-        sugestoes.profissoes.map((p) => `<option value="${esc(p.slug)}">${esc(p.nome)}</option>`).join('');
+        sugestoes.profissoes.map(p => `<option value="${esc(p.slug)}">${esc(p.nome)}</option>`).join('');
     }
     seletor.value = profissaoEscolhida;
     renderExemplos();
   } catch {
-    $('#exemplos-lista').innerHTML = '<p class="dica">Não consegui carregar os exemplos. Confira a conexão e tente de novo.</p>';
+    $('#exemplos-lista').innerHTML =
+      '<p class="dica">Não consegui carregar os exemplos. Confira a conexão e tente de novo.</p>';
   }
 }
 
 function renderExemplos() {
   const lista = $('#exemplos-lista');
   const { tipo } = alvoExemplos;
-  const prof = sugestoes.profissoes.find((p) => p.slug === profissaoEscolhida);
+  const prof = sugestoes.profissoes.find(p => p.slug === profissaoEscolhida);
   if (!prof) {
     lista.innerHTML = '<p class="dica">Escolha uma profissão acima para ver os exemplos.</p>';
     return;
@@ -1077,9 +1125,14 @@ function renderExemplos() {
   const itens = prof[tipo] || [];
   const verbo = tipo === 'habilidades' ? 'Adicionar' : tipo === 'realizacoes' ? 'Inserir' : 'Usar este';
   lista.innerHTML =
-    (tipo === 'realizacoes' ? '<p class="dica">Os números são ilustrativos: troque pelos seus, e só use o que for verdade.</p>' : '') +
+    (tipo === 'realizacoes'
+      ? '<p class="dica">Os números são ilustrativos: troque pelos seus, e só use o que for verdade.</p>'
+      : '') +
     `<ul class="exemplos">${itens
-      .map((t) => `<li><span>${esc(t)}</span><button type="button" class="btn btn--p btn--claro" data-acao="usar-exemplo" data-texto="${esc(t)}">${verbo}</button></li>`)
+      .map(
+        t =>
+          `<li><span>${esc(t)}</span><button type="button" class="btn btn--p btn--claro" data-acao="usar-exemplo" data-texto="${esc(t)}">${verbo}</button></li>`
+      )
       .join('')}</ul>`;
 }
 
@@ -1162,7 +1215,7 @@ async function iniciar() {
   const params = new URLSearchParams(window.location.search);
   const modelo = params.get('modelo');
   const exemplo = params.get('exemplo');
-  if (modelo && MODELOS.some((m) => m.id === modelo)) {
+  if (modelo && MODELOS.some(m => m.id === modelo)) {
     doc().modelo = modelo;
     armazenamento.salvar(estado);
   }
@@ -1170,7 +1223,7 @@ async function iniciar() {
   marcarSalvo(armazenamento.salvar(estado));
   if (exemplo && exemplo.length <= 80 && SLUG_VALIDO.test(exemplo)) {
     const ok = await carregarExemplo(exemplo);
-    if (ok && modelo && MODELOS.some((m) => m.id === modelo)) {
+    if (ok && modelo && MODELOS.some(m => m.id === modelo)) {
       doc().modelo = modelo;
       renderAparencia();
       tocar();
@@ -1182,7 +1235,7 @@ async function iniciar() {
 }
 
 // Outra aba do mesmo site alterou os dados: recarrega para não sobrescrever.
-window.addEventListener('storage', (ev) => {
+window.addEventListener('storage', ev => {
   if (ev.key && ev.key.startsWith('curriculo-pronto:curriculos') && !temporizadorSalvar) {
     estado = armazenamento.carregar().estado;
     renderTudo();
