@@ -1,0 +1,12 @@
+# Conteúdo editorial, imagens e saída de build: quem cuida do formato é a pessoa que escreve ou o próprio gerador.
+conteudo/
+docs/
+src/estatico/
+vendor/
+capturas/
+dist/
+coverage/
+package-lock.json
+*.md
+*.html
+*.svg
