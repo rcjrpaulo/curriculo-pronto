@@ -1,0 +1,183 @@
+{
+  "slug": "analista-de-suporte",
+  "profissao": "Analista de Suporte",
+  "sinonimos": ["analista de suporte técnico", "analista de service desk", "técnico de suporte", "analista de help desk", "analista de infraestrutura júnior"],
+  "area": "tecnologia-e-comunicacao",
+  "descricao": "Currículo de analista de suporte com exemplo pronto, objetivos por nível de atendimento, ferramentas e indicadores que o gestor de TI quer ver.",
+  "intro": "Gestor de suporte lê currículo com uma pergunta na cabeça: esse profissional resolve sem escalar e deixa o usuário bem atendido? Para responder, o currículo de analista de suporte precisa dizer o nível em que você atua, primeiro, segundo ou terceiro, o ambiente que sustenta, com número de usuários, sistemas e equipamentos, e os seus indicadores: chamados por mês, resolução no primeiro contato, cumprimento de prazo e satisfação. As tecnologias entram por extenso, como sistema operacional, diretório de usuários, pacote de escritório, rede e ferramenta de chamados. Certificações de entrada e inglês técnico ajudam, mas o que diferencia é mostrar problemas reais resolvidos.",
+  "recrutador": [
+    "Nível de atendimento: primeiro nível por telefone e acesso remoto, segundo nível presencial ou especializado, terceiro nível de infraestrutura.",
+    "Ambiente sustentado: número de usuários, de estações e de unidades, e se o suporte é interno ou a clientes de um produto.",
+    "Tecnologias do dia a dia: Windows e Linux, Active Directory, Microsoft 365 ou Google Workspace, redes, impressoras, telefonia, antivírus, backup.",
+    "Ferramenta de chamados e práticas de atendimento baseadas em ITIL: registro, categorização, prazos de atendimento e base de conhecimento.",
+    "Indicadores: volume de chamados, resolução no primeiro contato, cumprimento dos prazos acordados e nota de satisfação.",
+    "Projetos além da fila: migrações, troca de parque de máquinas, implantação de ferramenta, automação de rotinas com scripts.",
+    "Disponibilidade para turnos, sobreaviso e deslocamento entre unidades, e inglês para suporte a sistemas e fornecedores estrangeiros."
+  ],
+  "objetivos": [
+    "Analista de suporte de segundo nível, com 4 anos de experiência em ambiente Windows, Active Directory e Microsoft 365 para cerca de 600 usuários.",
+    "Analista de service desk de primeiro nível, com prática em atendimento por telefone e acesso remoto e disponibilidade para escala 12x36.",
+    "Analista de suporte a clientes de sistema de gestão, com experiência em análise de erros, consultas em SQL e treinamento de usuários.",
+    "Analista de suporte júnior, formado em curso técnico de Informática, com um ano de estágio em help desk e certificação de fundamentos de ITIL.",
+    "Analista de suporte com foco em infraestrutura, com vivência em redes, servidores, backup e virtualização, em busca de posição de terceiro nível."
+  ],
+  "resumos": [
+    "Analista de suporte com 5 anos de experiência, os 3 últimos no segundo nível de uma empresa com 600 usuários em 4 unidades. Atendo cerca de 180 chamados por mês em Windows, Active Directory, Microsoft 365, redes e impressoras, com 96% dentro do prazo acordado e nota média de satisfação de 4,7 em 5. Conduzi a troca de 220 computadores sem parar as áreas e escrevi 45 artigos na base de conhecimento, o que reduziu em 20% os chamados repetidos. Certificado em fundamentos de ITIL.",
+    "Técnico em Informática formado em 2025, com um ano de estágio no help desk de uma rede de escolas com 300 computadores. Atendi cerca de 15 chamados por dia por telefone, mensagem e acesso remoto, formatei e configurei máquinas, criei contas de usuários e cuidei de impressoras e projetores. Montei um roteiro de preparação de computador novo que baixou o tempo de entrega de 3 horas para 1 hora e meia. Curso o 3º semestre de Redes de Computadores."
+  ],
+  "habilidadesTecnicas": [
+    "Atendimento de primeiro e segundo nível",
+    "Windows 10 e 11",
+    "Noções de Linux",
+    "Active Directory e políticas de grupo",
+    "Microsoft 365 e Google Workspace",
+    "Redes (TCP/IP, DNS, DHCP, VPN, Wi-Fi)",
+    "Acesso remoto",
+    "Ferramenta de chamados (GLPI ou similar)",
+    "Práticas de ITIL",
+    "Montagem e manutenção de computadores",
+    "Impressoras e periféricos",
+    "Backup e antivírus",
+    "Inventário de equipamentos e licenças",
+    "Scripts simples em PowerShell"
+  ],
+  "habilidadesComportamentais": [
+    "Paciência com usuários",
+    "Linguagem sem jargão",
+    "Calma com sistema fora do ar",
+    "Raciocínio para isolar a causa",
+    "Registro completo dos chamados",
+    "Senso de urgência",
+    "Vontade de aprender tecnologia nova"
+  ],
+  "verbos": [
+    "Atendi",
+    "Resolvi",
+    "Diagnostiquei",
+    "Configurei",
+    "Instalei",
+    "Migrei",
+    "Documentei",
+    "Automatizei",
+    "Reduzi",
+    "Treinei",
+    "Inventariei",
+    "Restaurei"
+  ],
+  "realizacoes": [
+    "Atendi cerca de 180 chamados por mês no segundo nível, com 96% dentro do prazo acordado e nota de satisfação de 4,7 em 5.",
+    "Elevei a resolução no primeiro contato de 58% para 71% ao criar roteiros de diagnóstico para os 20 problemas mais comuns.",
+    "Conduzi a troca de 220 computadores em 4 unidades em seis semanas, sem interromper o trabalho das áreas.",
+    "Escrevi 45 artigos na base de conhecimento, o que reduziu em 20% os chamados repetidos em um ano.",
+    "Migrei 600 caixas de e-mail para a nuvem em três fins de semana, sem perda de mensagens.",
+    "Automatizei com scripts a criação de contas de novos funcionários, baixando o tempo de 40 para 5 minutos por pessoa.",
+    "Organizei o inventário de 750 equipamentos e licenças, identificando 60 licenças pagas sem uso."
+  ],
+  "erros": [
+    "Escrever \"suporte a usuários\" e mais nada. Sem volume, ambiente e nível de atendimento, o gestor não consegue avaliar.",
+    "Listar tecnologias que só viu em curso como se fossem rotina. A entrevista técnica começa justamente por elas.",
+    "Esquecer os indicadores. Prazo cumprido, resolução no primeiro contato e satisfação são a linguagem da área.",
+    "Deixar de fora projetos como migrações e trocas de equipamentos, que mostram capacidade além da fila.",
+    "Usar e-mail informal ou cometer erros de digitação. Suporte é atendimento, e o capricho na escrita conta.",
+    "Não informar disponibilidade para turnos e sobreaviso, quando a vaga é de operação contínua."
+  ],
+  "perguntas": [
+    {
+      "p": "Preciso de faculdade para trabalhar como analista de suporte?",
+      "r": "Muitas vagas de primeiro nível aceitam curso técnico em Informática ou graduação em andamento, e avaliam a prática em teste e em entrevista. Para segundo e terceiro nível, é comum pedirem graduação em tecnologia e certificações. Informe o que você tem, com instituição e ano, e destaque os ambientes que já sustentou. O anúncio diz o mínimo exigido."
+    },
+    {
+      "p": "Quais certificações ajudam no currículo de suporte?",
+      "r": "As de entrada mais pedidas são fundamentos de ITIL, para práticas de atendimento, e as certificações básicas de fabricantes de sistemas, de redes e de nuvem. Coloque na seção de cursos, com o ano. Certificação conta mais quando aparece ao lado de uma experiência em que você aplicou o conteúdo, então conecte as duas no texto."
+    },
+    {
+      "p": "Como mostrar resultado em um trabalho que é apagar incêndio?",
+      "r": "Com os números da fila e com o que você fez para a fila diminuir. Volume de chamados, percentual no prazo e satisfação mostram o ritmo. Artigos na base de conhecimento, roteiros de diagnóstico, automações e causas eliminadas mostram que você pensa além do chamado. Um bom par de linhas traz um número de cada tipo."
+    },
+    {
+      "p": "Quero migrar do suporte para infraestrutura ou desenvolvimento. O que faço?",
+      "r": "Use o currículo para mostrar os passos já dados: scripts que automatizam tarefas, administração de servidores e de rede, consultas em banco de dados, laboratório em casa, cursos e certificações na área de destino. No objetivo, diga a vaga pretendida. A experiência de suporte continua valendo, porque prova que você conhece o ambiente e o usuário."
+    }
+  ],
+  "relacionadas": ["desenvolvedor", "analista-de-sistemas", "analista-de-dados", "operador-de-telemarketing", "atendente"],
+  "exemplo": {
+    "modelo": "moderno",
+    "cor": "#1f4e79",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Alexandre Peixoto Rangel",
+        "cargo": "Analista de Suporte | Segundo nível",
+        "telefone": "(21) 90000-0000",
+        "email": "alexandre.rangel@exemplo.com",
+        "cidade": "Niterói, RJ (Fonseca)",
+        "linkedin": "linkedin.com/in/alexandre-rangel-exemplo",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Analista de suporte de segundo nível em ambiente Windows, Active Directory e Microsoft 365, em Niterói ou no Rio de Janeiro, com disponibilidade para sobreaviso.",
+      "resumo": "Analista de suporte com 5 anos de experiência, 3 no segundo nível de empresa com 600 usuários em 4 unidades. Cerca de 180 chamados por mês, 96% dentro do prazo acordado e satisfação de 4,7 em 5. Certificado em fundamentos de ITIL.",
+      "experiencias": [
+        {
+          "cargo": "Analista de suporte (segundo nível)",
+          "empresa": "Grupo Baía Azul Serviços (empresa fictícia)",
+          "local": "Niterói, RJ",
+          "inicio": "05/2023",
+          "fim": "",
+          "atual": true,
+          "descricao": "Cerca de 180 chamados por mês em Windows, Active Directory, Microsoft 365, redes e impressoras\n96% dos chamados no prazo acordado e satisfação média de 4,7 em 5\nTroca de 220 computadores em 4 unidades em seis semanas, sem parar as áreas\n45 artigos na base de conhecimento, com 20% menos chamados repetidos"
+        },
+        {
+          "cargo": "Analista de service desk (primeiro nível)",
+          "empresa": "Conecta Rio Tecnologia (empresa fictícia)",
+          "local": "Rio de Janeiro, RJ",
+          "inicio": "03/2021",
+          "fim": "04/2023",
+          "atual": false,
+          "descricao": "Atendimento por telefone e acesso remoto, com cerca de 30 chamados por dia\nResolução no primeiro contato de 58% para 71% com roteiros de diagnóstico\nCriação de contas, redefinição de senhas e configuração de e-mail e VPN"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Tecnólogo em Redes de Computadores",
+          "instituicao": "Faculdade Guanabara de Tecnologia (fictícia)",
+          "inicio": "2019",
+          "fim": "2021",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Fundamentos de ITIL 4 (certificação)",
+          "instituicao": "Exame de certificação",
+          "ano": "2023",
+          "carga": ""
+        },
+        {
+          "nome": "Administração do Microsoft 365",
+          "instituicao": "Curso livre on-line",
+          "ano": "2024",
+          "carga": "40h"
+        }
+      ],
+      "idiomas": [
+        {
+          "idioma": "Inglês",
+          "nivel": "Intermediário"
+        }
+      ],
+      "habilidades": [
+        "Windows 10 e 11",
+        "Active Directory",
+        "Microsoft 365",
+        "Redes e VPN",
+        "Acesso remoto",
+        "GLPI",
+        "ITIL",
+        "PowerShell básico",
+        "Inventário de TI"
+      ],
+      "adicionais": "Disponibilidade para sobreaviso e para deslocamento entre unidades\nCNH B"
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "slug": "analista-de-sistemas",
+  "profissao": "Analista de Sistemas",
+  "sinonimos": ["analista de requisitos", "analista de negócios de TI", "analista funcional", "analista de sistemas júnior", "analista de sustentação"],
+  "area": "tecnologia-e-comunicacao",
+  "descricao": "Currículo de analista de sistemas com exemplo pronto, objetivos por nível, como mostrar requisitos, sistemas e resultados e os erros da triagem.",
+  "intro": "O analista de sistemas fica entre quem pede e quem constrói, e o currículo precisa provar que você fala as duas línguas. De um lado, o recrutador procura as áreas de negócio que você conhece, como financeiro, logística, vendas, saúde ou setor público, e os sistemas com que trabalhou. De outro, a parte técnica: levantamento e escrita de requisitos, modelagem de processos e de dados, consultas em SQL, integrações e testes. O título é usado para funções diferentes em cada empresa, de requisitos a sustentação e até desenvolvimento, então leia o anúncio com atenção e diga logo no resumo qual dessas faces é a sua.",
+  "recrutador": [
+    "Em que face da função você atua: requisitos e negócio, sustentação, implantação de sistema de gestão ou análise e desenvolvimento.",
+    "Áreas de negócio e sistemas que conhece: financeiro, fiscal, logística, comercial, recursos humanos; sistema de gestão integrada, legado, produto próprio.",
+    "Levantamento e documentação: entrevistas com usuários, histórias de usuário, critérios de aceite, especificação funcional, regras de negócio.",
+    "Modelagem de processos e de dados, com as notações que você usa, e consultas em SQL para investigar e validar.",
+    "Integrações entre sistemas, por interfaces de programação ou por arquivos, e participação em homologação e implantação.",
+    "Método de trabalho: times ágeis, quadro de tarefas, cerimônias, priorização com a área de negócio.",
+    "Resultado das entregas: horas economizadas, erros reduzidos, chamados evitados, prazo de implantação cumprido."
+  ],
+  "objetivos": [
+    "Analista de sistemas pleno, com 5 anos de experiência em levantamento de requisitos e sustentação de sistemas financeiros e fiscais.",
+    "Analista de requisitos em time ágil de produto digital, com prática em histórias de usuário, critérios de aceite e homologação com clientes.",
+    "Analista funcional para implantação de sistema de gestão integrada nos módulos de compras, estoque e faturamento.",
+    "Analista de sistemas júnior, formado em Análise e Desenvolvimento de Sistemas, com dois anos de estágio em sustentação e bom domínio de SQL.",
+    "Analista de sistemas para o setor público, com experiência em sistemas de arrecadação e em elaboração de termos de referência."
+  ],
+  "resumos": [
+    "Analista de sistemas com 6 anos de experiência em empresas de varejo e de logística. Levanto requisitos com as áreas financeira e de operações, escrevo histórias de usuário e especificações funcionais, modelo processos e valido as entregas com consultas em SQL. Participei da implantação do sistema de gestão integrada em 14 lojas e conduzi a integração com a plataforma de vendas on-line, que eliminou a digitação manual de cerca de 3 mil pedidos por mês. Trabalho em time ágil com 6 desenvolvedores.",
+    "Formado em Análise e Desenvolvimento de Sistemas em 2026, com dois anos de estágio na sustentação do sistema de gestão de uma distribuidora. Atendi cerca de 25 chamados por semana, investiguei erros com consultas em SQL, documentei 40 rotinas na base de conhecimento e participei da homologação de 3 versões. No trabalho de conclusão, levantei os requisitos e modelei o banco de dados de um sistema de agendamento para clínica."
+  ],
+  "habilidadesTecnicas": [
+    "Levantamento de requisitos",
+    "Histórias de usuário e critérios de aceite",
+    "Especificação funcional",
+    "Modelagem de processos (BPMN)",
+    "Modelagem de dados",
+    "SQL para consulta e validação",
+    "Diagramas UML",
+    "Integração entre sistemas e APIs",
+    "Testes funcionais e homologação",
+    "Sustentação e análise de incidentes",
+    "Implantação de sistema de gestão integrada",
+    "Métodos ágeis (Scrum e Kanban)",
+    "Ferramentas de gestão de tarefas",
+    "Prototipação de telas"
+  ],
+  "habilidadesComportamentais": [
+    "Tradução entre negócio e tecnologia",
+    "Escuta e boas perguntas",
+    "Escrita clara e sem ambiguidade",
+    "Organização de prioridades",
+    "Negociação de escopo",
+    "Visão do processo de ponta a ponta",
+    "Paciência com usuários"
+  ],
+  "verbos": [
+    "Levantei",
+    "Especifiquei",
+    "Modelei",
+    "Documentei",
+    "Analisei",
+    "Homologuei",
+    "Integrei",
+    "Implantei",
+    "Mapeei",
+    "Validei",
+    "Priorizei",
+    "Automatizei"
+  ],
+  "realizacoes": [
+    "Conduzi o levantamento de requisitos e a homologação da integração com a plataforma de vendas on-line, eliminando a digitação manual de cerca de 3 mil pedidos por mês.",
+    "Participei da implantação do sistema de gestão integrada em 14 lojas, com treinamento de 90 usuários e entrada em operação na data prevista.",
+    "Reduzi em 35% os chamados sobre fechamento de caixa ao reescrever as regras de negócio e as mensagens de erro da rotina.",
+    "Especifiquei a automação da conciliação bancária, que baixou o fechamento mensal do financeiro de 6 para 2 dias.",
+    "Documentei 120 regras de negócio do sistema legado, base para a migração concluída sem perda de funcionalidade.",
+    "Escrevi cerca de 15 histórias de usuário por ciclo de duas semanas, com menos de 5% de devolução por falta de clareza."
+  ],
+  "erros": [
+    "Usar o título sem explicar o que você faz. \"Analista de sistemas\" pode ser requisitos, suporte ou programação, conforme a empresa.",
+    "Listar tecnologias em sequência e não citar nenhuma área de negócio. O conhecimento do processo é metade do valor do analista.",
+    "Descrever só atividades (\"levantamento de requisitos\", \"reuniões com usuários\") sem o efeito da entrega.",
+    "Não informar os sistemas e módulos com que trabalhou, que são palavras de busca do recrutador.",
+    "Exagerar o lado de programação quando a prática é de análise, ou o contrário. O teste técnico mostra.",
+    "Escrever um currículo confuso. Quem vive de especificar com clareza é avaliado também pela clareza do próprio texto."
+  ],
+  "perguntas": [
+    {
+      "p": "Qual formação pedem para analista de sistemas?",
+      "r": "Os anúncios costumam pedir graduação em Sistemas de Informação, Ciência da Computação, Análise e Desenvolvimento de Sistemas ou áreas próximas, e não pedem registro em conselho. Em muitas empresas, a experiência com o sistema ou com a área de negócio da vaga pesa tanto quanto o diploma. Informe o curso, a instituição e o ano e leia o que o anúncio exige."
+    },
+    {
+      "p": "Analista de sistemas precisa saber programar?",
+      "r": "Depende da empresa. Em times de produto e de requisitos, pesa mais especificar bem, modelar e consultar dados em SQL. Em empresas menores e em sustentação, o analista também corrige e desenvolve. No currículo, seja exato: diga em que linguagens você programa de verdade e em quais só lê código, e deixe o SQL em destaque, porque é pedido em quase todas as vagas."
+    },
+    {
+      "p": "Como mostrar resultado se o meu trabalho é especificar?",
+      "r": "Ligue a especificação ao que ela gerou depois de pronta: tempo de processo reduzido, erro eliminado, chamados que deixaram de existir, implantação no prazo. Vale também medir a qualidade do seu trabalho, como histórias devolvidas por falta de clareza ou defeitos encontrados na homologação. Diga sempre o seu papel na entrega."
+    },
+    {
+      "p": "Vim do suporte. Como passar para analista de sistemas?",
+      "r": "Destaque o que você já faz de análise: investigar a causa dos erros, consultar o banco de dados, escrever para a base de conhecimento, abrir pedidos de melhoria bem descritos, participar de homologações. Junte a graduação ou os cursos de requisitos e de modelagem. Quem conhece o sistema e o usuário por dentro costuma ser bem aproveitado nessa passagem."
+    }
+  ],
+  "relacionadas": ["desenvolvedor", "analista-de-dados", "analista-de-suporte", "administrador", "designer"],
+  "exemplo": {
+    "modelo": "compacto",
+    "cor": "#2b3440",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Vinícius Taveira Lobo",
+        "cargo": "Analista de Sistemas | Requisitos e integrações",
+        "telefone": "(62) 90000-0000",
+        "email": "vinicius.lobo@exemplo.com",
+        "cidade": "Goiânia, GO",
+        "linkedin": "linkedin.com/in/vinicius-lobo-exemplo",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Analista de sistemas pleno, com foco em requisitos e integrações de sistemas financeiros e de operações. Vaga híbrida em Goiânia ou remota.",
+      "resumo": "Analista de sistemas com 6 anos de experiência em varejo e logística. Levantamento de requisitos com as áreas financeira e de operações, histórias de usuário, modelagem de processos e validação com SQL. Trabalho em time ágil com 6 desenvolvedores.",
+      "experiencias": [
+        {
+          "cargo": "Analista de sistemas pleno",
+          "empresa": "Rede Araguaia Varejo (empresa fictícia)",
+          "local": "Goiânia, GO",
+          "inicio": "06/2022",
+          "fim": "",
+          "atual": true,
+          "descricao": "Requisitos e homologação da integração com a plataforma de vendas on-line, eliminando a digitação de 3 mil pedidos por mês\nImplantação do sistema de gestão integrada em 14 lojas, com treinamento de 90 usuários\nAutomação da conciliação bancária: fechamento mensal de 6 para 2 dias\nCerca de 15 histórias de usuário por ciclo, com menos de 5% de devolução"
+        },
+        {
+          "cargo": "Analista de sistemas júnior",
+          "empresa": "Translog Centro-Oeste (empresa fictícia)",
+          "local": "Anápolis, GO",
+          "inicio": "02/2020",
+          "fim": "05/2022",
+          "atual": false,
+          "descricao": "Sustentação do sistema de gestão de transportes, com cerca de 25 chamados por semana\nInvestigação de erros com consultas em SQL e correção de cadastros\nDocumentação de 120 regras de negócio do sistema legado"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Bacharelado em Sistemas de Informação",
+          "instituicao": "Universidade do Planalto Goiano (fictícia)",
+          "inicio": "2016",
+          "fim": "2019",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Análise de Negócios e Engenharia de Requisitos",
+          "instituicao": "Curso de extensão",
+          "ano": "2022",
+          "carga": "60h"
+        },
+        {
+          "nome": "Modelagem de Processos com BPMN",
+          "instituicao": "Curso livre on-line",
+          "ano": "2021",
+          "carga": "30h"
+        }
+      ],
+      "idiomas": [
+        {
+          "idioma": "Inglês",
+          "nivel": "Intermediário"
+        }
+      ],
+      "habilidades": [
+        "Levantamento de requisitos",
+        "Histórias de usuário",
+        "SQL",
+        "BPMN",
+        "Modelagem de dados",
+        "Integrações e APIs",
+        "Homologação",
+        "Scrum e Kanban",
+        "Sistema de gestão integrada"
+      ],
+      "adicionais": "Disponibilidade para trabalho híbrido ou remoto e para viagens em períodos de implantação"
+    }
+  }
+}

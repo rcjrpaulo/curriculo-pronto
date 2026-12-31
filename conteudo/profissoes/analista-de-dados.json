@@ -1,0 +1,189 @@
+{
+  "slug": "analista-de-dados",
+  "profissao": "Analista de Dados",
+  "sinonimos": ["analista de BI", "analista de inteligência de negócios", "data analyst", "analista de dados júnior", "analista de informações gerenciais"],
+  "area": "tecnologia-e-comunicacao",
+  "descricao": "Currículo de analista de dados com exemplo pronto, objetivos por nível, como apresentar SQL, painéis e análises com resultado e erros da triagem.",
+  "intro": "Analista de dados é contratado para responder a perguntas do negócio, e não para colecionar ferramentas. O currículo que passa na triagem mostra os dois lados: as ferramentas da vaga, como SQL, planilhas, uma ferramenta de painéis e, cada vez mais, Python, e as decisões que as suas análises ajudaram a tomar. O gestor quer saber para que área você trabalhou, que perguntas respondeu e o que mudou depois. Painel bonito sem uso não impressiona ninguém. Um portfólio com dois ou três projetos bem explicados ajuda muito quem está começando ou mudando de área, e deve estar no topo, com link que funcione.",
+  "recrutador": [
+    "SQL em primeiro lugar: consultas com junções, agregações e funções de janela, e em que banco de dados você trabalha.",
+    "Ferramenta de painéis, como Power BI, Tableau ou Looker Studio, com modelagem de dados e medidas, não só gráficos.",
+    "Planilhas avançadas e, conforme a vaga, Python ou R para tratamento, automação e análise estatística.",
+    "Área de negócio atendida: vendas, marketing, finanças, operações, produto, pessoas. O contexto pesa tanto quanto a técnica.",
+    "Efeito das análises: decisão tomada, receita, custo, tempo economizado, indicador que passou a ser acompanhado.",
+    "Cuidado com a qualidade e com o tratamento de dados pessoais, incluindo noções da Lei Geral de Proteção de Dados.",
+    "Comunicação: explicar o achado para quem não é técnico, em apresentação curta ou em texto."
+  ],
+  "objetivos": [
+    "Analista de dados pleno, com 4 anos de experiência em SQL, Power BI e Python, para atuar com indicadores comerciais e de marketing.",
+    "Analista de BI em empresa de varejo ou de logística, com prática em modelagem de dados, automação de relatórios e painéis para a diretoria.",
+    "Analista de dados júnior, em transição da área financeira, com 3 projetos publicados em portfólio e domínio de SQL e de planilhas avançadas.",
+    "Analista de dados de produto digital, com experiência em funil de conversão, testes A/B e análise de retenção de usuários.",
+    "Estágio em análise de dados para estudante do 5º semestre de Estatística, com conhecimento de SQL, Python e visualização."
+  ],
+  "resumos": [
+    "Analista de dados com 4 anos de experiência em empresa de comércio eletrônico. Trabalho com SQL em banco de dados na nuvem, Power BI e Python para atender as áreas comercial e de marketing. Construí o painel de vendas usado por 60 gestores, que substituiu 12 relatórios manuais, e a análise de recompra que orientou uma campanha com aumento de 9% na receita de clientes antigos. Automatizei rotinas que consumiam cerca de 30 horas por mês e documento as regras de cada indicador.",
+    "Trabalhei 5 anos como assistente financeiro e migrei para dados em 2026. No último emprego automatizei em planilhas e SQL o relatório de inadimplência, que passou de 2 dias para 20 minutos, e montei um painel de contas a receber usado pela gerência. Concluí formação de 360 horas em análise de dados e publiquei 3 projetos no portfólio, com dados públicos de saúde, de transporte e de preços. Conheço bem os indicadores financeiros e sei explicar número para quem decide."
+  ],
+  "habilidadesTecnicas": [
+    "SQL (junções, agregações, funções de janela)",
+    "Power BI (modelagem e DAX)",
+    "Tableau ou Looker Studio",
+    "Planilhas avançadas",
+    "Python (pandas) para tratamento de dados",
+    "Limpeza e preparação de dados",
+    "Estatística descritiva e inferência básica",
+    "Testes A/B",
+    "Modelagem dimensional",
+    "Automação de relatórios",
+    "Definição e documentação de indicadores",
+    "Análise de funil e de retenção",
+    "Bancos de dados na nuvem",
+    "Apresentação de resultados"
+  ],
+  "habilidadesComportamentais": [
+    "Curiosidade para ir além do pedido",
+    "Ceticismo com o próprio número",
+    "Clareza para explicar a não técnicos",
+    "Entendimento do negócio",
+    "Organização e documentação",
+    "Senso de prioridade",
+    "Honestidade sobre limites dos dados"
+  ],
+  "verbos": [
+    "Analisei",
+    "Construí",
+    "Automatizei",
+    "Modelei",
+    "Identifiquei",
+    "Medi",
+    "Consolidei",
+    "Reduzi",
+    "Apresentei",
+    "Documentei",
+    "Investiguei",
+    "Padronizei"
+  ],
+  "realizacoes": [
+    "Construí o painel de vendas usado por 60 gestores, substituindo 12 relatórios manuais e liberando cerca de 30 horas por mês da equipe.",
+    "Identifiquei, em análise de recompra, o grupo de clientes que orientou uma campanha com aumento de 9% na receita de clientes antigos.",
+    "Reduzi o tempo de atualização do relatório de inadimplência de 2 dias para 20 minutos com consultas em SQL e automação.",
+    "Analisei 4 testes A/B da página de pagamento; a versão adotada elevou a conversão de 2,1% para 2,6%.",
+    "Padronizei a definição de 25 indicadores comerciais em um dicionário de dados, acabando com números divergentes entre áreas.",
+    "Encontrei uma falha de cadastro que duplicava 3% dos pedidos nos relatórios e corrigi a origem com a equipe de sistemas.",
+    "Publiquei 3 projetos de análise com dados públicos, com código, explicação do método e conclusões."
+  ],
+  "erros": [
+    "Listar quinze ferramentas com estrelas ou barras de nível. Diga o que fez com cada uma das três ou quatro que domina.",
+    "Descrever a função como \"criação de dashboards\" sem dizer quem usava e que decisão saía dali.",
+    "Mandar link de portfólio com projeto copiado de curso, sem pergunta própria nem conclusão.",
+    "Omitir SQL ou deixá-lo no meio da lista. É o primeiro filtro de quase toda vaga da área.",
+    "Chamar de \"ciência de dados\" o que é análise e relatório. O entrevistador vai cobrar modelos que você não fez.",
+    "Esconder a carreira anterior. Quem veio de finanças, vendas ou operações entende o negócio, e isso é vantagem."
+  ],
+  "perguntas": [
+    {
+      "p": "Preciso de faculdade específica para ser analista de dados?",
+      "r": "Os anúncios pedem graduações variadas, como Estatística, Sistemas de Informação, Engenharia, Economia e Administração, e muitas empresas aceitam outras formações quando há prática comprovada. O que quase sempre se cobra é SQL, uma ferramenta de painéis e raciocínio analítico, verificados em teste. Informe a sua formação e deixe o portfólio falar pela prática."
+    },
+    {
+      "p": "O que colocar no portfólio de analista de dados?",
+      "r": "Dois ou três projetos com começo, meio e fim: uma pergunta clara, de onde vieram os dados, como você tratou, o que encontrou e o que recomendaria. Use dados públicos ou fictícios, nunca dados da empresa em que trabalha. Inclua as consultas em SQL, um painel publicado e um texto curto de conclusões. Projeto com pergunta própria vale mais do que exercício de curso."
+    },
+    {
+      "p": "Como citar a LGPD no currículo de analista de dados?",
+      "r": "Com fatos. A Lei Geral de Proteção de Dados regula o tratamento de dados pessoais, e empresas valorizam quem trabalha com esse cuidado. Em vez de escrever só a sigla, conte o que você fez: retirou identificadores de uma base antes de analisar, restringiu o acesso a um painel, documentou a origem dos dados. Um curso sobre o tema pode entrar na lista de cursos."
+    },
+    {
+      "p": "Como fazer a transição de outra área para dados?",
+      "r": "Comece pelo que você já fez com dados no emprego atual: relatórios automatizados, indicadores criados, análises que mudaram uma decisão. Descreva isso com as ferramentas usadas. Junte a formação na área e o portfólio. No objetivo, diga que busca vaga júnior e cite o setor que você conhece, porque é nele que a sua experiência anterior vira diferencial."
+    }
+  ],
+  "relacionadas": ["desenvolvedor", "analista-de-sistemas", "analista-de-suporte", "assistente-financeiro", "administrador"],
+  "fontes": [
+    {
+      "titulo": "Lei nº 13.709/2018, Lei Geral de Proteção de Dados Pessoais (LGPD)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "consultadoEm": "2026-12-30"
+    }
+  ],
+  "exemplo": {
+    "modelo": "moderno",
+    "cor": "#4b3f8f",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Juliana Tanaka Rezende",
+        "cargo": "Analista de Dados | SQL, Power BI e Python",
+        "telefone": "(11) 90000-0000",
+        "email": "juliana.rezende@exemplo.com",
+        "cidade": "São Paulo, SP (Vila Mariana)",
+        "linkedin": "linkedin.com/in/juliana-rezende-exemplo",
+        "site": "portfolio.exemplo.com/julianarezende",
+        "idade": ""
+      },
+      "objetivo": "Analista de dados pleno para indicadores comerciais e de marketing, com SQL, Power BI e Python. Vaga híbrida em São Paulo ou remota.",
+      "resumo": "Analista de dados com 4 anos de experiência em comércio eletrônico. SQL em banco de dados na nuvem, Power BI e Python para as áreas comercial e de marketing. Painel de vendas usado por 60 gestores e análises que orientaram campanhas e mudanças na página de pagamento.",
+      "experiencias": [
+        {
+          "cargo": "Analista de dados pleno",
+          "empresa": "Loja Aurora Comércio Digital (empresa fictícia)",
+          "local": "São Paulo, SP",
+          "inicio": "04/2023",
+          "fim": "",
+          "atual": true,
+          "descricao": "Painel de vendas para 60 gestores, substituindo 12 relatórios manuais\nAnálise de recompra que orientou campanha com 9% de aumento na receita de clientes antigos\nAnálise de 4 testes A/B da página de pagamento: conversão de 2,1% para 2,6%\nDicionário de dados com 25 indicadores comerciais padronizados"
+        },
+        {
+          "cargo": "Analista de dados júnior",
+          "empresa": "Entrega Certa Logística (empresa fictícia)",
+          "local": "Barueri, SP",
+          "inicio": "02/2021",
+          "fim": "03/2023",
+          "atual": false,
+          "descricao": "Relatórios de prazo de entrega e de ocorrências em SQL e planilhas\nAutomação de rotinas que consumiam cerca de 30 horas por mês\nCorreção de falha de cadastro que duplicava 3% dos pedidos nos relatórios"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Bacharelado em Estatística",
+          "instituicao": "Universidade Metropolitana Paulista (fictícia)",
+          "inicio": "2017",
+          "fim": "2020",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Python para Análise de Dados",
+          "instituicao": "Curso livre on-line",
+          "ano": "2022",
+          "carga": "60h"
+        },
+        {
+          "nome": "Proteção de Dados Pessoais na Prática",
+          "instituicao": "Curso on-line gratuito",
+          "ano": "2024",
+          "carga": "20h"
+        }
+      ],
+      "idiomas": [
+        {
+          "idioma": "Inglês",
+          "nivel": "Avançado"
+        }
+      ],
+      "habilidades": [
+        "SQL",
+        "Power BI",
+        "Python (pandas)",
+        "Planilhas avançadas",
+        "Testes A/B",
+        "Modelagem de dados",
+        "Automação de relatórios",
+        "Documentação de indicadores"
+      ],
+      "adicionais": "Portfólio com 3 projetos em portfolio.exemplo.com/julianarezende\nDisponibilidade para trabalho híbrido ou remoto"
+    }
+  }
+}
