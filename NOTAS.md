@@ -11,7 +11,7 @@ Decisões tomadas, fontes consultadas e o que ficou pendente ou incerto. Data de
 - **CSP restritiva por `<meta>`** em todas as páginas, sem script nem estilo embutidos. A configuração do site vai em atributos `data-` do `<html>`; cores do currículo são aplicadas por JavaScript (CSSOM), não por `style=""`.
 - **Consentimento opt-in** (só existe com AdSense ou GA4 configurados): Consent Mode v2 com tudo negado, caixas separadas e desmarcadas, recusar com o mesmo destaque de aceitar, link permanente no rodapé. **Anúncios sempre não personalizados**, porque o público inclui adolescentes (jovem aprendiz); isso está dito na política.
 - **Dados do navegador com prefixo `curriculo-pronto:`** e tratados como entrada não confiável (ver "GitHub Pages" abaixo).
-- **Verificador por regras fixas**, sem nota e sem IA. As regras estão em `src/js/verificador.js`.
+- **Verificador por regras fixas**, sem nota e sem IA. As regras estão em `src/js/verificador-*.js`, reunidas por `verificador.js`.
 - **Carta e mensagem por modelos com campos**, sem IA.
 - **Conteúdo de profissões em JSON validado**, para outros agentes ampliarem sem tocar no código (formato no README).
 - **O e2e não roda no workflow do GitHub**: depende do Chrome e das fontes da máquina (a medição "cabe em uma página" muda com a fonte). Roda localmente antes do push.

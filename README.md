@@ -1,5 +1,7 @@
 # Currículo Pronto
 
+[![Publicação](https://github.com/rcjrpaulo/curriculo-pronto/actions/workflows/deploy.yml/badge.svg)](https://github.com/rcjrpaulo/curriculo-pronto/actions/workflows/deploy.yml)
+
 **Acesse o site: [rcjrpaulo.github.io/curriculo-pronto](https://rcjrpaulo.github.io/curriculo-pronto/)**
 
 Gerador de currículo brasileiro, gratuito de verdade: a pessoa preenche, escolhe um dos 6 modelos e baixa em PDF ou Word sem cadastro e sem pagar. Tudo roda no navegador. O currículo, a foto e os rascunhos ficam só no aparelho de quem usa (localStorage); o site não tem servidor, banco de dados nem login.
@@ -18,12 +20,24 @@ Toque em um print para abrir a página no site.
 | :---: | :---: | :---: |
 | <a href="https://rcjrpaulo.github.io/curriculo-pronto/criar-curriculo/"><img src="docs/prints/editor.png" alt="Editor com exemplo aberto (dados fictícios)" height="360"></a> | <a href="https://rcjrpaulo.github.io/curriculo-pronto/modelos-de-curriculo/"><img src="docs/prints/modelos.png" alt="Os 6 modelos" height="360"></a> | <a href="https://rcjrpaulo.github.io/curriculo-pronto/curriculo-de-cabeleireiro/"><img src="docs/prints/profissao.png" alt="Currículo por profissão" height="360"></a> |
 
+## Por dentro
+
+JavaScript puro com módulos ES, sem framework e sem dependência de execução. Um script em Node gera todas as páginas.
+
+- **Seus dados ficam com você:** nenhum dado digitado sai do aparelho, e um teste no navegador falha se alguma requisição sair do site.
+- **PDF e Word sem biblioteca:** o PDF sai da impressão do navegador, com texto selecionável; o `.docx` é montado e compactado por código próprio.
+- **Um só formato:** editor, páginas de exemplo e validador usam o mesmo modelo de currículo e o mesmo verificador. Exemplo que o editor criticaria não é publicado.
+- **Entrada não confiável:** o que vem do `localStorage`, de arquivo importado ou da URL é validado e escapado antes de aparecer na tela.
+- **Testes em três níveis:** `node:test`, telas em `jsdom` e Chrome de verdade, com cobertura mínima de 99% exigida para publicar.
+
+As decisões e a divisão do código estão em [docs/agents/architecture.md](docs/agents/architecture.md).
+
 ## Como rodar
 
-Precisa de Node 22.12 ou mais novo. Para as capturas de tela e o teste de ponta a ponta, precisa também do Google Chrome instalado (não baixamos navegador).
+Precisa de Node 22.22.1 ou mais novo. Para as capturas de tela e o teste de ponta a ponta, precisa também do Google Chrome instalado (não baixamos navegador).
 
 ```bash
-npm ci            # instala as dependências de desenvolvimento (testes e cobertura)
+npm ci            # instala as dependências de desenvolvimento e liga os hooks do Git
 npm run build     # valida o conteúdo e gera dist/
 npm run servir    # serve dist/ em http://localhost:8103/curriculo-pronto/ (PORTA=xxxx muda a porta)
 ```
@@ -49,16 +63,27 @@ site.config.json        configuração do site (ver abaixo)
 conteudo/               todo o texto do site (JSON e Markdown)
 src/js, src/css         código do navegador, sem framework e sem biblioteca de terceiros
 src/estatico            ícones e imagem de compartilhamento
-scripts/build.mjs       gerador do site; scripts/lib/ tem o layout, as páginas e a CSP
+scripts/build.mjs       gerador do site; scripts/lib/ tem o layout, a validação e a CSP;
+                        scripts/lib/paginas/ tem uma família de páginas por arquivo
 testes/                 testes com node --test
-.github/                workflow de publicação e Dependabot
+docs/agents/            arquitetura, testes e conteúdo, para quem vai mexer no código
+.github/                verificação de pull request, publicação e Dependabot
 ```
+
+## Desenvolvimento
+
+```bash
+npm run lint           # ESLint; "npm run lint:fix" corrige o que der
+npm run format         # Prettier; "npm run format:check" só confere
+```
+
+As mensagens de commit seguem o Conventional Commits. As regras do projeto, para pessoas e para agentes de código, estão no [AGENTS.md](AGENTS.md). Para o `git blame` pular a formatação automática: `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
 
 ## Como publicar (GitHub Pages)
 
 1. Crie o repositório `curriculo-pronto` na conta e envie a branch `main`.
 2. No repositório: Settings > Pages > Build and deployment > Source: **GitHub Actions**.
-3. A cada push na `main` (ou em "Run workflow"), o workflow `.github/workflows/deploy.yml` instala com `npm ci`, roda `npm audit`, valida o conteúdo, roda os testes, gera o site, roda o `npm run check` e publica.
+3. A cada push na `main` (ou em "Run workflow"), o workflow `.github/workflows/deploy.yml` instala com `npm ci`, roda `npm audit` e o lint, valida o conteúdo, roda os testes, gera o site, roda o `npm run check` e publica.
 
 O site sai em `https://<usuario>.github.io/curriculo-pronto/`. Se o usuário ou o nome do repositório forem outros, ajuste `baseUrl` e `basePath` em `site.config.json`.
 
@@ -181,13 +206,13 @@ Guias e situações precisam de pelo menos 450 palavras e 3 subtítulos `##`. O 
 
 ### Modelos de currículo
 
-Os 6 modelos são definidos em três lugares: a lista `MODELOS` em `src/js/modelo.js`, a montagem em `src/js/render.js` e o visual em `src/css/curriculo.css`. O texto de cada um nas páginas está em `conteudo/modelos.json`. Regras que mantêm o PDF legível por sistemas de triagem: o texto fica na ordem de leitura no HTML, sem `position`, `transform` ou texto em imagem, e o espaçamento entre letras dos títulos não passa de 0,08em (acima disso o leitor de PDF separa as letras).
+Os 6 modelos são definidos em três lugares: a lista `MODELOS` em `src/js/modelo.js`, a montagem em `src/js/render.js` (blocos em `render-partes.js`) e o visual em `src/css/curriculo.css`. O texto de cada um nas páginas está em `conteudo/modelos.json`. Regras que mantêm o PDF legível por sistemas de triagem: o texto fica na ordem de leitura no HTML, sem `position`, `transform` ou texto em imagem, e o espaçamento entre letras dos títulos não passa de 0,08em (acima disso o leitor de PDF separa as letras).
 
 ## Segurança e privacidade
 
 - **Sem backend**: nenhum dado digitado sai do aparelho. Com a configuração padrão, o site não faz nenhuma requisição a terceiros (o `npm run e2e` falha se fizer).
 - **CSP restritiva** em todas as páginas, por `<meta>`: `default-src 'self'`, sem script nem estilo embutidos, `object-src 'none'`. Os domínios do Google só entram quando `adsenseClient` ou `ga4Id` estão preenchidos. Regra para quem for mexer no código: nada de `<script>` ou `style=""` no HTML, nada de `onclick=""`; JavaScript só em arquivo.
-- **Dados não confiáveis**: o que vem do localStorage, de arquivo `.json` importado ou de parâmetro de URL é validado (tipo, tamanho, lista de valores permitidos) antes de usar, e todo texto passa pelo escapador único `esc()` de `src/js/render.js` antes de virar HTML.
+- **Dados não confiáveis**: o que vem do localStorage, de arquivo `.json` importado ou de parâmetro de URL é validado (tipo, tamanho, lista de valores permitidos) antes de usar, e todo texto passa pelo escapador único `esc()` de `src/js/render-partes.js` antes de virar HTML.
 - **Origem compartilhada no GitHub Pages**: em `usuario.github.io/<repo>`, todos os sites da mesma conta dividem o mesmo localStorage. Por isso todas as chaves usam o prefixo `curriculo-pronto:`, o "apagar" remove só essas chaves e o site não registra service worker. Domínio próprio elimina essa limitação.
 - **Consentimento**: com anúncios ou estatísticas ligados, nada do Google carrega antes do aceite (Consent Mode v2, tudo negado por padrão); a escolha pode ser mudada no link "Preferências de privacidade" do rodapé.
 - **Para relatar um problema de segurança**: use o e-mail de contato do site (com `emailContato` preenchido, ele também aparece em `/.well-known/security.txt`).
@@ -195,7 +220,7 @@ Os 6 modelos são definidos em três lugares: a lista `MODELOS` em `src/js/model
 ## Manutenção
 
 - **Leis e regras citadas**: as páginas com base legal trazem a lista de fontes e a data da consulta (30/12/2026). Revise ao menos uma vez por ano e sempre que houver mudança. Pendência conhecida: o Estatuto do Aprendiz (PL 6.461/2019) aguardava sanção nessa data; quando virar lei, atualize `conteudo/situacoes/curriculo-para-jovem-aprendiz.md` e `conteudo/profissoes/jovem-aprendiz.json`. Detalhes em NOTAS.md.
-- **Datas**: ao revisar um texto, atualize `atualizadoEm`. As datas do sitemap vêm daí.
+- **Datas**: ao revisar um texto, atualize `atualizadoEm`, que aparece na página. O sitemap usa a data do build.
 - **Dependências**: o Dependabot abre atualizações semanais das dependências de testes e das actions. `npm audit` roda no workflow e barra vulnerabilidade alta ou crítica.
 - **Antes de publicar qualquer mudança**: `npm test && npm run build && npm run check && npm run e2e`.
 - **Novas profissões**: siga "Conteúdo: como ampliar". O site aguenta centenas de arquivos sem mudança no código.
