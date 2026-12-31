@@ -126,7 +126,7 @@
           "inicio": "02/2021",
           "fim": "04/2023",
           "atual": false,
-          "descricao": "Campanhas de matrícula de 8 unidades, com verba de R$ 25 mil por mês\nRéguas de e-mail para uma base de 40 mil contatos\nRelatório mensal de leads e matrículas por unidade"
+          "descricao": "Campanhas de matrícula de 8 unidades, com verba de R$ 25 mil por mês\nRéguas de e-mail para uma base de 40 mil contatos"
         }
       ],
       "formacao": [
@@ -140,12 +140,6 @@
         }
       ],
       "cursos": [
-        {
-          "nome": "Certificação em Anúncios de Busca",
-          "instituicao": "Plataforma de anúncios (on-line)",
-          "ano": "2026",
-          "carga": ""
-        },
         {
           "nome": "Análise de Dados para Marketing",
           "instituicao": "Curso livre on-line",
