@@ -11,9 +11,9 @@ import { fileURLToPath } from 'node:url';
 import { MODELOS } from '../src/js/modelo.js';
 import { carregarConteudo, validarTudo } from './lib/conteudo.mjs';
 import { criarSite } from './lib/layout.mjs';
-import { paginaEditor } from './lib/pagina-editor.mjs';
-import { criarPaginasFerramentas } from './lib/paginas-ferramentas.mjs';
-import { criarPaginasInstitucionais } from './lib/paginas-institucionais.mjs';
+import { paginaEditor } from './lib/paginas/editor.mjs';
+import { criarPaginasFerramentas } from './lib/paginas/ferramentas.mjs';
+import { criarPaginasInstitucionais } from './lib/paginas/institucionais.mjs';
 import { criarPaginas } from './lib/paginas.mjs';
 import { arquivoHeaders, arquivoSecurityTxt, validarConfig } from './lib/seguranca.mjs';
 

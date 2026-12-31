@@ -1,8 +1,8 @@
 // Páginas das ferramentas de texto: gerador de carta de apresentação e de mensagem para enviar o currículo.
 // A lógica está em src/js/carta.js (funções puras) e src/js/ferramentas.js (tela).
 
-import { SITUACOES_CARTA, TIPOS_MENSAGEM } from '../../src/js/carta.js';
-import { escaparHtml as e } from './markdown.mjs';
+import { SITUACOES_CARTA, TIPOS_MENSAGEM } from '../../../src/js/carta.js';
+import { escaparHtml as e } from '../markdown.mjs';
 
 function campo({
   id,
@@ -31,36 +31,33 @@ function selecao(id, rotulo, opcoes) {
     .join('')}</select></div>`;
 }
 
-export function criarPaginasFerramentas(site, paginasBase) {
-  const { url } = site;
-  const { pagina, md, textoDaPagina } = paginasBase;
-
-  function moldura({ slug, caminho, ferramenta, formulario, resultado }) {
-    const t = textoDaPagina(slug);
-    const corpo = md(t.corpo);
-    const jsonld = [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'WebApplication',
-        name: t.meta.titulo,
-        url: site.abs(caminho),
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Qualquer navegador atual',
-        inLanguage: 'pt-BR',
-        isAccessibleForFree: true,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
-      },
-    ];
-    if (t.meta.perguntas?.length) jsonld.push(site.jsonldFaq(t.meta.perguntas));
-    return pagina({
-      caminho,
-      titulo: t.meta.tituloSeo || t.meta.titulo,
-      descricao: t.meta.descricao,
-      trilha: [[caminho, t.meta.tituloCurto]],
-      css: ['/assets/css/editor.css', '/assets/css/ferramentas.css'],
-      modulos: ['/assets/js/ferramentas.js'],
-      jsonld,
-      conteudo: `
+function moldura(ctx, { slug, caminho, ferramenta, formulario, resultado }) {
+  const { site, pagina, md, textoDaPagina } = ctx;
+  const t = textoDaPagina(slug);
+  const corpo = md(t.corpo);
+  const jsonld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: t.meta.titulo,
+      url: site.abs(caminho),
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Qualquer navegador atual',
+      inLanguage: 'pt-BR',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+    },
+  ];
+  if (t.meta.perguntas?.length) jsonld.push(site.jsonldFaq(t.meta.perguntas));
+  return pagina({
+    caminho,
+    titulo: t.meta.tituloSeo || t.meta.titulo,
+    descricao: t.meta.descricao,
+    trilha: [[caminho, t.meta.tituloCurto]],
+    css: ['/assets/css/editor.css', '/assets/css/ferramentas.css'],
+    modulos: ['/assets/js/ferramentas.js'],
+    jsonld,
+    conteudo: `
 <div class="contem">
   <header class="cab-pagina"><h1>${e(t.meta.titulo)}</h1><p class="lide">${e(t.meta.resumo)}</p></header>
   <section class="ferramenta" data-ferramenta="${ferramenta}" aria-label="${e(t.meta.tituloCurto)}">
@@ -77,11 +74,10 @@ export function criarPaginasFerramentas(site, paginasBase) {
   <div class="texto mt-g">${corpo.html}${site.faqHtml(t.meta.perguntas)}${site.afiliados()}</div>
   ${site.chamadaEditor('Ainda não tem o currículo?', 'Monte agora, grátis e sem cadastro, e baixe em PDF.')}
 </div>`,
-    });
-  }
+  });
+}
 
-  function carta() {
-    const formulario = `
+const FORMULARIO_CARTA = `
 <fieldset class="grupo"><legend>A vaga</legend><div class="campos">
   ${campo({ id: 'vaga', rotulo: 'Vaga ou cargo', exemplo: 'Auxiliar administrativo' })}
   ${campo({ id: 'empresa', rotulo: 'Empresa', exemplo: 'Mercado Bom Dia', opcional: true, auto: 'organization' })}
@@ -106,7 +102,8 @@ export function criarPaginasFerramentas(site, paginasBase) {
     { id: 'direto', nome: 'Direto (Olá... Agradeço a atenção)' },
   ])}
 </div></fieldset>`;
-    const resultado = `
+
+const RESULTADO_CARTA = `
 <h2 id="resultado-titulo">Sua carta</h2>
 <label class="so-leitor" for="saida-corpo">Texto da carta (você pode editar)</label>
 <textarea id="saida-corpo" class="saida" rows="18" aria-describedby="saida-dica"></textarea>
@@ -117,17 +114,18 @@ export function criarPaginasFerramentas(site, paginasBase) {
   <button type="button" class="btn btn--claro" data-imprimir>Imprimir ou salvar em PDF</button>
   <button type="button" class="link link--perigo" data-limpar>Limpar campos</button>
 </div>`;
-    return moldura({
-      slug: 'gerador-de-carta-de-apresentacao',
-      caminho: '/gerador-de-carta-de-apresentacao/',
-      ferramenta: 'carta',
-      formulario,
-      resultado,
-    });
-  }
 
-  function email() {
-    const formulario = `
+function carta(ctx) {
+  return moldura(ctx, {
+    slug: 'gerador-de-carta-de-apresentacao',
+    caminho: '/gerador-de-carta-de-apresentacao/',
+    ferramenta: 'carta',
+    formulario: FORMULARIO_CARTA,
+    resultado: RESULTADO_CARTA,
+  });
+}
+
+const FORMULARIO_EMAIL = `
 <fieldset class="grupo"><legend>O envio</legend><div class="campos">
   ${selecao('canal', 'Por onde você vai enviar', [
     { id: 'email', nome: 'E-mail' },
@@ -147,7 +145,8 @@ export function criarPaginasFerramentas(site, paginasBase) {
   ${campo({ id: 'telefone', rotulo: 'Seu telefone', exemplo: '(31) 91234-5678', opcional: true, tipo: 'tel', auto: 'tel-national', modo: 'tel' })}
   ${campo({ id: 'paraQuem', rotulo: 'E-mail ou WhatsApp de quem vai receber', exemplo: 'vagas@empresa.com.br', opcional: true, dica: 'Só para os botões "Abrir no e-mail" e "Abrir no WhatsApp". Não é guardado.' })}
 </div></fieldset>`;
-    const resultado = `
+
+const RESULTADO_EMAIL = `
 <h2 id="resultado-titulo">Sua mensagem</h2>
 <div data-bloco-assunto>
   <label for="saida-assunto">Assunto do e-mail</label>
@@ -162,15 +161,18 @@ export function criarPaginasFerramentas(site, paginasBase) {
   <a class="btn btn--claro" data-abrir-whatsapp href="#" rel="noopener noreferrer external" target="_blank">Abrir no WhatsApp</a>
   <button type="button" class="link link--perigo" data-limpar>Limpar campos</button>
 </div>`;
-    return moldura({
-      slug: 'gerador-de-email-para-enviar-curriculo',
-      caminho: '/gerador-de-email-para-enviar-curriculo/',
-      ferramenta: 'mensagem',
-      formulario,
-      resultado,
-    });
-  }
 
-  void url;
-  return { carta, email };
+function email(ctx) {
+  return moldura(ctx, {
+    slug: 'gerador-de-email-para-enviar-curriculo',
+    caminho: '/gerador-de-email-para-enviar-curriculo/',
+    ferramenta: 'mensagem',
+    formulario: FORMULARIO_EMAIL,
+    resultado: RESULTADO_EMAIL,
+  });
+}
+
+export function criarPaginasFerramentas(site, paginasBase) {
+  const ctx = { site, ...paginasBase };
+  return { carta: () => carta(ctx), email: () => email(ctx) };
 }

@@ -1,12 +1,10 @@
 // HTML da página do editor (/criar-curriculo/). A lógica fica em src/js/editor.js.
 
-import { LOGO_SVG } from './layout.mjs';
+import { LOGO_SVG } from '../moldura.mjs';
 
-export function paginaEditor(site) {
-  const { url } = site;
-  const conteudo = `
-<div class="app-topo">
-  <a class="marca" href="${url('/')}" aria-label="${site.nome}: página inicial">${LOGO_SVG}<span>Currículo <b>Pronto</b></span></a>
+function topo(site) {
+  return `<div class="app-topo">
+  <a class="marca" href="${site.url('/')}" aria-label="${site.nome}: página inicial">${LOGO_SVG}<span>Currículo <b>Pronto</b></span></a>
   <button type="button" class="app-doc" data-acao="abrir-curriculos" aria-haspopup="dialog">
     <span class="app-doc__rotulo">Currículo aberto</span>
     <span class="app-doc__nome"><span id="doc-titulo">Meu currículo</span> <span aria-hidden="true">▾</span></span>
@@ -21,14 +19,15 @@ export function paginaEditor(site) {
   <button type="button" role="tab" id="aba-form" data-aba-botao="form" aria-selected="true" aria-controls="painel-form">Preencher</button>
   <button type="button" role="tab" id="aba-previa" data-aba-botao="previa" aria-selected="false" aria-controls="painel-previa" tabindex="-1">Ver currículo</button>
   <button type="button" role="tab" id="aba-verificar" data-aba-botao="verificar" aria-selected="false" aria-controls="painel-verificar" tabindex="-1">Verificar <span class="contador" data-contador-avisos hidden></span></button>
-</div>
+</div>`;
+}
 
-<div class="app-corpo" id="app-corpo" data-aba="form">
-  <div class="app-esquerda">
+function painelEsquerdo(site) {
+  return `<div class="app-esquerda">
     <section class="painel painel--form" id="painel-form" role="tabpanel" aria-labelledby="aba-form">
       <noscript><p class="nota">O editor precisa de JavaScript para funcionar. Ative o JavaScript do navegador e recarregue a página.</p></noscript>
       <form id="form" autocomplete="on" novalidate></form>
-      <p class="privacidade-curta">Seus dados ficam guardados só neste navegador. Nada é enviado para servidor. <a href="${url('/privacidade/')}">Como funciona</a></p>
+      <p class="privacidade-curta">Seus dados ficam guardados só neste navegador. Nada é enviado para servidor. <a href="${site.url('/privacidade/')}">Como funciona</a></p>
     </section>
 
     <section class="painel painel--verificar" id="painel-verificar" role="tabpanel" aria-labelledby="aba-verificar">
@@ -41,9 +40,10 @@ export function paginaEditor(site) {
         <p>Não existe nota nem inteligência artificial: o verificador não sabe se o conteúdo é bom para a vaga, só aponta problemas de forma que costumam atrapalhar.</p>
       </details>
     </section>
-  </div>
+  </div>`;
+}
 
-  <section class="painel painel--previa" id="painel-previa" role="tabpanel" aria-labelledby="aba-previa">
+const PAINEL_PREVIA = `<section class="painel painel--previa" id="painel-previa" role="tabpanel" aria-labelledby="aba-previa">
     <div class="aparencia">
       <div class="aparencia__grupo">
         <span class="aparencia__rotulo" id="rot-modelo">Modelo</span>
@@ -83,10 +83,9 @@ export function paginaEditor(site) {
         <p>O arquivo Word (.docx) usa sempre um layout simples, de uma coluna e sem foto, que é o formato mais seguro quando o site de vagas pede Word.</p>
       </details>
     </div>
-  </section>
-</div>
+  </section>`;
 
-<div class="app-aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+const DIALOGOS = `<div class="app-aviso" id="aviso" role="status" aria-live="polite" hidden></div>
 
 <dialog class="dialogo" id="dlg-curriculos" aria-labelledby="dlg-curriculos-titulo">
   <div class="dialogo__cab"><h2 id="dlg-curriculos-titulo">Meus currículos</h2><button type="button" class="icone" data-acao="fechar-dialogo" aria-label="Fechar">✕</button></div>
@@ -130,7 +129,19 @@ export function paginaEditor(site) {
   </div>
 </dialog>
 
-<div id="impressao" aria-hidden="true"></div>
+<div id="impressao" aria-hidden="true"></div>`;
+
+export function paginaEditor(site) {
+  const conteudo = `
+${topo(site)}
+
+<div class="app-corpo" id="app-corpo" data-aba="form">
+  ${painelEsquerdo(site)}
+
+  ${PAINEL_PREVIA}
+</div>
+
+${DIALOGOS}
 `;
 
   return site.pagina({

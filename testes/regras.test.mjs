@@ -9,7 +9,7 @@ import { JSDOM } from 'jsdom';
 import { carregarConteudo, validarArtigo, validarTudo } from '../scripts/lib/conteudo.mjs';
 import { criarSite } from '../scripts/lib/layout.mjs';
 import { markdownParaHtml } from '../scripts/lib/markdown.mjs';
-import { criarPaginasInstitucionais } from '../scripts/lib/paginas-institucionais.mjs';
+import { criarPaginasInstitucionais } from '../scripts/lib/paginas/institucionais.mjs';
 import { criarPaginas } from '../scripts/lib/paginas.mjs';
 import { arquivoSecurityTxt, validarConfig } from '../scripts/lib/seguranca.mjs';
 import { validarConjuntoDeProfissoes, validarExemplo, validarProfissao } from '../scripts/lib/validacao.mjs';

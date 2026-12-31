@@ -5,8 +5,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { carregarConteudo } from '../scripts/lib/conteudo.mjs';
 import { criarSite } from '../scripts/lib/layout.mjs';
-import { paginaEditor } from '../scripts/lib/pagina-editor.mjs';
-import { criarPaginasFerramentas } from '../scripts/lib/paginas-ferramentas.mjs';
+import { paginaEditor } from '../scripts/lib/paginas/editor.mjs';
+import { criarPaginasFerramentas } from '../scripts/lib/paginas/ferramentas.mjs';
 import { criarPaginas } from '../scripts/lib/paginas.mjs';
 import { raiz } from './_apoio.mjs';
 
