@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {
   CORES,
   IDS_MODELOS,
-  LIMITE_FOTO,
   corValida,
   curriculoEstaVazio,
   curriculoVazio,
@@ -127,7 +126,7 @@ test('fotoValida só aceita data URL de JPEG, PNG ou WebP em base64, até o limi
     '',
     null,
     42,
-    `data:image/jpeg;base64,${'A'.repeat(LIMITE_FOTO)}`,
+    `data:image/jpeg;base64,${'A'.repeat(700_000)}`,
   ]) {
     assert.equal(fotoValida(ruim), false, String(ruim).slice(0, 40));
   }

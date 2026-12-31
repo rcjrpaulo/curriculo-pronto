@@ -91,3 +91,69 @@ test('importa também um arquivo de exemplo do site ({ modelo, cor, curriculo })
   assert.equal(d.modelo, 'moderno');
   assert.equal(d.curriculo.pessoal.nome, 'Ana');
 });
+
+test('currículo guardado por uma visita antiga abre inteiro, na mesma chave e no mesmo formato', () => {
+  // Escrito à mão de propósito: se a chave ou um campo mudar no código, quem já usa o site perde o currículo.
+  const guardado = {
+    versao: 1,
+    ativo: 'cantigo001',
+    ordem: ['cantigo001'],
+    docs: {
+      cantigo001: {
+        id: 'cantigo001',
+        titulo: 'Vaga de caixa',
+        modelo: 'moderno',
+        cor: '#1f6f54',
+        foto: 'data:image/png;base64,AAAA',
+        criadoEm: '2026-01-02T10:00:00.000Z',
+        atualizadoEm: '2026-01-03T10:00:00.000Z',
+        curriculo: {
+          pessoal: {
+            nome: 'Ana Lima',
+            cargo: 'Caixa',
+            telefone: '(11) 90000-0000',
+            email: 'ana@exemplo.com',
+            cidade: 'Santos/SP',
+            linkedin: 'linkedin.com/in/ana-exemplo',
+            site: 'exemplo.com',
+            idade: '30 anos',
+          },
+          objetivo: 'Caixa',
+          resumo: 'Resumo',
+          experiencias: [
+            {
+              cargo: 'Caixa',
+              empresa: 'Mercado',
+              local: 'Santos',
+              inicio: '01/2020',
+              fim: '',
+              atual: true,
+              descricao: 'Atendi',
+            },
+          ],
+          formacao: [
+            {
+              curso: 'Médio',
+              instituicao: 'Escola',
+              inicio: '2010',
+              fim: '2012',
+              situacao: 'Trancado',
+              detalhe: 'Noite',
+            },
+          ],
+          cursos: [{ nome: 'Excel', instituicao: 'Curso', ano: '2022', carga: '20h' }],
+          idiomas: [{ idioma: 'Inglês', nivel: 'Fluente' }],
+          habilidades: ['Caixa'],
+          adicionais: 'CNH B',
+        },
+      },
+    },
+  };
+  const armazem = armazemFalso({ 'curriculo-pronto:curriculos:v1': JSON.stringify(guardado) });
+  const a = criarArmazenamento(armazem);
+  const { estado, novo } = a.carregar();
+  assert.equal(novo, false);
+  assert.equal(a.salvar(estado), true);
+  assert.deepEqual([...armazem._dados.keys()], ['curriculo-pronto:curriculos:v1']);
+  assert.deepEqual(JSON.parse(armazem.getItem('curriculo-pronto:curriculos:v1')), guardado);
+});

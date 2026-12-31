@@ -199,3 +199,27 @@ test('currículo vazio aponta o essencial e não quebra', () => {
   const lista = ids(novoDocumento());
   for (const id of ['nome-faltando', 'telefone-faltando', 'email-faltando']) assert.ok(lista.includes(id), id);
 });
+
+test('limites do verificador: o último valor aceito não avisa, o seguinte avisa', () => {
+  const experiencia = (inicio, fim) => ({ cargo: 'Caixa', empresa: 'Mercado', inicio, fim, descricao: 'Atendi 30' });
+  const nomes = n => Array.from({ length: n }, (_, i) => `Item ${i + 1}`);
+  const casos = [
+    ['resumo-curto', c => (c.resumo = 'a'.repeat(80)), c => (c.resumo = 'a'.repeat(79))],
+    ['resumo-longo', c => (c.resumo = 'a'.repeat(700)), c => (c.resumo = 'a'.repeat(701))],
+    ['habilidades-demais', c => (c.habilidades = nomes(14)), c => (c.habilidades = nomes(15))],
+    [
+      'cursos-demais',
+      c => (c.cursos = nomes(8).map(nome => ({ nome, instituicao: '', ano: '2020', carga: '' }))),
+      c => (c.cursos = nomes(9).map(nome => ({ nome, instituicao: '', ano: '2020', carga: '' }))),
+    ],
+    [
+      'intervalo',
+      c => (c.experiencias = [experiencia('12/2021', '06/2022'), experiencia('01/2020', '12/2020')]),
+      c => (c.experiencias = [experiencia('01/2022', '06/2022'), experiencia('01/2020', '12/2020')]),
+    ],
+  ];
+  for (const [id, aceito, excedido] of casos) {
+    assert.ok(!ids(com(aceito)).includes(id), `${id}: dentro do limite`);
+    assert.ok(ids(com(excedido)).includes(id), `${id}: fora do limite`);
+  }
+});
