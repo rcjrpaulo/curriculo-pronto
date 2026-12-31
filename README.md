@@ -1,10 +1,22 @@
 # Currículo Pronto
 
+**Acesse o site: [rcjrpaulo.github.io/curriculo-pronto](https://rcjrpaulo.github.io/curriculo-pronto/)**
+
 Gerador de currículo brasileiro, gratuito de verdade: a pessoa preenche, escolhe um dos 6 modelos e baixa em PDF ou Word sem cadastro e sem pagar. Tudo roda no navegador. O currículo, a foto e os rascunhos ficam só no aparelho de quem usa (localStorage); o site não tem servidor, banco de dados nem login.
 
 Além do editor, o site traz conteúdo de apoio: 100 páginas "Currículo de <profissão>" com exemplo completo, 10 páginas por situação (primeiro emprego, jovem aprendiz, PCD etc.), 11 guias, páginas de objetivos, resumos e habilidades, um gerador de carta de apresentação e um gerador de mensagem para enviar o currículo por e-mail ou WhatsApp.
 
 É um site 100% estático, gerado por `npm run build` na pasta `dist/`.
+
+## Exemplos
+
+Toque em um print para abrir a página no site.
+
+[![Página inicial](docs/prints/inicio.png)](https://rcjrpaulo.github.io/curriculo-pronto/)
+
+| [Editor com exemplo aberto (dados fictícios)](https://rcjrpaulo.github.io/curriculo-pronto/criar-curriculo/) | [Os 6 modelos](https://rcjrpaulo.github.io/curriculo-pronto/modelos-de-curriculo/) | [Currículo por profissão](https://rcjrpaulo.github.io/curriculo-pronto/curriculo-de-cabeleireiro/) |
+| :---: | :---: | :---: |
+| <a href="https://rcjrpaulo.github.io/curriculo-pronto/criar-curriculo/"><img src="docs/prints/editor.png" alt="Editor com exemplo aberto (dados fictícios)" height="360"></a> | <a href="https://rcjrpaulo.github.io/curriculo-pronto/modelos-de-curriculo/"><img src="docs/prints/modelos.png" alt="Os 6 modelos" height="360"></a> | <a href="https://rcjrpaulo.github.io/curriculo-pronto/curriculo-de-cabeleireiro/"><img src="docs/prints/profissao.png" alt="Currículo por profissão" height="360"></a> |
 
 ## Como rodar
 
