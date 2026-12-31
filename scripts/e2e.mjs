@@ -689,6 +689,7 @@ try {
       d.click();
       // Texto passado ao setTimeout é avaliado como código: sem 'unsafe-eval', a CSP barra.
       try {
+        // eslint-disable-next-line no-implied-eval -- é justamente o que a CSP precisa barrar neste teste
         setTimeout('window.__avaliou = 1', 0);
       } catch {
         /* esperado */

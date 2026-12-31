@@ -9,7 +9,8 @@ import {
   slugificar,
 } from '../scripts/lib/markdown.mjs';
 import { carregarConteudo, validarTudo } from '../scripts/lib/conteudo.mjs';
-import { validarConjuntoDeProfissoes, validarExemplo, validarProfissao } from '../scripts/lib/validacao.mjs';
+import { validarConjuntoDeProfissoes, validarProfissao } from '../scripts/lib/validacao.mjs';
+import { validarExemplo } from '../scripts/lib/validacao-exemplo.mjs';
 import { verificar } from '../src/js/verificador.js';
 import { IDS_MODELOS, novoDocumento } from '../src/js/modelo.js';
 import { lerJson, raiz } from './_apoio.mjs';

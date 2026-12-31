@@ -5,9 +5,10 @@
 //   - cada página tem título, descrição, canonical, <html lang>, CSP e nenhum script ou estilo em linha;
 //   - títulos e descrições não se repetem; o sitemap lista páginas que existem.
 //   npm run check
-import { readFile, readdir, stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { arquivosDe } from './lib/arquivos.mjs';
 
 const raiz = process.env.CP_RAIZ
   ? path.resolve(process.env.CP_RAIZ)
@@ -16,16 +17,6 @@ const dist = path.join(raiz, 'dist');
 const cfg = JSON.parse(await readFile(path.join(raiz, 'site.config.json'), 'utf8'));
 const base = String(cfg.basePath || '').replace(/\/$/, '');
 const origem = String(cfg.baseUrl || '').replace(/\/$/, '');
-
-async function arquivosDe(dir) {
-  const saida = [];
-  for (const item of await readdir(dir, { withFileTypes: true })) {
-    const caminho = path.join(dir, item.name);
-    if (item.isDirectory()) saida.push(...(await arquivosDe(caminho)));
-    else saida.push(caminho);
-  }
-  return saida;
-}
 
 const existe = async p => Boolean(await stat(p).catch(() => null));
 const erros = [];
@@ -56,29 +47,10 @@ async function resolver(urlInterna) {
   return (await existe(alvo)) ? alvo : null;
 }
 
-for (const arquivo of paginas) {
-  const html = textoDe.get(arquivo);
-  const rel = `/${path.relative(dist, arquivo)}`;
-  const eh404 = rel === '/404.html';
-
-  // ----- requisitos de cada página -----
+function conferirRequisitos({ html, rel, titulo, descricao }) {
   if (!/<html lang="pt-BR"/.test(html)) erros.push(`${rel}: falta <html lang="pt-BR">`);
-  const titulo = /<title>([^<]*)<\/title>/.exec(html)?.[1] || '';
-  const descricao = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] || '';
   if (!titulo) erros.push(`${rel}: sem <title>`);
   if (!descricao) erros.push(`${rel}: sem meta description`);
-  if (!eh404) {
-    if (titulos.has(titulo)) erros.push(`${rel}: título repetido (igual a ${titulos.get(titulo)})`);
-    titulos.set(titulo, rel);
-    if (descricoes.has(descricao)) erros.push(`${rel}: descrição repetida (igual a ${descricoes.get(descricao)})`);
-    descricoes.set(descricao, rel);
-    const canonica = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1] || '';
-    const esperada = `${origem}${rel.replace(/index\.html$/, '')}`;
-    if (canonica !== esperada) erros.push(`${rel}: canonical "${canonica}" diferente de "${esperada}"`);
-    if (titulo.length > 90) erros.push(`${rel}: título com ${titulo.length} caracteres (máx. 90)`);
-    if (descricao.length < 70 || descricao.length > 170)
-      erros.push(`${rel}: descrição com ${descricao.length} caracteres (70 a 170)`);
-  }
   for (const marca of [
     'property="og:title"',
     'property="og:image"',
@@ -90,8 +62,23 @@ for (const arquivo of paginas) {
   }
   if (!/<h1[\s>]/.test(html)) erros.push(`${rel}: sem <h1>`);
   if ((html.match(/<h1[\s>]/g) || []).length > 1) erros.push(`${rel}: mais de um <h1>`);
+}
 
-  // ----- segurança -----
+/** O que precisa ser único no site, ou bater com o endereço da página (a 404 fica de fora). */
+function conferirBuscadores({ html, rel, titulo, descricao }) {
+  if (titulos.has(titulo)) erros.push(`${rel}: título repetido (igual a ${titulos.get(titulo)})`);
+  titulos.set(titulo, rel);
+  if (descricoes.has(descricao)) erros.push(`${rel}: descrição repetida (igual a ${descricoes.get(descricao)})`);
+  descricoes.set(descricao, rel);
+  const canonica = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1] || '';
+  const esperada = `${origem}${rel.replace(/index\.html$/, '')}`;
+  if (canonica !== esperada) erros.push(`${rel}: canonical "${canonica}" diferente de "${esperada}"`);
+  if (titulo.length > 90) erros.push(`${rel}: título com ${titulo.length} caracteres (máx. 90)`);
+  if (descricao.length < 70 || descricao.length > 170)
+    erros.push(`${rel}: descrição com ${descricao.length} caracteres (70 a 170)`);
+}
+
+function conferirSeguranca({ html, rel }) {
   if (!/<meta http-equiv="Content-Security-Policy" content="[^"]*default-src &#39;self&#39;/.test(html))
     erros.push(`${rel}: sem Content-Security-Policy`);
   if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">'))
@@ -111,63 +98,89 @@ for (const arquivo of paginas) {
     if (/rel="canonical"/.test(m[0])) continue;
     erros.push(`${rel}: recurso carregado de outro site: ${m[0].slice(0, 100)}`);
   }
+}
 
-  // ----- links e recursos internos -----
-  const alvos = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
-  for (const alvo of alvos) {
-    if (/^(https?:|mailto:|tel:|data:)/.test(alvo)) continue;
-    totalLinks++;
-    if (alvo === '#') continue;
-    if (alvo.startsWith('#')) {
-      if (!idsPorArquivo.get(arquivo).has(alvo.slice(1))) erros.push(`${rel}: âncora ${alvo} não existe na página`);
-      continue;
-    }
-    if (!alvo.startsWith('/')) {
-      erros.push(`${rel}: endereço relativo "${alvo}" (use caminho com basePath)`);
-      continue;
-    }
-    const destino = await resolver(alvo);
-    if (destino === 'sem-barra') erros.push(`${rel}: link para pasta sem barra no fim: ${alvo}`);
-    else if (!destino) erros.push(`${rel}: link quebrado ou fora do basePath: ${alvo}`);
-    else if (alvo.includes('#') && destino.endsWith('.html')) {
-      const ancora = alvo.split('#')[1];
-      if (ancora && !idsPorArquivo.get(destino)?.has(ancora))
-        erros.push(`${rel}: âncora #${ancora} não existe em ${alvo.split('#')[0]}`);
-    }
+async function conferirAlvo({ arquivo, rel }, alvo) {
+  if (/^(https?:|mailto:|tel:|data:)/.test(alvo)) return;
+  totalLinks++;
+  if (alvo === '#') return;
+  if (alvo.startsWith('#')) {
+    if (!idsPorArquivo.get(arquivo).has(alvo.slice(1))) erros.push(`${rel}: âncora ${alvo} não existe na página`);
+    return;
+  }
+  if (!alvo.startsWith('/')) {
+    erros.push(`${rel}: endereço relativo "${alvo}" (use caminho com basePath)`);
+    return;
+  }
+  const destino = await resolver(alvo);
+  if (destino === 'sem-barra') erros.push(`${rel}: link para pasta sem barra no fim: ${alvo}`);
+  else if (!destino) erros.push(`${rel}: link quebrado ou fora do basePath: ${alvo}`);
+  else if (alvo.includes('#') && destino.endsWith('.html')) {
+    const ancora = alvo.split('#')[1];
+    if (ancora && !idsPorArquivo.get(destino)?.has(ancora))
+      erros.push(`${rel}: âncora #${ancora} não existe em ${alvo.split('#')[0]}`);
   }
 }
 
-// ----- sitemap -----
-const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
-const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-for (const loc of locs) {
-  if (!loc.startsWith(`${origem}/`)) {
-    erros.push(`sitemap: ${loc} fora do baseUrl`);
-    continue;
-  }
-  const destino = path.join(dist, loc.slice(origem.length), 'index.html');
-  if (!(await existe(destino))) erros.push(`sitemap: ${loc} não existe em dist/`);
-}
-if (locs.length !== paginas.length - 1)
-  erros.push(`sitemap: ${locs.length} endereços para ${paginas.length - 1} páginas (sem contar a 404)`);
-for (const obrigatorio of [
-  'robots.txt',
-  'manifest.webmanifest',
-  'favicon.svg',
-  'og.png',
-  '404.html',
-  '_headers',
-  '.nojekyll',
-]) {
-  if (!(await existe(path.join(dist, obrigatorio)))) erros.push(`falta ${obrigatorio} em dist/`);
+async function conferirPagina(arquivo) {
+  const html = textoDe.get(arquivo);
+  const rel = `/${path.relative(dist, arquivo)}`;
+  const pagina = {
+    arquivo,
+    html,
+    rel,
+    titulo: /<title>([^<]*)<\/title>/.exec(html)?.[1] || '',
+    descricao: /<meta name="description" content="([^"]*)"/.exec(html)?.[1] || '',
+  };
+  conferirRequisitos(pagina);
+  if (rel !== '/404.html') conferirBuscadores(pagina);
+  conferirSeguranca(pagina);
+  for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) await conferirAlvo(pagina, m[1].replace(/&amp;/g, '&'));
 }
 
-// ----- CSS e JS: nada de endereço externo -----
-for (const arquivo of (await arquivosDe(path.join(dist, 'assets'))).filter(f => /\.css$/.test(f))) {
-  const css = await readFile(arquivo, 'utf8');
-  if (/url\(\s*["']?(https?:)?\/\//.test(css) || /@import/.test(css))
-    erros.push(`/${path.relative(dist, arquivo)}: carrega recurso de outro site`);
+async function conferirSitemap() {
+  const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  for (const loc of locs) {
+    if (!loc.startsWith(`${origem}/`)) {
+      erros.push(`sitemap: ${loc} fora do baseUrl`);
+      continue;
+    }
+    const destino = path.join(dist, loc.slice(origem.length), 'index.html');
+    if (!(await existe(destino))) erros.push(`sitemap: ${loc} não existe em dist/`);
+  }
+  if (locs.length !== paginas.length - 1)
+    erros.push(`sitemap: ${locs.length} endereços para ${paginas.length - 1} páginas (sem contar a 404)`);
+  return locs.length;
 }
+
+async function conferirArquivosObrigatorios() {
+  for (const obrigatorio of [
+    'robots.txt',
+    'manifest.webmanifest',
+    'favicon.svg',
+    'og.png',
+    '404.html',
+    '_headers',
+    '.nojekyll',
+  ]) {
+    if (!(await existe(path.join(dist, obrigatorio)))) erros.push(`falta ${obrigatorio} em dist/`);
+  }
+}
+
+/** CSS: nada de endereço externo. */
+async function conferirCss() {
+  for (const arquivo of (await arquivosDe(path.join(dist, 'assets'))).filter(f => /\.css$/.test(f))) {
+    const css = await readFile(arquivo, 'utf8');
+    if (/url\(\s*["']?(https?:)?\/\//.test(css) || /@import/.test(css))
+      erros.push(`/${path.relative(dist, arquivo)}: carrega recurso de outro site`);
+  }
+}
+
+for (const arquivo of paginas) await conferirPagina(arquivo);
+const enderecosNoSitemap = await conferirSitemap();
+await conferirArquivosObrigatorios();
+await conferirCss();
 
 if (erros.length) {
   for (const erro of erros.slice(0, 80)) console.error(`✗ ${erro}`);
@@ -176,5 +189,5 @@ if (erros.length) {
   process.exit(1);
 }
 console.log(
-  `OK: ${paginas.length} páginas HTML, ${totalLinks} links e recursos internos conferidos, ${totalExternos} links externos com rel seguro, ${locs.length} endereços no sitemap, 0 problemas.`
+  `OK: ${paginas.length} páginas HTML, ${totalLinks} links e recursos internos conferidos, ${totalExternos} links externos com rel seguro, ${enderecosNoSitemap} endereços no sitemap, 0 problemas.`
 );

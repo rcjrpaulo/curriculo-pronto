@@ -49,150 +49,136 @@ export function separarCabecalho(fonte) {
   try {
     meta = JSON.parse(m[1]);
   } catch (e) {
-    throw new Error(`cabeçalho não é JSON válido: ${e.message}`);
+    throw new Error(`cabeçalho não é JSON válido: ${e.message}`, { cause: e });
   }
   return { meta, corpo: m[2] };
 }
 
+const vazia = linha => linha === undefined || linha.trim() === '';
+const RE_TITULO = /^(#{2,3})\s+(.*)$/;
+const RE_BLOCO = /^:::(exemplo|bom|ruim|nota)\s*(.*)$/;
+const RE_CITACAO = /^>\s?/;
+const RE_TABELA = /^\|/;
+const RE_MARCADOR = /^[-*]\s+/;
+const RE_NUMERO = /^\d+\.\s+/;
+const RE_INICIO_DE_BLOCO = /^(#{2,3}\s|:::|>\s?|\||[-*]\s+|\d+\.\s+)/;
+
+/** Tira do começo de `linhas` as que passam no teste e devolve. */
+function consumir(linhas, teste) {
+  const fim = linhas.findIndex(l => !teste(l));
+  return linhas.splice(0, fim === -1 ? linhas.length : fim);
+}
+
+function titulo(linhas, { fmt, titulos }) {
+  const m = RE_TITULO.exec(linhas.shift());
+  const nivel = m[1].length;
+  const texto = m[2].trim();
+  let id = slugificar(texto) || 'secao';
+  while (titulos.some(t => t.id === id)) id += '-2';
+  titulos.push({ nivel, texto, id });
+  return `<h${nivel} id="${id}">${fmt(texto)}</h${nivel}>`;
+}
+
+function blocoEspecial(linhas, { fmt }) {
+  const [, tipo, resto] = RE_BLOCO.exec(linhas.shift());
+  const rotulo = resto.trim();
+  const dentro = consumir(linhas, l => l.trim() !== ':::');
+  if (linhas.length === 0) throw new Error(`bloco :::${tipo} sem fechamento (:::)`);
+  linhas.shift();
+  const paragrafos = dentro
+    .join('\n')
+    .trim()
+    .split(/\n\s*\n/)
+    .map(par => `<p>${par.split('\n').map(fmt).join('<br>')}</p>`)
+    .join('');
+  if (tipo === 'exemplo') {
+    return (
+      `<figure class="exemplo"><figcaption>${rotulo ? fmt(rotulo) : 'Exemplo'}</figcaption><div class="exemplo__texto" data-copiavel>${paragrafos}</div>` +
+      `<button type="button" class="btn-copiar" data-copiar-anterior>Copiar</button></figure>`
+    );
+  }
+  if (tipo === 'nota') {
+    return `<aside class="nota">${rotulo ? `<strong>${fmt(rotulo)}</strong>` : ''}${paragrafos}</aside>`;
+  }
+  const padrao = tipo === 'bom' ? 'Melhor assim' : 'Evite';
+  return `<div class="compara compara--${tipo}"><span class="compara__rotulo">${fmt(rotulo || padrao)}</span>${paragrafos}</div>`;
+}
+
+function citacao(linhas, { fmt }) {
+  const dentro = consumir(linhas, l => RE_CITACAO.test(l)).map(l => l.replace(RE_CITACAO, ''));
+  return `<aside class="nota"><p>${dentro.map(fmt).join(' ')}</p></aside>`;
+}
+
+const celulas = linha =>
+  linha
+    .trim()
+    .replace(/^\||\|$/g, '')
+    .split('|')
+    .map(c => c.trim());
+
+function tabela(linhas, { fmt }) {
+  const [cabecalho, ...resto] = consumir(linhas, l => RE_TABELA.test(l));
+  const corpo = resto.filter(l => !/^\|[\s:|-]+\|?$/.test(l.trim()));
+  const linhaHtml = l =>
+    `<tr>${celulas(l)
+      .map(c => `<td>${fmt(c)}</td>`)
+      .join('')}</tr>`;
+  const titulosHtml = celulas(cabecalho).map(c => `<th scope="col">${fmt(c)}</th>`);
+  return (
+    `<div class="tabela-rolavel"><table><thead><tr>${titulosHtml.join('')}</tr></thead>` +
+    `<tbody>${corpo.map(linhaHtml).join('')}</tbody></table></div>`
+  );
+}
+
+function lista(linhas, { fmt }) {
+  const ordenada = RE_NUMERO.test(linhas[0]);
+  const re = ordenada ? RE_NUMERO : RE_MARCADOR;
+  const itens = [];
+  for (const l of consumir(linhas, x => re.test(x) || /^\s{2,}\S/.test(x))) {
+    if (re.test(l)) itens.push(l.replace(re, ''));
+    else itens[itens.length - 1] += ` ${l.trim()}`;
+  }
+  const tag = ordenada ? 'ol' : 'ul';
+  return `<${tag}>${itens.map(t => `<li>${fmt(t)}</li>`).join('')}</${tag}>`;
+}
+
+function paragrafo(linhas, { fmt }) {
+  const dentro = consumir(linhas, l => !vazia(l) && !RE_INICIO_DE_BLOCO.test(l));
+  // linha que começa com marcador desconhecido: trata como parágrafo para não travar
+  if (dentro.length === 0) dentro.push(linhas.shift());
+  return `<p>${fmt(dentro.map(l => l.trim()).join(' '))}</p>`;
+}
+
+// A primeira regra que reconhece a linha monta o bloco; o parágrafo aceita o que sobrar.
+const BLOCOS = [
+  [RE_TITULO, titulo],
+  [RE_BLOCO, blocoEspecial],
+  [RE_CITACAO, citacao],
+  [RE_TABELA, tabela],
+  [RE_MARCADOR, lista],
+  [RE_NUMERO, lista],
+  [/^/, paragrafo],
+];
+
 // Devolve { html, titulos: [{ nivel, texto, id }], links: [destinos escritos no texto] }
 export function markdownParaHtml(fonte, opcoes = {}) {
   const resolverLink = opcoes.resolverLink || (u => u);
-  const linhasFonte = String(fonte).replace(/\r\n/g, '\n').split('\n');
+  const linhas = String(fonte).replace(/\r\n/g, '\n').split('\n');
   const saida = [];
   const titulos = [];
   const links = [];
-  const idsUsados = new Set();
   const fmt = t => {
     for (const m of t.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) links.push(m[2]);
     return formatarLinha(t, resolverLink);
   };
 
-  let i = 0;
-  const vazia = l => l === undefined || l.trim() === '';
-
-  while (i < linhasFonte.length) {
-    const linha = linhasFonte[i];
-    if (vazia(linha)) {
-      i++;
+  while (linhas.length) {
+    if (vazia(linhas[0])) {
+      linhas.shift();
       continue;
     }
-
-    let m = /^(#{2,3})\s+(.*)$/.exec(linha);
-    if (m) {
-      const nivel = m[1].length;
-      const texto = m[2].trim();
-      let id = slugificar(texto) || 'secao';
-      while (idsUsados.has(id)) id += '-2';
-      idsUsados.add(id);
-      titulos.push({ nivel, texto, id });
-      saida.push(`<h${nivel} id="${id}">${fmt(texto)}</h${nivel}>`);
-      i++;
-      continue;
-    }
-
-    m = /^:::(exemplo|bom|ruim|nota)\s*(.*)$/.exec(linha);
-    if (m) {
-      const tipo = m[1];
-      const titulo = m[2].trim();
-      const dentro = [];
-      i++;
-      while (i < linhasFonte.length && linhasFonte[i].trim() !== ':::') {
-        dentro.push(linhasFonte[i]);
-        i++;
-      }
-      if (i >= linhasFonte.length) throw new Error(`bloco :::${tipo} sem fechamento (:::)`);
-      i++;
-      const cru = dentro.join('\n').trim();
-      const paragrafos = cru
-        .split(/\n\s*\n/)
-        .map(par => `<p>${par.split('\n').map(fmt).join('<br>')}</p>`)
-        .join('');
-      if (tipo === 'exemplo') {
-        saida.push(
-          `<figure class="exemplo"><figcaption>${titulo ? fmt(titulo) : 'Exemplo'}</figcaption><div class="exemplo__texto" data-copiavel>${paragrafos}</div>` +
-            `<button type="button" class="btn-copiar" data-copiar-anterior>Copiar</button></figure>`
-        );
-      } else if (tipo === 'nota') {
-        saida.push(`<aside class="nota">${titulo ? `<strong>${fmt(titulo)}</strong>` : ''}${paragrafos}</aside>`);
-      } else {
-        const rotulo = titulo || (tipo === 'bom' ? 'Melhor assim' : 'Evite');
-        saida.push(
-          `<div class="compara compara--${tipo}"><span class="compara__rotulo">${fmt(rotulo)}</span>${paragrafos}</div>`
-        );
-      }
-      continue;
-    }
-
-    if (/^>\s?/.test(linha)) {
-      const dentro = [];
-      while (i < linhasFonte.length && /^>\s?/.test(linhasFonte[i])) {
-        dentro.push(linhasFonte[i].replace(/^>\s?/, ''));
-        i++;
-      }
-      saida.push(`<aside class="nota"><p>${dentro.map(fmt).join(' ')}</p></aside>`);
-      continue;
-    }
-
-    if (/^\|/.test(linha)) {
-      const tabela = [];
-      while (i < linhasFonte.length && /^\|/.test(linhasFonte[i])) {
-        tabela.push(linhasFonte[i]);
-        i++;
-      }
-      const celulas = l =>
-        l
-          .trim()
-          .replace(/^\||\|$/g, '')
-          .split('|')
-          .map(c => c.trim());
-      const cabecalho = celulas(tabela[0]);
-      const corpo = tabela.slice(1).filter(l => !/^\|[\s:|-]+\|?$/.test(l.trim()));
-      saida.push(
-        '<div class="tabela-rolavel"><table><thead><tr>' +
-          cabecalho.map(c => `<th scope="col">${fmt(c)}</th>`).join('') +
-          '</tr></thead><tbody>' +
-          corpo
-            .map(
-              l =>
-                `<tr>${celulas(l)
-                  .map(c => `<td>${fmt(c)}</td>`)
-                  .join('')}</tr>`
-            )
-            .join('') +
-          '</tbody></table></div>'
-      );
-      continue;
-    }
-
-    if (/^[-*]\s+/.test(linha) || /^\d+\.\s+/.test(linha)) {
-      const ordenada = /^\d+\.\s+/.test(linha);
-      const re = ordenada ? /^\d+\.\s+/ : /^[-*]\s+/;
-      const itens = [];
-      while (i < linhasFonte.length && (re.test(linhasFonte[i]) || /^\s{2,}\S/.test(linhasFonte[i]))) {
-        if (re.test(linhasFonte[i])) itens.push(linhasFonte[i].replace(re, ''));
-        else itens[itens.length - 1] += ` ${linhasFonte[i].trim()}`;
-        i++;
-      }
-      const tag = ordenada ? 'ol' : 'ul';
-      saida.push(`<${tag}>${itens.map(t => `<li>${fmt(t)}</li>`).join('')}</${tag}>`);
-      continue;
-    }
-
-    const paragrafo = [];
-    while (
-      i < linhasFonte.length &&
-      !vazia(linhasFonte[i]) &&
-      !/^(#{2,3}\s|:::|>\s?|\||[-*]\s+|\d+\.\s+)/.test(linhasFonte[i])
-    ) {
-      paragrafo.push(linhasFonte[i].trim());
-      i++;
-    }
-    if (paragrafo.length === 0) {
-      // linha que começa com marcador desconhecido: trata como parágrafo para não travar
-      paragrafo.push(linha.trim());
-      i++;
-    }
-    saida.push(`<p>${fmt(paragrafo.join(' '))}</p>`);
+    const [, montar] = BLOCOS.find(([re]) => re.test(linhas[0]));
+    saida.push(montar(linhas, { fmt, titulos }));
   }
 
   return { html: saida.join('\n'), titulos, links };

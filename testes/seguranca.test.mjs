@@ -15,14 +15,9 @@ import {
 import { documentoXml } from '../src/js/docx.js';
 import { gerarCarta, gerarMensagem, linkMailto, linkWhatsApp } from '../src/js/carta.js';
 import { verificar } from '../src/js/verificador.js';
+import { validarConfig } from '../scripts/lib/config.mjs';
 import { formatarLinha, markdownParaHtml } from '../scripts/lib/markdown.mjs';
-import {
-  arquivoHeaders,
-  arquivoSecurityTxt,
-  diretivasCsp,
-  montarCsp,
-  validarConfig,
-} from '../scripts/lib/seguranca.mjs';
+import { arquivoHeaders, arquivoSecurityTxt, diretivasCsp, montarCsp } from '../scripts/lib/seguranca.mjs';
 import { PAYLOADS, armazemFalso, docVendedor, lerJson } from './_apoio.mjs';
 
 // Um currículo em que TODOS os campos de texto trazem o payload.
