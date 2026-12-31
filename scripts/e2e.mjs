@@ -503,7 +503,7 @@ try {
     console.log(`      ${resumo.join('  ')}`);
   });
 
-  await passo('os 40 exemplos de profissão cabem em 1 página A4 no modelo em que aparecem', async () => {
+  await passo('os exemplos de profissão cabem em 1 página A4 no modelo em que aparecem', async () => {
     const slugs = readdirSync(path.join(raiz, 'conteudo/profissoes')).filter((n) => n.endsWith('.json')).map((n) => n.replace(/\.json$/, ''));
     ok(slugs.length >= 40, `só ${slugs.length} profissões`);
     const estouros = [];

@@ -1040,7 +1040,7 @@ function renderExemplos() {
   const { tipo } = alvoExemplos;
   const prof = sugestoes.profissoes.find((p) => p.slug === profissaoEscolhida);
   if (!prof) {
-    lista.innerHTML = '<p class="dica">Escolha uma profissão acima para ver os exemplos. São 40 profissões.</p>';
+    lista.innerHTML = '<p class="dica">Escolha uma profissão acima para ver os exemplos.</p>';
     return;
   }
   if (tipo === 'curriculo') {

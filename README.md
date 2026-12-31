@@ -2,7 +2,7 @@
 
 Gerador de currículo brasileiro, gratuito de verdade: a pessoa preenche, escolhe um dos 6 modelos e baixa em PDF ou Word sem cadastro e sem pagar. Tudo roda no navegador. O currículo, a foto e os rascunhos ficam só no aparelho de quem usa (localStorage); o site não tem servidor, banco de dados nem login.
 
-Além do editor, o site traz conteúdo de apoio: 40 páginas "Currículo de <profissão>" com exemplo completo, 10 páginas por situação (primeiro emprego, jovem aprendiz, PCD etc.), 11 guias, páginas de objetivos, resumos e habilidades, um gerador de carta de apresentação e um gerador de mensagem para enviar o currículo por e-mail ou WhatsApp.
+Além do editor, o site traz conteúdo de apoio: 100 páginas "Currículo de <profissão>" com exemplo completo, 10 páginas por situação (primeiro emprego, jovem aprendiz, PCD etc.), 11 guias, páginas de objetivos, resumos e habilidades, um gerador de carta de apresentação e um gerador de mensagem para enviar o currículo por e-mail ou WhatsApp.
 
 É um site 100% estático, gerado por `npm run build` na pasta `dist/`.
 
