@@ -5,7 +5,7 @@ import { VERSAO_DADOS, gerarId, idValido, novoDocumento } from './modelo.js';
 
 export const CHAVE = 'curriculo-pronto:curriculos:v1';
 export const FORMATO_ARQUIVO = 'curriculo-pronto';
-const MAX_DOCUMENTOS = 30;
+export const MAX_DOCUMENTOS = 30;
 // Tamanho máximo do arquivo .json importado (30 currículos com foto cabem com folga).
 export const LIMITE_ARQUIVO = 8_000_000;
 // Prefixo único de tudo o que o site guarda. Em usuario.github.io/<repo>, vários sites dividem a
@@ -81,9 +81,16 @@ export function criarArmazenamento(storage) {
 
 // ----- Operações sobre o estado (puras: devolvem um estado novo) -----
 
+// Quantos currículos ainda cabem na lista.
+export function vagas(estado) {
+  return MAX_DOCUMENTOS - estado.ordem.length;
+}
+
+// Com a lista cheia devolve o mesmo estado: nunca apaga um currículo guardado para abrir espaço.
 export function adicionarDocumento(estado, parcial = {}) {
+  if (vagas(estado) <= 0) return estado;
   const doc = novoDocumento({ ...parcial, id: gerarId() });
-  const ordem = [doc.id, ...estado.ordem].slice(0, MAX_DOCUMENTOS);
+  const ordem = [doc.id, ...estado.ordem];
   const docs = Object.create(null);
   docs[doc.id] = doc;
   for (const id of ordem) if (estado.docs[id]) docs[id] = estado.docs[id];

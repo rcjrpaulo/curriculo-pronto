@@ -295,7 +295,10 @@ test('origem compartilhada: prefixo único nas chaves, sem clear() e sem service
   for (const nome of readdirSync(pasta).filter((n) => n.endsWith('.js'))) {
     const fonte = readFileSync(new URL(nome, pasta), 'utf8');
     assert.doesNotMatch(fonte, /(localStorage|sessionStorage|storage|armazem)\.clear\(/, `${nome}: nunca limpar o armazenamento inteiro`);
-    assert.doesNotMatch(fonte, /serviceWorker\s*\.\s*register|indexedDB|document\.cookie/, `${nome}: sem service worker, IndexedDB ou cookie próprios`);
+    assert.doesNotMatch(fonte, /serviceWorker\s*\.\s*register|indexedDB/, `${nome}: sem service worker nem IndexedDB`);
+    // cookie só pode ser apagado (os do Google, ao retirar a autorização), nunca criado
+    for (const m of fonte.matchAll(/document\.cookie\s*=[^;]*;[^\n]*/g)) assert.match(m[0], /=; Max-Age=0;/, `${nome}: cookie criado: ${m[0]}`);
+    if (nome !== 'site.js') assert.doesNotMatch(fonte, /document\.cookie/, `${nome}: só site.js apaga cookies`);
     // toda chave literal usada com getItem/setItem/removeItem leva o prefixo do site
     for (const m of fonte.matchAll(/(?:getItem|setItem|removeItem)\(\s*(['"`])([^'"`]*)\1/g)) {
       assert.ok(m[2].startsWith(PREFIXO), `${nome}: chave "${m[2]}" sem o prefixo ${PREFIXO}`);

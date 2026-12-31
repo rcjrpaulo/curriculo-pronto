@@ -265,3 +265,14 @@ test('clique que não veio de um elemento é ignorado', async (t) => {
   assert.equal(p.$('.pref'), null);
   assert.equal(configPadrao.adsenseClient, '');
 });
+
+test('retirar a autorização ou apagar os dados remove os cookies do Google, e só eles', async (t) => {
+  for (const passo of ['Recusar tudo', 'Apagar meus dados deste aparelho']) {
+    const p = await abrir(t, comTudo, { salvo: escolha(true, true) });
+    for (const c of ['_ga=1', '_ga_ABC=2', '__gads=3', 'de-outro-site=4']) p.document.cookie = `${c}; path=/`;
+    p.preferencias();
+    p.clicar(p.botao(passo));
+    assert.equal(p.document.cookie, 'de-outro-site=4', passo);
+    t.mock.timers.reset();
+  }
+});

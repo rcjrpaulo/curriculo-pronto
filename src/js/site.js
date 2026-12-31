@@ -152,6 +152,7 @@
     );
     if (!ok) return;
     apagarDadosLocais();
+    apagarCookiesDeTerceiros();
     if (saida) saida.textContent = 'Dados apagados deste aparelho.';
     // Páginas com editor ou gerador aberto guardam o estado na memória: recarrega para começar limpo.
     if (document.querySelector('#form, [data-ferramenta]')) window.location.reload();
@@ -235,6 +236,16 @@
     }
   }
 
+  // Apaga os cookies que os serviços do Google possam ter criado neste endereço.
+  function apagarCookiesDeTerceiros() {
+    document.cookie.split(';').forEach(function (par) {
+      var nome = par.split('=')[0].trim();
+      if (!/^(_ga|_gid|_gat|_gcl|__gads|__gpi|__eoi|FCNEC)/.test(nome)) return;
+      document.cookie = nome + '=; Max-Age=0; path=/';
+      document.cookie = nome + '=; Max-Age=0; path=/; domain=' + window.location.hostname;
+    });
+  }
+
   // Guarda a escolha. Se algo que estava ligado foi desligado, recarrega a página para que os
   // scripts de terceiros já carregados deixem de rodar.
   function decidir(escolha) {
@@ -244,6 +255,7 @@
     if (faixa) faixa.remove();
     var revogou = (antes.anuncios && !escolha.anuncios) || (antes.estatisticas && !escolha.estatisticas);
     if (revogou || (ligado.anuncios && !escolha.anuncios) || (ligado.estatisticas && !escolha.estatisticas)) {
+      apagarCookiesDeTerceiros();
       window.location.reload();
       return;
     }

@@ -59,11 +59,14 @@ test('adicionar, duplicar, ativar e remover', () => {
   assert.equal(estado.ordem.length, 1, 'ao apagar o último, nasce um currículo em branco');
 });
 
-test('limite de 30 currículos', () => {
+test('limite de 30 currículos: com a lista cheia, nenhum guardado é apagado', () => {
   let { estado } = criarArmazenamento(armazemFalso()).carregar();
+  const primeiro = estado.ativo;
   for (let i = 0; i < 40; i++) estado = adicionarDocumento(estado, {});
   assert.equal(estado.ordem.length, 30);
   assert.equal(Object.keys(estado.docs).length, 30);
+  assert.ok(estado.docs[primeiro], 'o mais antigo continua lá');
+  assert.equal(duplicarDocumento(estado, primeiro), estado);
 });
 
 test('exportar vários currículos e importar de volta', () => {

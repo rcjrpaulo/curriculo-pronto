@@ -9,8 +9,10 @@ import {
   criarArmazenamento,
   duplicarDocumento,
   LIMITE_ARQUIVO,
+  MAX_DOCUMENTOS,
   exportarArquivo,
   importarArquivo,
+  vagas,
   normalizarEstado,
   removerDocumento,
 } from './armazenamento.js';
@@ -129,6 +131,8 @@ document.addEventListener('visibilitychange', () => {
 // ---------------------------------------------------------------------------------------------
 // Avisos rápidos (com "Desfazer")
 // ---------------------------------------------------------------------------------------------
+
+const LISTA_CHEIA = `Você já tem ${MAX_DOCUMENTOS} currículos guardados, que é o limite. Apague um para abrir espaço.`;
 
 function avisar(mensagem, comDesfazer = false) {
   clearTimeout(temporizadorAviso);
@@ -582,6 +586,10 @@ document.addEventListener('click', (ev) => {
       el.dlgDocs.close();
       break;
     case 'doc-novo':
+      if (!vagas(estado)) {
+        avisar(LISTA_CHEIA);
+        break;
+      }
       estado = adicionarDocumento(estado, { titulo: `Currículo ${estado.ordem.length + 1}`, modelo: doc().modelo, cor: doc().cor });
       salvarAgora();
       secaoAberta = 'pessoal';
@@ -590,6 +598,10 @@ document.addEventListener('click', (ev) => {
       irParaAba('form');
       break;
     case 'doc-duplicar':
+      if (!vagas(estado)) {
+        avisar(LISTA_CHEIA);
+        break;
+      }
       estado = duplicarDocumento(estado, botao.dataset.id);
       salvarAgora();
       renderTudo();
@@ -981,13 +993,16 @@ $('#arquivo-importar').addEventListener('change', async (ev) => {
   if (!arquivo) return;
   try {
     if (arquivo.size > LIMITE_ARQUIVO) throw new Error('Este arquivo é grande demais para ser um currículo exportado pelo site.');
-    const docs = importarArquivo(await arquivo.text());
+    const lidos = importarArquivo(await arquivo.text());
+    if (!vagas(estado)) throw new Error(LISTA_CHEIA);
+    const docs = lidos.slice(0, vagas(estado));
     for (const d of docs.reverse()) estado = adicionarDocumento(estado, d);
     salvarAgora();
     secaoAberta = 'pessoal';
     renderTudo();
     renderCurriculos();
-    avisar(docs.length === 1 ? 'Currículo importado.' : `${docs.length} currículos importados.`);
+    if (docs.length < lidos.length) avisar(`Importei ${docs.length} de ${lidos.length} currículos: o limite é ${MAX_DOCUMENTOS}. Apague algum e importe de novo.`);
+    else avisar(docs.length === 1 ? 'Currículo importado.' : `${docs.length} currículos importados.`);
   } catch (e) {
     avisar(e.message);
   }
@@ -1103,6 +1118,13 @@ async function carregarExemplo(slug) {
     const exemplo = await resposta.json();
     const atualVazio = curriculoEstaVazio(doc().curriculo);
     const idAntigo = estado.ativo;
+    if (!vagas(estado)) {
+      if (!atualVazio) {
+        avisar(LISTA_CHEIA);
+        return false;
+      }
+      estado = removerDocumento(estado, idAntigo);
+    }
     estado = adicionarDocumento(estado, {
       modelo: exemplo.modelo,
       cor: exemplo.cor,

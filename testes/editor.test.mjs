@@ -735,3 +735,44 @@ test('currículo com foto guardada em PNG continua com ela ao reabrir', async (t
   assert.equal(p.$('#area-foto img').getAttribute('src'), PNG);
   assert.ok(p.$(`#folha img[src="${PNG}"]`));
 });
+
+/** N currículos preenchidos, com nomes "Pessoa 1", "Pessoa 2"… */
+const cheios = (n) => Array.from({ length: n }, (_, i) => ({ ...docVendedor(), id: undefined, titulo: `Pessoa ${i + 1}` }));
+
+test('lista cheia: criar, duplicar, importar e abrir exemplo avisam e não apagam nenhum currículo', async (t) => {
+  const p = await editor(t, { salvo: guardar(...cheios(30)) });
+  const antes = p.estado().ordem;
+  assert.equal(antes.length, 30);
+  p.acao('abrir-curriculos');
+  p.acao('doc-novo');
+  assert.match(p.aviso(), /já tem 30 currículos/);
+  p.acao('doc-duplicar', `[data-id="${antes[0]}"]`);
+  assert.match(p.aviso(), /Apague um/);
+  await p.escolherArquivo('#arquivo-importar', new File([exportarArquivo(novoDocumento(docVendedor()))], 'x.json'));
+  assert.match(p.aviso(), /já tem 30 currículos/);
+  p.$('#exemplos-lista').innerHTML = '<button data-acao="carregar-curriculo-exemplo" data-slug="vendedor"></button>';
+  p.acao('carregar-curriculo-exemplo');
+  await p.esperar();
+  assert.match(p.aviso(), /já tem 30 currículos/);
+  assert.deepEqual(p.estado().ordem, antes);
+});
+
+test('lista cheia com o currículo aberto em branco: o exemplo entra no lugar dele', async (t) => {
+  const p = await editor(t, { salvo: guardar({}, ...cheios(29)) });
+  const [branco, ...outros] = p.estado().ordem;
+  p.$('#exemplos-lista').innerHTML = '<button data-acao="carregar-curriculo-exemplo" data-slug="vendedor"></button>';
+  p.acao('carregar-curriculo-exemplo');
+  await p.esperar();
+  assert.match(p.atual().titulo, /^Exemplo: /);
+  assert.ok(!p.estado().ordem.includes(branco));
+  assert.deepEqual(p.estado().ordem.slice(1), outros);
+});
+
+test('importar mais do que cabe: entra o que cabe e o aviso diz quantos ficaram de fora', async (t) => {
+  const p = await editor(t, { salvo: guardar(...cheios(29)) });
+  const antes = p.estado().ordem;
+  await p.escolherArquivo('#arquivo-importar', new File([exportarArquivo(['A', 'B', 'C'].map((titulo) => novoDocumento({ ...docVendedor(), titulo })))], 'x.json'));
+  assert.match(p.aviso(), /Importei 1 de 3 currículos/);
+  assert.equal(p.atual().titulo, 'A');
+  assert.deepEqual(p.estado().ordem.slice(1), antes);
+});
