@@ -127,8 +127,9 @@
   // Apaga tudo o que o site guardou no navegador. Só mexe nas chaves do próprio site ("curriculo-pronto:").
   function apagarDadosLocais() {
     var apagadas = 0;
-    [window.localStorage, window.sessionStorage].forEach(function (armazem) {
+    ['localStorage', 'sessionStorage'].forEach(function (nome) {
       try {
+        var armazem = window[nome]; // com os cookies bloqueados, só este acesso já pode lançar erro
         var chaves = [];
         for (var i = 0; i < armazem.length; i++) {
           var k = armazem.key(i);

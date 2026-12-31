@@ -173,7 +173,6 @@ export function mascararTelefone(valor) {
   const resto = d.slice(2);
   if (resto.length <= 4) return `(${ddd}) ${resto}`;
   const corte = resto.length === 9 ? 5 : 4;
-  if (resto.length <= corte) return `(${ddd}) ${resto}`;
   return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`;
 }
 

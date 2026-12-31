@@ -9,7 +9,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const raiz = process.env.CP_RAIZ ? path.resolve(process.env.CP_RAIZ) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); // CP_RAIZ: só para os testes
 const dist = path.join(raiz, 'dist');
 const cfg = JSON.parse(await readFile(path.join(raiz, 'site.config.json'), 'utf8'));
 const base = String(cfg.basePath || '').replace(/\/$/, '');

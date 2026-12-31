@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { carregarConteudo, validarTudo } from './lib/conteudo.mjs';
 import { validarProfissao } from './lib/validacao.mjs';
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const raiz = process.env.CP_RAIZ ? path.resolve(process.env.CP_RAIZ) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); // CP_RAIZ: só para os testes
 const arquivos = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 
 async function principal() {

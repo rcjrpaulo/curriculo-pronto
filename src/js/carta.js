@@ -71,7 +71,7 @@ export function gerarCarta(campos, hoje = new Date()) {
   const vaga = limpo(c.vaga);
   const empresa = limpo(c.empresa);
   const tom = c.tom === 'direto' ? 'direto' : 'formal';
-  const situacao = ABERTURAS[c.situacao] !== undefined ? c.situacao : 'experiente';
+  const situacao = Object.hasOwn(ABERTURAS, c.situacao) ? c.situacao : 'experiente';
   const blocos = [];
 
   const cidade = limpo(c.cidade);
@@ -172,7 +172,7 @@ export function gerarMensagem(campos) {
     linhas.push(telefone && !whatsapp ? `Fico à disposição para uma conversa. Meu telefone e WhatsApp é ${telefone}.` : 'Fico à disposição para uma conversa.');
   }
   linhas.push('Agradeço a atenção.');
-  if (nome) linhas.push(whatsapp ? nome : [nome, whatsapp ? '' : telefone].filter(Boolean).join('\n'));
+  if (nome) linhas.push(whatsapp ? nome : [nome, telefone].filter(Boolean).join('\n'));
 
   return { assunto: whatsapp ? '' : assunto, corpo: linhas.join('\n\n') };
 }

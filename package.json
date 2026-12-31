@@ -10,7 +10,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "validar": "node scripts/validar.mjs",
-    "test": "node --test --test-concurrency=2 \"testes/*.test.mjs\"",
+    "test": "node --test --test-concurrency=3 \"testes/*.test.mjs\"",
+    "coverage": "c8 --check-coverage --lines 99 --statements 99 --functions 99 --branches 99 npm test",
     "check": "node scripts/check-links.mjs",
     "servir": "node scripts/servir.mjs",
     "e2e": "node scripts/e2e.mjs",
@@ -18,6 +19,8 @@
     "imagens": "node scripts/gerar-imagens.mjs"
   },
   "devDependencies": {
+    "c8": "12.0.0",
+    "jsdom": "31.3.0",
     "puppeteer-core": "^26.3.0"
   }
 }

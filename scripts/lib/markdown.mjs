@@ -152,7 +152,7 @@ export function markdownParaHtml(fonte, opcoes = {}) {
       const ordenada = /^\d+\.\s+/.test(linha);
       const re = ordenada ? /^\d+\.\s+/ : /^[-*]\s+/;
       const itens = [];
-      while (i < linhasFonte.length && (re.test(linhasFonte[i]) || (/^\s{2,}\S/.test(linhasFonte[i]) && itens.length))) {
+      while (i < linhasFonte.length && (re.test(linhasFonte[i]) || /^\s{2,}\S/.test(linhasFonte[i]))) {
         if (re.test(linhasFonte[i])) itens.push(linhasFonte[i].replace(re, ''));
         else itens[itens.length - 1] += ` ${linhasFonte[i].trim()}`;
         i++;

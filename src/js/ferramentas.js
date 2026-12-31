@@ -53,7 +53,6 @@ if (raiz) {
     }
     // O que vem do localStorage é entrada não confiável: só texto, com limite de tamanho.
     // Os valores vão para .value dos campos (nunca para HTML).
-    if (!dados || typeof dados !== 'object' || Array.isArray(dados)) dados = {};
     for (const c of campos) {
       const nome = c.dataset.campo;
       const v = Object.hasOwn(dados, nome) ? dados[nome] : '';

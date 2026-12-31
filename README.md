@@ -23,7 +23,7 @@ Toque em um print para abrir a página no site.
 Precisa de Node 22.12 ou mais novo. Para as capturas de tela e o teste de ponta a ponta, precisa também do Google Chrome instalado (não baixamos navegador).
 
 ```bash
-npm ci            # instala a única dependência (puppeteer-core, só para testes)
+npm ci            # instala as dependências de desenvolvimento (testes e cobertura)
 npm run build     # valida o conteúdo e gera dist/
 npm run servir    # serve dist/ em http://localhost:8103/curriculo-pronto/ (PORTA=xxxx muda a porta)
 ```
@@ -33,6 +33,7 @@ Outros comandos:
 | Comando | O que faz |
 | --- | --- |
 | `npm test` | Testes de unidade e de segurança (`node --test`). |
+| `npm run coverage` | Os mesmos testes, medindo a cobertura: falha abaixo de 99% de linhas, funções e ramos. |
 | `npm run validar` | Valida todo o conteúdo de `conteudo/` sem gerar o site. |
 | `npm run check` | Confere `dist/`: links internos e âncoras, recursos, basePath, título e descrição únicos, canonical, Open Graph, CSP em todas as páginas, nenhum script/estilo embutido, `rel` dos links externos, sitemap. |
 | `npm run e2e` | Sobe o próprio servidor e usa o site no Chrome: preenche um currículo no celular, troca de modelo, recarrega, gera PDF e Word, importa arquivo malicioso, mede se os exemplos cabem em uma página e **falha se alguma requisição sair da origem do site**. Rode depois de `npm run build`. |
@@ -195,7 +196,7 @@ Os 6 modelos são definidos em três lugares: a lista `MODELOS` em `src/js/model
 
 - **Leis e regras citadas**: as páginas com base legal trazem a lista de fontes e a data da consulta (30/12/2026). Revise ao menos uma vez por ano e sempre que houver mudança. Pendência conhecida: o Estatuto do Aprendiz (PL 6.461/2019) aguardava sanção nessa data; quando virar lei, atualize `conteudo/situacoes/curriculo-para-jovem-aprendiz.md` e `conteudo/profissoes/jovem-aprendiz.json`. Detalhes em NOTAS.md.
 - **Datas**: ao revisar um texto, atualize `atualizadoEm`. As datas do sitemap vêm daí.
-- **Dependências**: o Dependabot abre atualizações semanais da dependência de testes e das actions. `npm audit` roda no workflow e barra vulnerabilidade alta ou crítica.
+- **Dependências**: o Dependabot abre atualizações semanais das dependências de testes e das actions. `npm audit` roda no workflow e barra vulnerabilidade alta ou crítica.
 - **Antes de publicar qualquer mudança**: `npm test && npm run build && npm run check && npm run e2e`.
 - **Novas profissões**: siga "Conteúdo: como ampliar". O site aguenta centenas de arquivos sem mudança no código.
 

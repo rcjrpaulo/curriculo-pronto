@@ -44,7 +44,7 @@ export function criarServidor({ dist = distPadrao, base = basePadrao } = {}) {
         caminho = caminho.slice(base.length) || '/';
       }
       let arquivo = path.normalize(path.join(dist, caminho));
-      if (!arquivo.startsWith(dist)) return enviar(403, 'Proibido');
+      if (!`${arquivo}${path.sep}`.startsWith(`${dist}${path.sep}`)) return enviar(403, 'Proibido');
       let info = await stat(arquivo).catch(() => null);
       if (info && info.isDirectory()) {
         if (!caminho.endsWith('/')) {

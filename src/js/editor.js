@@ -23,7 +23,7 @@ const VERSAO = /^[a-f0-9]{1,16}$/.test(RAIZ.v || '') ? RAIZ.v : '';
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
 const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
 
-const armazenamento = criarArmazenamento(window.localStorage);
+const armazenamento = criarArmazenamento(armazemDoNavegador());
 const carregado = armazenamento.carregar();
 let estado = carregado.estado;
 let secaoAberta = 'pessoal';
@@ -60,6 +60,16 @@ const el = {
 
 function doc() {
   return estado.docs[estado.ativo];
+}
+
+// Com os cookies bloqueados, alguns navegadores negam até o acesso a window.localStorage (lançam erro).
+// Nesse caso o editor funciona igual, só não guarda: carregar e salvar tratam o null como falha.
+function armazemDoNavegador() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
 }
 
 function lerPreferencia(chave) {
@@ -161,7 +171,7 @@ function htmlCampo(campo, caminho, valor, item) {
   if (campo.tipo === 'textarea') {
     return (
       `<div class="${classe} campo--largo"><label for="${id}">${rotulo}</label>` +
-      `<textarea id="${id}" data-caminho="${caminho}" rows="${campo.linhas || 3}" placeholder="${esc(campo.exemplo || '')}"${descrito}>${esc(valor)}</textarea>${dica}` +
+      `<textarea id="${id}" data-caminho="${caminho}" rows="${campo.linhas}" placeholder="${esc(campo.exemplo || '')}"${descrito}>${esc(valor)}</textarea>${dica}` +
       (campo.exemplos ? `<button type="button" class="btn-exemplos" data-acao="exemplos" data-tipo="${campo.exemplos}" data-caminho-alvo="${caminho}">Ver frases prontas por profissão</button>` : '') +
       '</div>'
     );
@@ -613,7 +623,7 @@ document.addEventListener('click', (ev) => {
         'Apagar tudo',
         () => {
           armazenamento.apagarTudo();
-          estado = criarArmazenamento(window.localStorage).carregar().estado;
+          estado = armazenamento.carregar().estado;
           salvarAgora();
           secaoAberta = 'pessoal';
           renderTudo();

@@ -17,7 +17,8 @@ import { criarPaginasInstitucionais } from './lib/paginas-institucionais.mjs';
 import { criarPaginas } from './lib/paginas.mjs';
 import { arquivoHeaders, arquivoSecurityTxt, validarConfig } from './lib/seguranca.mjs';
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// CP_RAIZ existe para os testes rodarem o build sobre uma cópia do projeto com conteúdo quebrado.
+const raiz = process.env.CP_RAIZ ? path.resolve(process.env.CP_RAIZ) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // CP_CONFIG e CP_DIST existem para os testes gerarem uma variante do site (por exemplo, com anúncios
 // ligados) em outra pasta, sem tocar no site.config.json nem em dist/.
 const dist = process.env.CP_DIST ? path.resolve(process.env.CP_DIST) : path.join(raiz, 'dist');
