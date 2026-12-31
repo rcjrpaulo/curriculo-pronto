@@ -12,6 +12,12 @@
     "intro": "Em comércio e atendimento, o recrutador quer saber duas coisas logo de cara: com que tipo de cliente e de produto você já trabalhou e se bate meta. Um objetivo bom cita o segmento (varejo de moda, supermercado, telefonia, call center) e o seu ponto mais forte."
   },
   {
+    "slug": "beleza-e-estetica",
+    "nome": "Beleza e estética",
+    "nomeCurto": "beleza e estética",
+    "intro": "Em salão, barbearia e clínica de estética, o currículo precisa mostrar o que você sabe fazer na prática: os serviços e as técnicas que domina, os cursos que fez e há quanto tempo atende. Diga também se já trabalhou com agenda cheia e com clientes fixos."
+  },
+  {
     "slug": "logistica-e-producao",
     "nome": "Logística e produção",
     "nomeCurto": "logística e produção",
