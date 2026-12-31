@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { validarConfig } from '../scripts/lib/config.mjs';
 import { criarSite } from '../scripts/lib/layout.mjs';
 import { dependenciasDe } from '../scripts/lib/modulos.mjs';
 import { arquivosDe } from '../scripts/lib/arquivos.mjs';
@@ -57,4 +58,14 @@ test('o editor pré-carrega cada módulo que importa, no mesmo endereço do impo
 
 test('página de texto não pré-carrega módulo nenhum', () => {
   assert.ok(!paginasDe().objetivos().html.includes('modulepreload'));
+});
+
+test('sem e-mail de contato: só avisa com tudo desligado; ligar anúncios ou estatísticas, cada um sozinho, barra o build', () => {
+  const base = { nome: 'Site', baseUrl: 'https://exemplo.com', basePath: '', emailContato: '' };
+  const errosDe = extra => validarConfig({ ...base, ...extra }).erros.length;
+  assert.equal(errosDe({}), 0);
+  assert.equal(validarConfig(base).avisos.length, 1);
+  assert.equal(errosDe({ adsenseClient: 'ca-pub-0000000000000000' }), 1);
+  assert.equal(errosDe({ ga4Id: 'G-TESTE12345' }), 1);
+  assert.equal(errosDe({ ga4Id: 'G-TESTE12345', emailContato: 'contato@exemplo.com' }), 0);
 });

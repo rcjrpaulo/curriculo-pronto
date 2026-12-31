@@ -10,7 +10,7 @@ function x(s) {
   return (
     String(s ?? '')
       // caracteres de controle não são aceitos em XML 1.0: tirá-los é justamente o objetivo desta linha
-      // eslint-disable-next-line no-control-regex
+      // eslint-disable-next-line no-control-regex -- a regra existe para tirar esses caracteres
       .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')

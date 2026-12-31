@@ -59,7 +59,7 @@ export const NIVEIS_IDIOMA = ['Básico', 'Intermediário', 'Avançado', 'Fluente
 export const SITUACOES_FORMACAO = ['Concluído', 'Cursando', 'Incompleto', 'Trancado'];
 
 // Só aceita texto, corta no limite e tira caracteres de controle (menos quebra de linha e tabulação).
-// eslint-disable-next-line no-control-regex
+// eslint-disable-next-line no-control-regex -- a regra existe para tirar esses caracteres
 const CONTROLE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g;
 const texto = (v, max = 4000) => (typeof v === 'string' ? v.replace(CONTROLE, '').slice(0, max) : '');
 
