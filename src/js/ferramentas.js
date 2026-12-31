@@ -30,29 +30,34 @@ if (raiz) {
     }
   }
 
-  function restaurar() {
-    let dados = {};
+  /** Só um objeto simples serve: o que vem do localStorage é entrada não confiável. */
+  function lerRascunho() {
     try {
-      dados = JSON.parse(localStorage.getItem(chave) || '{}') || {};
+      const dados = JSON.parse(localStorage.getItem(chave) || '{}');
+      return dados && typeof dados === 'object' && !Array.isArray(dados) ? dados : {};
     } catch {
-      dados = {};
+      return {};
     }
-    if (!dados || typeof dados !== 'object' || Array.isArray(dados)) dados = {};
-    // Se a pessoa já fez um currículo neste navegador, aproveita nome e contato.
+  }
+
+  /** Se a pessoa já fez um currículo neste navegador, aproveita nome e contato. */
+  function completarComCurriculo(dados) {
     try {
       const estado = JSON.parse(localStorage.getItem(CHAVE) || 'null');
-      const doc = estado && estado.docs && estado.docs[estado.ativo];
-      const p = doc && doc.curriculo && doc.curriculo.pessoal;
-      if (p) {
-        for (const k of ['nome', 'telefone', 'email']) if (!dados[k] && p[k]) dados[k] = p[k];
-        if (!dados.cidade && p.cidade) dados.cidade = String(p.cidade).split(/[,(-]/)[0].trim();
-        if (!dados.vaga && p.cargo) dados.vaga = p.cargo;
-      }
+      const p = estado?.docs?.[estado.ativo]?.curriculo?.pessoal;
+      if (!p) return;
+      for (const k of ['nome', 'telefone', 'email']) if (!dados[k] && p[k]) dados[k] = p[k];
+      if (!dados.cidade && p.cidade) dados.cidade = String(p.cidade).split(/[,(-]/)[0].trim();
+      if (!dados.vaga && p.cargo) dados.vaga = p.cargo;
     } catch {
       /* ignora */
     }
-    // O que vem do localStorage é entrada não confiável: só texto, com limite de tamanho.
-    // Os valores vão para .value dos campos (nunca para HTML).
+  }
+
+  function restaurar() {
+    const dados = lerRascunho();
+    completarComCurriculo(dados);
+    // Só texto, com limite de tamanho. Os valores vão para .value dos campos (nunca para HTML).
     for (const c of campos) {
       const nome = c.dataset.campo;
       const v = Object.hasOwn(dados, nome) ? dados[nome] : '';

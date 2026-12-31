@@ -14,7 +14,7 @@ const escolha = (anuncios, estatisticas, extra = {}) => ({
 
 const abrir = async (t, html, o = {}) => {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: new Date('2026-12-30T12:00:00Z') });
-  const p = await abrirPagina(t, { html, scripts: ['inicio', 'site'], ...o });
+  const p = await abrirPagina(t, { html, scripts: ['inicio', 'site', 'privacidade'], ...o });
   return Object.assign(p, {
     passar: ms => t.mock.timers.tick(ms),
     faixa: () => p.$('.consentimento'),

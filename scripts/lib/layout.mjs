@@ -253,6 +253,7 @@ ${p.conteudo}
 </main>
 ${p.semMoldura ? '' : rodape(p.dados || {})}
 <script src="${recurso('/assets/js/site.js')}" defer></script>
+<script src="${recurso('/assets/js/privacidade.js')}" defer></script>
 ${(p.modulos || []).map(m => `<script type="module" src="${recurso(m)}"></script>`).join('\n')}
 </body>
 </html>

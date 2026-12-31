@@ -40,6 +40,13 @@ export default defineConfig([
     rules: { 'no-console': 'error' },
   },
   {
+    // Rodam em todas as páginas de conteúdo, também em navegador antigo: ES5, sem módulos.
+    name: 'site/script-classico',
+    files: ['src/js/{inicio,site,privacidade}.js'],
+    languageOptions: { ecmaVersion: 5, sourceType: 'script' },
+    rules: { 'no-var': 'off', 'no-unused-vars': ['error', { caughtErrors: 'none' }] },
+  },
+  {
     name: 'site/testes',
     files: ['testes/**'],
     rules: { 'max-lines': 'off', 'max-lines-per-function': 'off' },
