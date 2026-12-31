@@ -1,0 +1,194 @@
+{
+  "slug": "arquiteto",
+  "profissao": "Arquiteto",
+  "sinonimos": [
+    "arquiteta",
+    "arquiteto e urbanista",
+    "arquiteto de interiores",
+    "arquiteto projetista",
+    "arquiteto júnior"
+  ],
+  "area": "construcao-e-manutencao",
+  "descricao": "Currículo de arquiteto com exemplo pronto, onde colocar o CAU e o portfólio, objetivos por tipo de projeto e o que escritórios e construtoras avaliam.",
+  "intro": "Em arquitetura, o currículo e o portfólio trabalham juntos: o primeiro diz o que você fez e em que escala, o segundo mostra como. O recrutador de um escritório ou de uma construtora lê o currículo para descobrir o tipo de projeto em que você tem prática, como residencial, comercial, interiores, corporativo ou habitação de interesse social, as etapas que você domina, do estudo preliminar ao executivo e ao acompanhamento de obra, e os programas que usa. O número do CAU e o link do portfólio ficam no topo. Áreas em metros quadrados, quantidade de projetos e prazos cumpridos dão a medida que falta à maioria dos currículos da área.",
+  "recrutador": [
+    "Registro ativo no CAU, com o número ao lado do nome, e link de portfólio que abra sem pedir cadastro.",
+    "Tipo de projeto: residencial unifamiliar ou multifamiliar, comercial, corporativo, interiores, hospitalar, urbanismo, patrimônio.",
+    "Etapas que você conduz: levantamento, estudo preliminar, anteprojeto, projeto legal, executivo, detalhamento e compatibilização.",
+    "Programas: modelagem em BIM, desenho em CAD, modelagem 3D e renderização, com o nível real de domínio.",
+    "Escala e volume: metros quadrados projetados, número de projetos, tamanho da equipe e quantos você coordenou.",
+    "Experiência com aprovação em prefeitura e outros órgãos e com registro de responsabilidade técnica.",
+    "Acompanhamento de obra, relação com clientes, fornecedores e projetistas de estrutura e de instalações."
+  ],
+  "objetivos": [
+    "Arquiteta para escritório de projetos residenciais e de interiores, com 5 anos de experiência do estudo preliminar ao executivo e domínio de modelagem em BIM.",
+    "Arquiteto em construtora ou incorporadora, para desenvolvimento e compatibilização de projetos de edifícios residenciais multifamiliares.",
+    "Arquiteta de interiores corporativos, com prática em layout de escritórios, especificação de mobiliário e acompanhamento de obra.",
+    "Arquiteto recém-formado, com CAU ativo e dois anos de estágio em escritório de projetos comerciais, em busca de vaga de arquiteto júnior.",
+    "Arquiteta para aprovação de projetos e regularização de imóveis, com experiência em processos junto à prefeitura e ao corpo de bombeiros."
+  ],
+  "resumos": [
+    "Arquiteta e urbanista com 6 anos de experiência em projetos residenciais e de interiores. Participei de 42 projetos, que somam cerca de 18 mil metros quadrados, conduzindo do estudo preliminar ao executivo e ao detalhamento de marcenaria. Trabalho com modelagem em BIM desde 2022 e coordeno a compatibilização com estrutura e instalações. Aprovei 14 projetos na prefeitura e acompanhei 9 obras até a entrega. Registro ativo no CAU e portfólio on-line.",
+    "Arquiteto e urbanista formado em 2026, com registro ativo no CAU. Estagiei por dois anos em escritório de projetos comerciais, onde desenvolvi desenhos de executivo e detalhamento para 11 lojas e 2 restaurantes, fiz levantamentos em campo e montei imagens para apresentação a clientes. Meu trabalho final, um centro comunitário de 1.200 metros quadrados, foi indicado para a mostra de trabalhos da faculdade. Domino modelagem em BIM, CAD e renderização."
+  ],
+  "habilidadesTecnicas": [
+    "Projeto arquitetônico residencial e comercial",
+    "Projeto de interiores",
+    "Estudo preliminar e anteprojeto",
+    "Projeto legal e aprovação em prefeitura",
+    "Projeto executivo e detalhamento",
+    "Modelagem em BIM (Revit)",
+    "Desenho em CAD (AutoCAD)",
+    "Modelagem 3D (SketchUp)",
+    "Renderização de imagens",
+    "Compatibilização de projetos",
+    "Detalhamento de marcenaria",
+    "Especificação de materiais e memorial descritivo",
+    "Acompanhamento de obra",
+    "Levantamento arquitetônico"
+  ],
+  "habilidadesComportamentais": [
+    "Escuta do cliente",
+    "Capacidade de defender uma solução",
+    "Organização de arquivos e prazos",
+    "Atenção a detalhes construtivos",
+    "Trabalho com equipes de obra",
+    "Abertura a críticas ao projeto",
+    "Senso estético com pé no orçamento"
+  ],
+  "verbos": [
+    "Projetei",
+    "Desenvolvi",
+    "Detalhei",
+    "Modelei",
+    "Compatibilizei",
+    "Aprovei",
+    "Coordenei",
+    "Acompanhei",
+    "Especifiquei",
+    "Apresentei",
+    "Levantei",
+    "Padronizei"
+  ],
+  "realizacoes": [
+    "Participei de 42 projetos residenciais e de interiores, que somam cerca de 18 mil metros quadrados, do estudo preliminar ao executivo.",
+    "Aprovei 14 projetos na prefeitura, com média de duas rodadas de exigências por processo.",
+    "Implantei a modelagem em BIM no escritório, o que reduziu em cerca de 30% o tempo de produção do projeto executivo.",
+    "Coordenei a compatibilização de um edifício residencial de 12 pavimentos, resolvendo 85 interferências antes do início da obra.",
+    "Acompanhei 9 obras até a entrega, com visitas semanais e relatório fotográfico para o cliente.",
+    "Criei a biblioteca de detalhes padrão de marcenaria e de áreas molhadas do escritório, usada por 6 arquitetos."
+  ],
+  "erros": [
+    "Mandar currículo sem portfólio, ou com link que pede senha, expira ou demora para abrir.",
+    "Fazer um currículo tão diagramado que o texto vira imagem. Sistemas de triagem não leem, e o recrutador não consegue copiar seus dados.",
+    "Listar todos os programas com barrinhas de nível. Diga em quais você produz projeto de verdade e desde quando.",
+    "Não informar o tipo e a escala dos projetos. Casa de 150 metros quadrados e torre de 20 andares pedem perfis diferentes.",
+    "Assinar como seu um projeto do escritório inteiro. Indique a sua parte: desenvolvimento, detalhamento, coordenação.",
+    "Esquecer o CAU, que é condição para usar o título e assumir a responsabilidade técnica do projeto."
+  ],
+  "perguntas": [
+    {
+      "p": "Preciso colocar o CAU no currículo de arquiteto?",
+      "r": "Sim. A Lei nº 12.378/2010 torna obrigatório o registro no Conselho de Arquitetura e Urbanismo do estado ou do Distrito Federal para o uso do título de arquiteto e urbanista e para o exercício das atividades privativas da profissão, e esse registro vale em todo o território nacional. Coloque o número no topo, ao lado do nome."
+    },
+    {
+      "p": "O que é RRT e devo citar no currículo?",
+      "r": "É o Registro de Responsabilidade Técnica, previsto na lei da profissão para os trabalhos de competência do arquiteto e urbanista. A mesma lei diz que o profissional pode fazer o registro também como meio de comprovar autoria e formar acervo. Não liste os números no currículo. Basta dizer que você tem acervo técnico registrado e, se a vaga pedir, levar a certidão."
+    },
+    {
+      "p": "O portfólio substitui o currículo?",
+      "r": "Não. O portfólio mostra a qualidade do projeto; o currículo informa datas, empresas, etapas, escala, programas e o registro profissional, e é ele que os sistemas de triagem leem. Mande os dois: currículo de uma página, em texto simples, com o link do portfólio no topo, e portfólio enxuto, com 5 a 8 projetos e a sua participação em cada um."
+    },
+    {
+      "p": "Como montar o currículo de arquiteto recém-formado?",
+      "r": "Use o estágio como experiência, com o tipo de projeto, as etapas em que trabalhou e o que produziu. Acrescente o trabalho final de graduação, com o tema e a área, concursos de estudantes, monitoria e extensão. Deixe claros os programas que domina. E coloque o registro no CAU, ou a informação de que ele está em andamento."
+    }
+  ],
+  "relacionadas": [
+    "engenheiro-civil",
+    "tecnico-em-edificacoes",
+    "designer",
+    "pedreiro",
+    "engenheiro-mecanico"
+  ],
+  "fontes": [
+    {
+      "titulo": "Lei nº 12.378/2010, que regulamenta o exercício da Arquitetura e Urbanismo e cria o CAU (arts. 5º e 45)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12378.htm",
+      "consultadoEm": "2026-12-30"
+    }
+  ],
+  "exemplo": {
+    "modelo": "criativo",
+    "cor": "#17616e",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Natália Bergamo Sardinha",
+        "cargo": "Arquiteta e Urbanista | CAU A000000-0 (número fictício)",
+        "telefone": "(27) 90000-0000",
+        "email": "natalia.sardinha@exemplo.com",
+        "cidade": "Vila Velha, ES (Praia da Costa)",
+        "linkedin": "linkedin.com/in/natalia-sardinha-exemplo",
+        "site": "portfolio.exemplo.com/nataliasardinha",
+        "idade": ""
+      },
+      "objetivo": "Arquiteta em escritório de projetos residenciais e de interiores na Grande Vitória, do estudo preliminar ao executivo, com modelagem em BIM.",
+      "resumo": "Arquiteta e urbanista com 6 anos de experiência em projetos residenciais e de interiores: 42 projetos, cerca de 18 mil metros quadrados, do estudo preliminar ao detalhamento. Modelagem em BIM, compatibilização e acompanhamento de obra.",
+      "experiencias": [
+        {
+          "cargo": "Arquiteta",
+          "empresa": "Estúdio Penedo Arquitetura (escritório fictício)",
+          "local": "Vila Velha, ES",
+          "inicio": "04/2022",
+          "fim": "",
+          "atual": true,
+          "descricao": "Desenvolvimento de 24 projetos residenciais e de interiores, do estudo preliminar ao executivo\nImplantação da modelagem em BIM, com cerca de 30% menos tempo no projeto executivo\nAprovação de 14 projetos na prefeitura e acompanhamento de 9 obras até a entrega"
+        },
+        {
+          "cargo": "Arquiteta júnior",
+          "empresa": "Moqueca Projetos e Interiores (escritório fictício)",
+          "local": "Vitória, ES",
+          "inicio": "02/2020",
+          "fim": "03/2022",
+          "atual": false,
+          "descricao": "Detalhamento de marcenaria e de áreas molhadas em 18 projetos de interiores\nLevantamentos em campo e desenhos de executivo em CAD"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Graduação em Arquitetura e Urbanismo",
+          "instituicao": "Universidade Capixaba do Litoral (fictícia)",
+          "inicio": "2015",
+          "fim": "2019",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Modelagem em BIM para Projetos de Arquitetura",
+          "instituicao": "Curso de extensão",
+          "ano": "2022",
+          "carga": "80h"
+        }
+      ],
+      "idiomas": [
+        {
+          "idioma": "Inglês",
+          "nivel": "Intermediário"
+        }
+      ],
+      "habilidades": [
+        "Projeto residencial",
+        "Projeto de interiores",
+        "Revit (BIM)",
+        "AutoCAD",
+        "SketchUp e renderização",
+        "Projeto legal",
+        "Detalhamento de marcenaria",
+        "Acompanhamento de obra"
+      ],
+      "adicionais": "CAU A000000-0 (número fictício), registro ativo"
+    }
+  }
+}

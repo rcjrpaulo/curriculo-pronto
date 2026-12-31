@@ -1,0 +1,183 @@
+{
+  "slug": "personal-trainer",
+  "profissao": "Personal Trainer",
+  "sinonimos": ["treinador pessoal", "profissional de educação física", "professor de musculação", "instrutor de academia", "personal trainer on-line"],
+  "area": "saude",
+  "descricao": "Currículo de personal trainer com exemplo pronto, onde colocar o CREF, objetivos para academia, estúdio e atendimento particular e erros comuns.",
+  "intro": "Academia e aluno procuram no personal trainer a mesma coisa: alguém habilitado, que saiba montar treino para o objetivo certo e que faça a pessoa continuar treinando. O currículo deve trazer o registro no CREF e a graduação em Educação Física no topo, e em seguida o público que você atende, como emagrecimento, hipertrofia, idosos, gestantes, iniciantes ou atletas amadores. Resultado, aqui, é permanência e evolução: quantos alunos você acompanha, há quanto tempo eles estão com você e o que mudou nas avaliações físicas. Cursos de especialização e de primeiros socorros reforçam a confiança de quem vai contratar.",
+  "recrutador": [
+    "Registro ativo no CREF e graduação em Educação Física, com o número logo abaixo do nome.",
+    "Público que você atende: emagrecimento, hipertrofia, condicionamento, idosos, gestantes, pessoas com hipertensão ou diabetes, retorno de lesão.",
+    "Avaliação física: anamnese, medidas, dobras cutâneas ou bioimpedância, testes de força e de mobilidade, e reavaliação periódica.",
+    "Prescrição e periodização do treino, com registro da evolução de cargas e ajuste ao longo dos meses.",
+    "Carteira de alunos: quantos atende, tempo médio de permanência e horários ocupados.",
+    "Modalidades: musculação, treinamento funcional, corrida, treino em grupo, atendimento em condomínio, em domicílio ou on-line.",
+    "Primeiros socorros em dia e disponibilidade nos horários de pico, cedo pela manhã e à noite."
+  ],
+  "objetivos": [
+    "Personal trainer em academia de médio ou grande porte, com CREF ativo, 5 anos de experiência em musculação e foco em emagrecimento e hipertrofia.",
+    "Profissional de educação física para sala de musculação, com disponibilidade das 6h às 12h e experiência em avaliação física e montagem de treinos.",
+    "Personal trainer especializado em idosos, com prática em treino de força, equilíbrio e prevenção de quedas em atendimento domiciliar.",
+    "Personal trainer on-line, com experiência em prescrição por aplicativo, acompanhamento semanal e 40 alunos ativos.",
+    "Bacharel em Educação Física recém-formado, com CREF ativo e dois anos de estágio em sala de musculação, em busca da primeira vaga como instrutor."
+  ],
+  "resumos": [
+    "Personal trainer com 5 anos de experiência em academias e em atendimento particular. Acompanho 28 alunos fixos, com permanência média de 19 meses, em treinos de musculação e funcional voltados a emagrecimento, hipertrofia e condicionamento. Faço avaliação física a cada 3 meses, com medidas e dobras cutâneas, e registro a evolução de cargas em aplicativo. Em 2026, 80% dos meus alunos de emagrecimento reduziram o percentual de gordura entre a primeira e a terceira avaliação. Bacharel em Educação Física, com CREF ativo.",
+    "Bacharel em Educação Física formado em 2026, com registro ativo no CREF. Estagiei por dois anos em sala de musculação com cerca de 900 alunos, orientando a execução dos exercícios, montando treinos sob supervisão e aplicando avaliações físicas. Fui monitor da disciplina de Treinamento de Força e tenho curso de primeiros socorros. Disponível para o primeiro horário da manhã e para a noite."
+  ],
+  "habilidadesTecnicas": [
+    "Avaliação física e anamnese",
+    "Dobras cutâneas e bioimpedância",
+    "Prescrição de treino de musculação",
+    "Periodização",
+    "Treinamento funcional",
+    "Treino para emagrecimento",
+    "Treino para hipertrofia",
+    "Treino de força para idosos",
+    "Exercício para gestantes",
+    "Orientação de corrida",
+    "Correção de execução e postura",
+    "Aplicativo de prescrição de treinos",
+    "Atendimento on-line",
+    "Primeiros socorros"
+  ],
+  "habilidadesComportamentais": [
+    "Motivação sem pressão exagerada",
+    "Escuta do objetivo do aluno",
+    "Pontualidade",
+    "Paciência com iniciantes",
+    "Exemplo de hábitos saudáveis",
+    "Organização da agenda",
+    "Honestidade sobre prazos de resultado"
+  ],
+  "verbos": [
+    "Avaliei",
+    "Prescrevi",
+    "Acompanhei",
+    "Orientei",
+    "Periodizei",
+    "Corrigi",
+    "Adaptei",
+    "Motivei",
+    "Reavaliei",
+    "Retive",
+    "Montei",
+    "Captei"
+  ],
+  "realizacoes": [
+    "Acompanhei 28 alunos fixos em atendimento individual, com permanência média de 19 meses.",
+    "Reduzi o percentual de gordura de 80% dos alunos de emagrecimento entre a primeira e a terceira avaliação de 2026.",
+    "Realizei cerca de 25 avaliações físicas por mês na academia, com entrega do relatório ao aluno em até dois dias.",
+    "Montei o programa de treino para iniciantes da academia, que baixou de 38% para 24% a desistência nos três primeiros meses.",
+    "Conduzi um grupo de treino de força para 12 idosos, duas vezes por semana, com 90% de frequência no ano.",
+    "Captei 9 alunos novos em 2026 somente por indicação de alunos atuais."
+  ],
+  "erros": [
+    "Deixar o CREF de fora. Academias não colocam ninguém para atender sem o registro e descartam o currículo que não o informa.",
+    "Usar foto sem camisa ou de competição como apresentação. O contratante quer ver preparo técnico, não físico.",
+    "Prometer resultado, como \"perca 10 kg em um mês\". Além de irreal, afasta academias sérias.",
+    "Prescrever dieta ou citar suplementos no currículo. Alimentação é assunto para nutricionista.",
+    "Não informar os horários disponíveis. A grade da academia se monta pelos horários de pico.",
+    "Listar vinte cursos de fim de semana e não dizer quantos alunos acompanha nem há quanto tempo."
+  ],
+  "perguntas": [
+    {
+      "p": "Personal trainer precisa ter CREF?",
+      "r": "Sim. A Lei nº 9.696/1998 estabelece que o exercício das atividades de Educação Física e a designação de profissional de Educação Física são prerrogativa de quem está regularmente registrado nos Conselhos Regionais de Educação Física. Coloque o número no topo do currículo, com a região e a sigla do estado, e a graduação na formação, com instituição e ano."
+    },
+    {
+      "p": "Como mostrar resultados dos alunos sem expor ninguém?",
+      "r": "Use dados do conjunto, e não de uma pessoa: número de alunos, tempo médio de permanência, percentual que melhorou nas reavaliações, frequência dos grupos. Fotos de antes e depois só com autorização por escrito e, mesmo assim, ficam melhor no portfólio do que no currículo."
+    },
+    {
+      "p": "Atendo como autônomo. Como colocar no currículo?",
+      "r": "Como experiência, com o título \"Personal trainer autônomo\", o período e os locais de atendimento, como academias, condomínios e domicílio. Informe quantos alunos acompanha, o perfil deles e a permanência média. Se você atende como microempreendedor ou outra pessoa jurídica, mencione nas informações adicionais, porque muitas academias contratam nesse formato."
+    },
+    {
+      "p": "Estágio em academia conta como experiência?",
+      "r": "Conta, e para quem acabou de se formar é a parte principal do currículo. Informe a academia, o período, o número aproximado de alunos da sala e o que você fazia: orientação de execução, montagem de treinos sob supervisão, avaliações. Destaque o turno em que trabalhou, já que isso mostra em que horários você tem prática."
+    }
+  ],
+  "relacionadas": ["fisioterapeuta", "nutricionista", "professor", "esteticista"],
+  "fontes": [
+    {
+      "titulo": "Lei nº 9.696/1998, que regulamenta a profissão de Educação Física e cria os respectivos Conselhos (arts. 1º e 2º)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9696.htm",
+      "consultadoEm": "2026-12-30"
+    }
+  ],
+  "exemplo": {
+    "modelo": "moderno",
+    "cor": "#1f6f54",
+    "curriculo": {
+      "pessoal": {
+        "nome": "Eduardo Falcão Marinho",
+        "cargo": "Personal Trainer | CREF 000000-G/AL (número fictício)",
+        "telefone": "(82) 90000-0000",
+        "email": "eduardo.marinho@exemplo.com",
+        "cidade": "Maceió, AL (Ponta Verde)",
+        "linkedin": "",
+        "site": "",
+        "idade": ""
+      },
+      "objetivo": "Personal trainer em academia ou estúdio de Maceió, com foco em emagrecimento, hipertrofia e treino de força para idosos. Disponível das 5h30 às 11h e das 17h às 21h.",
+      "resumo": "Personal trainer com 5 anos de experiência em academias e em atendimento particular. 28 alunos fixos, com permanência média de 19 meses. Avaliação física a cada 3 meses, periodização e registro de cargas em aplicativo. Bacharel em Educação Física, com CREF ativo.",
+      "experiencias": [
+        {
+          "cargo": "Personal trainer",
+          "empresa": "Academia Maré Alta (empresa fictícia)",
+          "local": "Maceió, AL",
+          "inicio": "02/2023",
+          "fim": "",
+          "atual": true,
+          "descricao": "28 alunos fixos em atendimento individual, com permanência média de 19 meses\n80% dos alunos de emagrecimento com redução do percentual de gordura em 2026\nGrupo de treino de força para 12 idosos, com 90% de frequência no ano\n9 alunos novos em 2026 por indicação"
+        },
+        {
+          "cargo": "Instrutor de musculação",
+          "empresa": "Academia Corpo em Movimento (empresa fictícia)",
+          "local": "Maceió, AL",
+          "inicio": "03/2021",
+          "fim": "01/2023",
+          "atual": false,
+          "descricao": "Orientação na sala de musculação no turno da manhã, com cerca de 150 alunos por turno\nCerca de 25 avaliações físicas por mês, com relatório em até dois dias\nPrograma para iniciantes: desistência nos três primeiros meses de 38% para 24%"
+        }
+      ],
+      "formacao": [
+        {
+          "curso": "Bacharelado em Educação Física",
+          "instituicao": "Universidade das Alagoas do Sul (fictícia)",
+          "inicio": "2017",
+          "fim": "2020",
+          "situacao": "Concluído",
+          "detalhe": ""
+        }
+      ],
+      "cursos": [
+        {
+          "nome": "Treinamento de Força para Idosos",
+          "instituicao": "Curso de extensão",
+          "ano": "2024",
+          "carga": "40h"
+        },
+        {
+          "nome": "Primeiros Socorros e Suporte Básico de Vida",
+          "instituicao": "Curso presencial",
+          "ano": "2025",
+          "carga": "8h"
+        }
+      ],
+      "idiomas": [],
+      "habilidades": [
+        "Avaliação física",
+        "Prescrição de treinos",
+        "Periodização",
+        "Musculação",
+        "Treinamento funcional",
+        "Treino para idosos",
+        "Emagrecimento",
+        "Primeiros socorros"
+      ],
+      "adicionais": "CREF 000000-G/AL (número fictício), registro ativo\nAtendimento em academia, condomínio e on-line; pessoa jurídica própria"
+    }
+  }
+}
