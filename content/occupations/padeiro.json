@@ -1,0 +1,177 @@
+{
+  "slug": "padeiro",
+  "occupation": "Padeiro",
+  "synonyms": ["padeira", "auxiliar de padeiro", "ajudante de padaria", "padeiro confeiteiro", "forneiro"],
+  "area": "alimentacao",
+  "description": "Currículo de padeiro com exemplo pronto, objetivos para padaria de bairro, supermercado e indústria, produção que vale citar e erros que tiram a vaga.",
+  "intro": "Dono de padaria e encarregado de supermercado contratam padeiro pensando na vitrine das 6 da manhã: pão francês saindo na hora certa, com padrão igual todos os dias. O que eles procuram no currículo é o tipo de casa em que você trabalhou (padaria de bairro, rede de supermercados, indústria de congelados), o que você produz além do francês, o volume, em quilos de farinha ou em fornadas, e se aguenta o horário da madrugada. Vale dizer também o que você faz sozinho, da pesagem ao forno, e com quais equipamentos. Padeiro que controla sobra e segue receita padronizada é raro, e isso merece uma linha.",
+  "recruiter": [
+    "Tipo de estabelecimento: padaria artesanal, padaria de bairro com fabricação própria, supermercado, indústria de pães.",
+    "Linha de produtos: pão francês, pães de forma e doces, massas folhadas, salgados, pães de fermentação natural.",
+    "Volume diário: quilos de farinha processados, fornadas de francês, unidades produzidas.",
+    "Domínio do processo completo: pesagem, mistura, descanso, modelagem, fermentação e forneamento, com ajuste conforme o clima.",
+    "Equipamentos: masseira, cilindro, divisora, modeladora, câmara de fermentação, forno turbo e de lastro.",
+    "Higiene e boas práticas de manipulação, organização da bancada e controle de sobras.",
+    "Horário. A produção começa de madrugada, e a disponibilidade é decisiva."
+  ],
+  "objectives": [
+    "Padeiro em padaria com fabricação própria, com 8 anos de experiência em pão francês, pães doces e folhados e disponibilidade para o turno da madrugada.",
+    "Padeiro em rede de supermercados, com prática em produção padronizada por ficha técnica, controle de sobras e uso de forno turbo e câmara de fermentação.",
+    "Padeiro de fermentação natural em padaria artesanal, com experiência em pães de longa fermentação e manutenção de fermento.",
+    "Ajudante de padeiro em busca da primeira vaga como padeiro, com 2 anos de experiência em modelagem, forno e limpeza da área de produção.",
+    "Padeiro líder, com vivência em escala de equipe de 5 pessoas, pedido de insumos e treinamento de ajudantes."
+  ],
+  "summaries": [
+    "Padeiro com 10 anos de experiência em padarias de bairro e em supermercado. Respondo pela produção da madrugada: cerca de 150 kg de farinha por dia, entre pão francês, pães doces, de forma e folhados, da pesagem ao forno. Ajusto fermentação e hidratação conforme o clima, trabalho com masseira, divisora, modeladora, câmara e fornos turbo e de lastro. Reduzi a sobra de pão francês de 12% para 5% ao escalonar as fornadas pelo movimento da loja.",
+    "Ajudante de padeiro há 2 anos em padaria com fabricação própria. Faço a modelagem de pães doces e de salgados, cuido do forno nas fornadas da manhã, peso os ingredientes pela ficha da casa e mantenho a área limpa. Já preparo a massa do pão francês sob orientação do padeiro e cubro as folgas dele aos domingos. Tenho curso de panificação e disponibilidade para a madrugada."
+  ],
+  "technicalSkills": [
+    "Produção de pão francês",
+    "Pães doces, de forma e integrais",
+    "Massas folhadas e semifolhadas",
+    "Fermentação natural e longa",
+    "Pesagem e uso de ficha técnica",
+    "Masseira, cilindro e divisora",
+    "Modeladora e câmara de fermentação",
+    "Forno turbo e forno de lastro",
+    "Ajuste de receita conforme temperatura e umidade",
+    "Salgados assados e pizzas",
+    "Controle de sobras e de validade",
+    "Boas práticas de manipulação de alimentos",
+    "Pedido e armazenamento de insumos"
+  ],
+  "softSkills": [
+    "Disciplina com o horário da madrugada",
+    "Constância no padrão",
+    "Organização da bancada",
+    "Resistência ao calor e ao trabalho em pé",
+    "Atenção a tempo e temperatura",
+    "Higiene rigorosa",
+    "Paciência para ensinar ajudantes"
+  ],
+  "verbs": [
+    "Produzi",
+    "Preparei",
+    "Modelei",
+    "Forneei",
+    "Padronizei",
+    "Ajustei",
+    "Reduzi",
+    "Controlei",
+    "Desenvolvi",
+    "Treinei",
+    "Organizei",
+    "Abasteci"
+  ],
+  "achievements": [
+    "Produzi cerca de 150 kg de farinha por dia em pães, com a primeira fornada de francês pronta antes das 5h30.",
+    "Reduzi a sobra de pão francês de 12% para 5% ao escalonar as fornadas conforme o movimento de cada horário.",
+    "Padronizei 25 receitas da casa em ficha técnica com peso e tempo, o que manteve o padrão nas folgas e nas férias.",
+    "Desenvolvi 4 pães de fermentação natural que passaram a responder por cerca de 10% da venda da padaria aos fins de semana.",
+    "Treinei 3 ajudantes que hoje assumem a produção de pães doces e de salgados sem supervisão.",
+    "Passei 4 anos na produção da madrugada sem atraso na abertura da loja."
+  ],
+  "mistakes": [
+    "Escrever só \"padeiro\" e o nome da padaria. Diga o que você produzia, em que quantidade e em qual turno.",
+    "Esquecer os equipamentos. Quem contrata quer saber se você trabalha com o forno e com a masseira que a casa tem.",
+    "Não informar a disponibilidade para a madrugada, o domingo e o feriado. Em padaria, esse é o filtro que vem antes de todos.",
+    "Dizer que faz confeitaria sem fazer. Padeiro e confeiteiro são vagas diferentes; cite os doces só se você realmente produz.",
+    "Deixar a higiene de fora. Curso de manipulação de alimentos e cuidado com a área de produção contam pontos com o dono e com a fiscalização."
+  ],
+  "questions": [
+    {
+      "question": "Padeiro precisa de curso de manipulação de alimentos?",
+      "answer": "A norma sanitária federal para serviços de alimentação (RDC 216/2004 da Anvisa), que inclui as padarias, determina que os manipuladores sejam supervisionados e capacitados periodicamente em higiene pessoal, manipulação higiênica e doenças transmitidas por alimentos, com comprovação por documento. Muitas padarias treinam na admissão, mas preferem quem já tem o certificado. Estados e municípios podem ter regras próprias; vale consultar a vigilância sanitária local. Cite o curso com o ano."
+    },
+    {
+      "question": "Como mostrar minha produção no currículo de padeiro?",
+      "answer": "Em medidas que qualquer dono de padaria entende: quilos de farinha por dia, número de fornadas de francês, unidades de pães doces ou de salgados, quantidade de receitas diferentes. Acrescente o horário em que a primeira fornada ficava pronta e, se você controlava, o percentual de sobra. São números simples que mostram ritmo e organização."
+    },
+    {
+      "question": "Sou ajudante. Quando posso me candidatar a padeiro?",
+      "answer": "Quando já prepara a massa, modela e forneia sem precisar de alguém ao lado, mesmo que só nas folgas do padeiro. Escreva isso na experiência, com a frequência (por exemplo, \"produção completa aos domingos\"). Um curso de panificação reforça o pedido. No objetivo, você pode escrever \"padeiro\" ou \"meio-oficial de padeiro\", conforme o anúncio."
+    }
+  ],
+  "related": ["confeiteiro", "auxiliar-de-cozinha", "cozinheiro", "balconista", "atendente"],
+  "sources": [
+    {
+      "title": "Resolução RDC nº 216/2004 da Anvisa, Regulamento Técnico de Boas Práticas para Serviços de Alimentação (itens 1.2 e 4.6.7)",
+      "url": "https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2004/res0216_15_09_2004.html",
+      "accessedOn": "2026-12-30"
+    }
+  ],
+  "example": {
+    "template": "classico",
+    "color": "#7a2e3b",
+    "resume": {
+      "personal": {
+        "name": "Severino Macedo Torres",
+        "jobTitle": "Padeiro",
+        "phone": "(83) 90000-0000",
+        "email": "severino.torres@exemplo.com",
+        "city": "Campina Grande, PB (Catolé)",
+        "linkedin": "",
+        "site": "",
+        "age": ""
+      },
+      "objective": "Padeiro em padaria com fabricação própria ou em supermercado, com disponibilidade para o turno da madrugada, domingos e feriados.",
+      "summary": "Padeiro com 10 anos de experiência em padarias de bairro e em supermercado. Produção da madrugada com cerca de 150 kg de farinha por dia, entre pão francês, pães doces, de forma e folhados. Sobra de pão francês reduzida de 12% para 5%.",
+      "experiences": [
+        {
+          "jobTitle": "Padeiro",
+          "company": "Padaria Rainha da Borborema (empresa fictícia)",
+          "location": "Campina Grande, PB",
+          "start": "07/2020",
+          "end": "",
+          "current": true,
+          "description": "Produção de cerca de 150 kg de farinha por dia, com a primeira fornada antes das 5h30\nSobra de pão francês reduzida de 12% para 5% com fornadas escalonadas\n25 receitas padronizadas em ficha técnica com peso e tempo\nTreinamento de 3 ajudantes para pães doces e salgados"
+        },
+        {
+          "jobTitle": "Padeiro",
+          "company": "Supermercado Serra Alta (empresa fictícia)",
+          "location": "Campina Grande, PB",
+          "start": "03/2016",
+          "end": "06/2020",
+          "current": false,
+          "description": "Produção por ficha técnica em padaria de loja com forno turbo e câmara de fermentação\nCerca de 2.000 pães franceses por turno, além de pães de forma e doces\nControle de validade e de sobras do setor"
+        }
+      ],
+      "education": [
+        {
+          "course": "Ensino Fundamental completo",
+          "institution": "Escola Municipal Açude Velho (fictícia)",
+          "start": "",
+          "end": "2009",
+          "status": "Concluído",
+          "detail": ""
+        }
+      ],
+      "courses": [
+        {
+          "name": "Panificação Básica e Avançada",
+          "institution": "Escola de formação profissional",
+          "year": "2015",
+          "hours": "200h"
+        },
+        {
+          "name": "Boas Práticas na Manipulação de Alimentos",
+          "institution": "Curso livre presencial",
+          "year": "2025",
+          "hours": "12h"
+        }
+      ],
+      "languages": [],
+      "skills": [
+        "Pão francês",
+        "Pães doces e de forma",
+        "Massas folhadas",
+        "Fermentação natural",
+        "Masseira e divisora",
+        "Forno turbo e de lastro",
+        "Ficha técnica",
+        "Controle de sobras"
+      ],
+      "additional": "Disponibilidade para entrada às 2 horas da manhã, domingos e feriados"
+    }
+  }
+}

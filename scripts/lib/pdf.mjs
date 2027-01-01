@@ -1,21 +1,21 @@
-// Lê o texto e o número de páginas de um PDF, para o e2e conferir que o currículo sai com texto
-// de verdade. Usa o pdftotext (poppler) se existir; no macOS, cai para o PDFKit via swift.
+// Reads the text and the number of pages of a PDF, so that the e2e can check that the résumé comes out with
+// real text. Uses pdftotext (poppler) if it exists; on macOS, falls back to PDFKit through swift.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const aqui = path.dirname(fileURLToPath(import.meta.url));
+const here = path.dirname(fileURLToPath(import.meta.url));
 
-// Conta as páginas direto nos bytes do arquivo (objetos "/Type /Page").
-export function contarPaginas(arquivo) {
-  const bruto = readFileSync(arquivo).toString('latin1');
-  return (bruto.match(/\/Type\s*\/Page(?![a-zA-Z])/g) || []).length;
+// Counts the pages straight from the file bytes ("/Type /Page" objects).
+export function countPages(file) {
+  const raw = readFileSync(file).toString('latin1');
+  return (raw.match(/\/Type\s*\/Page(?![a-zA-Z])/g) || []).length;
 }
 
-function tentar(comando, argumentos) {
+function tryRun(command, args) {
   try {
-    return execFileSync(comando, argumentos, {
+    return execFileSync(command, args, {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
       timeout: 120000,
@@ -25,20 +25,20 @@ function tentar(comando, argumentos) {
   }
 }
 
-// Devolve { texto, paginas, ferramenta } ou null se não houver ferramenta para extrair texto.
-export function lerPdf(arquivo) {
-  const comPoppler = tentar('pdftotext', [arquivo, '-']);
-  if (comPoppler !== null) return { texto: comPoppler, paginas: contarPaginas(arquivo), ferramenta: 'pdftotext' };
+// Returns { text, pages, tool } or null when there is no tool to extract the text.
+export function readPdf(file) {
+  const popplerText = tryRun('pdftotext', [file, '-']);
+  if (popplerText !== null) return { text: popplerText, pages: countPages(file), tool: 'pdftotext' };
   if (process.platform === 'darwin') {
-    // `arch -arm64` cobre o caso de o Node estar rodando por Rosetta em Mac com Apple Silicon.
-    const roteiro = path.join(aqui, 'pdf-texto.swift');
-    const saida = tentar('arch', ['-arm64', 'swift', roteiro, arquivo]) ?? tentar('swift', [roteiro, arquivo]);
-    if (saida !== null) {
-      const m = /^PAGINAS=(\d+)\n/.exec(saida);
+    // `arch -arm64` covers the case of Node running under Rosetta on an Apple Silicon Mac.
+    const script = path.join(here, 'pdf-text.swift');
+    const output = tryRun('arch', ['-arm64', 'swift', script, file]) ?? tryRun('swift', [script, file]);
+    if (output !== null) {
+      const m = /^PAGES=(\d+)\n/.exec(output);
       return {
-        texto: saida.replace(/^PAGINAS=\d+\n/, ''),
-        paginas: m ? Number(m[1]) : contarPaginas(arquivo),
-        ferramenta: 'PDFKit',
+        text: output.replace(/^PAGES=\d+\n/, ''),
+        pages: m ? Number(m[1]) : countPages(file),
+        tool: 'PDFKit',
       };
     }
   }

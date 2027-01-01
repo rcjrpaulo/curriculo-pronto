@@ -1,0 +1,183 @@
+{
+  "slug": "estoquista",
+  "occupation": "Estoquista",
+  "synonyms": ["auxiliar de estoque", "almoxarife", "conferente de estoque", "auxiliar de almoxarifado"],
+  "area": "logistica-e-producao",
+  "description": "Currículo de estoquista com exemplo preenchido, objetivos para loja, almoxarifado e depósito, habilidades e erros comuns de quem trabalha com estoque.",
+  "intro": "Estoque é lugar de confiança, e o currículo de estoquista é lido com esse olhar. Quem contrata quer saber se você já respondeu por mercadoria (e de que valor), se sabe receber e conferir contra a nota fiscal, se lança no sistema sem errar e se o seu inventário fecha. O porte também importa: estoque de loja de shopping, almoxarifado de fábrica e depósito de atacado têm rotinas bem diferentes. Diga onde você trabalhou, quantos itens controlava e que sistema usava.",
+  "recruiter": [
+    "Tipo de estoque que você conhece: fundo de loja, almoxarifado industrial, depósito de material de construção, farmácia, autopeças.",
+    "Rotina de recebimento: conferência física contra nota fiscal e pedido, registro de divergência e devolução.",
+    "Sistema usado para dar entrada e saída (ERP, WMS ou o sistema da rede) e familiaridade com coletor de dados e planilha.",
+    "Resultado de inventário: divergência baixa, contagens cíclicas em dia, perdas controladas.",
+    "Organização física: endereçamento, rodízio por validade, separação por giro.",
+    "Condição física e habilitações: carga manual, escada, paleteira e, quando houver, curso de operador de empilhadeira."
+  ],
+  "objectives": [
+    "Estoquista em loja de moda ou calçados, com 4 anos de experiência em recebimento, etiquetagem, organização por grade e abastecimento do salão de vendas.",
+    "Auxiliar de almoxarifado em indústria, com prática em requisição de materiais, controle de EPIs e ferramentas e lançamento em sistema ERP.",
+    "Primeira oportunidade como auxiliar de estoque. Tenho curso de Excel, facilidade com números e já controlei a entrada e a saída de mercadorias na mercearia da família.",
+    "Estoquista em depósito de material de construção ou atacado, com curso de operador de empilhadeira e disponibilidade para sábados."
+  ],
+  "summaries": [
+    "Estoquista com 4 anos de experiência em loja de departamentos e em depósito de autopeças. Responsável por receber cerca de 15 notas fiscais por dia, conferir, etiquetar e endereçar perto de 6 mil itens diferentes. Fechou os dois últimos inventários gerais com divergência abaixo de 0,5% e mantém contagem cíclica semanal dos itens de maior valor. Usa sistema ERP, coletor de dados e planilha de controle.",
+    "Vindo da função de repositor de supermercado, procuro vaga de auxiliar de estoque. Na reposição aprendi a conferir validade, fazer rodízio de produtos, receber mercadoria no depósito e usar coletor para pedir reabastecimento. Tenho ensino médio completo, curso de Excel básico e condição física para carga e descarga manual."
+  ],
+  "technicalSkills": [
+    "Recebimento e conferência com nota fiscal",
+    "Entrada e saída no sistema (ERP)",
+    "Endereçamento de estoque",
+    "Inventário geral e contagem cíclica",
+    "Separação de pedidos (picking)",
+    "Controle de validade e FIFO",
+    "Uso de coletor de dados",
+    "Etiquetagem e código de barras",
+    "Planilhas de controle (Excel)",
+    "Paleteira manual e elétrica",
+    "Registro de avarias e devoluções",
+    "Controle de EPIs e ferramentas"
+  ],
+  "softSkills": [
+    "Honestidade com mercadoria e valores",
+    "Capricho na arrumação",
+    "Atenção a códigos e quantidades",
+    "Memória para localizar itens",
+    "Calma em dia de recebimento cheio",
+    "Comunicação com compras e vendas",
+    "Constância nas rotinas de contagem"
+  ],
+  "verbs": [
+    "Recebi",
+    "Conferi",
+    "Enderecei",
+    "Lancei",
+    "Inventariei",
+    "Separei",
+    "Etiquetei",
+    "Reorganizei",
+    "Controlei",
+    "Reduzi",
+    "Abasteci",
+    "Devolvi"
+  ],
+  "achievements": [
+    "Fechei dois inventários gerais seguidos com divergência abaixo de 0,5% em um estoque de cerca de 6 mil itens.",
+    "Reorganizei o endereçamento por giro de venda e reduzi o tempo médio de separação de um pedido de 12 para 7 minutos.",
+    "Recebi e conferi em média 15 notas fiscais por dia, registrando as divergências no mesmo dia para o setor de compras.",
+    "Implantei contagem cíclica semanal dos 200 itens de maior valor, o que zerou as faltas desses itens no balcão.",
+    "Reduzi a perda por validade em cerca de 30% ao aplicar o rodízio de lotes na área de químicos e lubrificantes."
+  ],
+  "mistakes": [
+    "Dizer que \"cuidava do estoque\" sem informar o tamanho: quantos itens, quantas notas por dia, qual o valor ou o tipo de mercadoria.",
+    "Não citar o sistema que usava. Mesmo que a empresa nova use outro, saber que você já lançou entrada e saída em ERP conta muito.",
+    "Deixar de fora os inventários. Se o seu balanço fechava com pouca diferença, esse é o melhor argumento do currículo.",
+    "Misturar estoquista com repositor, vendedor e caixa em uma função só, sem deixar claro em qual delas você passava a maior parte do tempo.",
+    "Dizer que opera empilhadeira sem ter feito o curso de operador. Se você só usa paleteira, escreva paleteira."
+  ],
+  "questions": [
+    {
+      "question": "Qual a diferença entre estoquista, almoxarife e auxiliar de logística no currículo?",
+      "answer": "Na prática as funções se misturam, e o nome muda conforme a empresa. Estoquista é mais usado no comércio, almoxarife na indústria e em obras, auxiliar de logística em centros de distribuição. Use no título o nome que está no anúncio da vaga, desde que as atividades sejam as que você de fato fazia, e mantenha na experiência o cargo registrado na carteira."
+    },
+    {
+      "question": "Preciso de curso de empilhadeira para ser estoquista?",
+      "answer": "Para a maioria das vagas de estoque de loja e de almoxarifado pequeno, não. Em depósitos com porta-paletes o curso de operador costuma ser pedido ou visto como diferencial. A norma de segurança sobre movimentação de materiais (NR-11) prevê treinamento específico para quem opera equipamento de transporte motorizado, então só diga que opera empilhadeira se foi treinado. Se você tem o curso, coloque o ano. Se não tem, destaque paleteira, carga manual e conferência."
+    },
+    {
+      "question": "Nunca trabalhei com estoque. O que posso colocar?",
+      "answer": "Vale qualquer rotina de guardar, contar e controlar: reposição em mercado, recebimento de mercadoria em comércio da família, controle de materiais em obra, organização de arquivo. Mostre que você lida bem com números e com sistema, cite um curso de Excel ou de logística básica e informe se pode pegar peso."
+    }
+  ],
+  "related": ["auxiliar-de-logistica", "repositor", "auxiliar-de-producao", "vendedor"],
+  "sources": [
+    {
+      "title": "NR-11: Transporte, Movimentação, Armazenagem e Manuseio de Materiais (Ministério do Trabalho e Emprego)",
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-11-nr-11",
+      "accessedOn": "2026-12-30"
+    }
+  ],
+  "example": {
+    "template": "compacto",
+    "color": "#17616e",
+    "resume": {
+      "personal": {
+        "name": "Wesley Moura Santana",
+        "jobTitle": "Estoquista",
+        "phone": "(11) 90000-0000",
+        "email": "wesley.santana@exemplo.com",
+        "city": "Guarulhos, SP (Cumbica)",
+        "linkedin": "",
+        "site": "",
+        "age": ""
+      },
+      "objective": "Estoquista em depósito de autopeças ou loja de departamentos, com experiência em recebimento, endereçamento e inventário.",
+      "summary": "Estoquista com 4 anos de experiência em depósito de autopeças e em loja de departamentos. Recebe e confere cerca de 15 notas fiscais por dia e cuida de um estoque de 6 mil itens. Fechou os dois últimos inventários com divergência abaixo de 0,5%.",
+      "experiences": [
+        {
+          "jobTitle": "Estoquista",
+          "company": "Autopeças Via Leste (empresa fictícia)",
+          "location": "Guarulhos, SP",
+          "start": "05/2023",
+          "end": "",
+          "current": true,
+          "description": "Recebimento e conferência de cerca de 15 notas fiscais por dia, com entrada no sistema ERP\nEndereçamento de 6 mil itens e separação de pedidos do balcão e das oficinas\nContagem cíclica semanal dos 200 itens de maior valor\nDois inventários gerais fechados com divergência abaixo de 0,5%"
+        },
+        {
+          "jobTitle": "Auxiliar de estoque",
+          "company": "Lojas Trianon (empresa fictícia)",
+          "location": "São Paulo, SP",
+          "start": "09/2022",
+          "end": "04/2023",
+          "current": false,
+          "description": "Descarga, etiquetagem e organização por grade de confecções e calçados\nAbastecimento do salão de vendas e atendimento a pedidos dos vendedores\nRegistro de avarias e preparo de devoluções ao fornecedor"
+        },
+        {
+          "jobTitle": "Repositor",
+          "company": "Mercado Bom Vizinho (empresa fictícia)",
+          "location": "Guarulhos, SP",
+          "start": "03/2021",
+          "end": "08/2022",
+          "current": false,
+          "description": "Reposição de mercearia e bebidas, com controle de validade e rodízio de produtos\nRecebimento de mercadoria no depósito e pedido de reabastecimento pelo coletor\nMontagem de pontas de gôndola e precificação em dias de oferta"
+        }
+      ],
+      "education": [
+        {
+          "course": "Ensino Médio completo",
+          "institution": "Escola Estadual Jardim das Nações (fictícia)",
+          "start": "",
+          "end": "2020",
+          "status": "Concluído",
+          "detail": ""
+        }
+      ],
+      "courses": [
+        {
+          "name": "Operador de Empilhadeira",
+          "institution": "Escola de qualificação profissional",
+          "year": "2024",
+          "hours": ""
+        },
+        {
+          "name": "Excel Intermediário",
+          "institution": "Curso livre on-line",
+          "year": "2023",
+          "hours": "30h"
+        }
+      ],
+      "languages": [],
+      "skills": [
+        "Recebimento e conferência",
+        "Sistema ERP",
+        "Endereçamento",
+        "Inventário",
+        "Separação de pedidos",
+        "Coletor de dados",
+        "Excel",
+        "Paleteira",
+        "Controle de validade"
+      ],
+      "additional": "Curso de operador de empilhadeira (2024)\nDisponibilidade para sábados e para inventários fora do horário"
+    }
+  }
+}

@@ -1,72 +1,75 @@
-// Editor de currículo. Tudo acontece no navegador: os dados ficam no localStorage e nunca são enviados.
-// Este arquivo só abre a sessão e liga as partes; cada assunto mora num editor-*.js.
+// Résumé editor. Everything happens in the browser: the data stays in localStorage and is never sent.
+// This file only opens the session and connects the parts; each subject lives in an editor-*.js.
 
-import { MODELOS } from './modelo.js';
-import { ligarAcoes } from './editor-acoes.js';
-import { escolherCorLivre, ligarFoto, renderAparencia } from './editor-aparencia.js';
-import { ligarImpressao } from './editor-baixar.js';
-import { ligarImportacao, renomearDocumento } from './editor-documentos.js';
-import { carregarExemplo, renderExemplos, slugValido } from './editor-exemplos.js';
-import { ligarFormulario } from './editor-formulario.js';
-import { criarEditor, doc, escolherProfissao, marcarSalvo, salvarAoSair } from './editor-nucleo.js';
-import { irParaAba, ligarAbas, ligarPrevia, tocar } from './editor-previa.js';
-import { renderTudo } from './editor-tela.js';
+import { LEGACY_KEYS } from './legacy-data.js';
+import { TEMPLATES } from './model.js';
+import { RESUMES_KEY } from './storage.js';
+import { setupActions } from './editor-actions.js';
+import { chooseCustomColor, setupPhoto, renderAppearance } from './editor-appearance.js';
+import { setupPrinting } from './editor-download.js';
+import { setupImport, renameDocument } from './editor-documents.js';
+import { loadExample, renderExamples, isValidSlug } from './editor-examples.js';
+import { setupForm } from './editor-form.js';
+import { createEditor, doc, chooseOccupation, markSaved, saveOnLeave } from './editor-core.js';
+import { goToTab, setupTabs, setupPreview, touch } from './editor-preview.js';
+import { renderAll } from './editor-screen.js';
 
-/** Campos soltos na página, fora do formulário do currículo. */
-function ligarCamposAvulsos(ed) {
+/** Loose fields on the page, outside the résumé form. */
+function setupLooseFields(ed) {
   document.addEventListener('input', ev => {
-    if (ev.target.id === 'cor-livre') escolherCorLivre(ed, ev.target);
-    if (ev.target.id === 'doc-renomear') renomearDocumento(ed, ev.target.value);
-    if (ev.target.id === 'exemplos-profissao') {
-      escolherProfissao(ed, ev.target.value);
-      renderExemplos(ed);
+    if (ev.target.id === 'custom-color') chooseCustomColor(ed, ev.target);
+    if (ev.target.id === 'doc-rename') renameDocument(ed, ev.target.value);
+    if (ev.target.id === 'examples-occupation') {
+      chooseOccupation(ed, ev.target.value);
+      renderExamples(ed);
     }
   });
 }
 
-/** Outra aba do mesmo site alterou os dados: recarrega para não sobrescrever. */
-function acompanharOutrasAbas(ed) {
+/** Another tab of the same site changed the data: reloads it so as not to overwrite. */
+function followOtherTabs(ed) {
   window.addEventListener('storage', ev => {
-    if (ev.key && ev.key.startsWith('curriculo-pronto:curriculos') && !ed.temporizadorSalvar) {
-      ed.estado = ed.armazenamento.carregar().estado;
-      renderTudo(ed);
+    const isResumes = ev.key === RESUMES_KEY || (ev.key === LEGACY_KEYS.resumes && ev.newValue);
+    if (isResumes && !ed.saveTimer) {
+      ed.state = ed.storage.load().state;
+      renderAll(ed);
     }
   });
 }
 
-async function iniciar(ed) {
+async function start(ed) {
   const params = new URLSearchParams(window.location.search);
-  const modelo = params.get('modelo');
-  const exemplo = params.get('exemplo');
-  const modeloExiste = MODELOS.some(m => m.id === modelo);
-  if (modeloExiste) {
-    doc(ed).modelo = modelo;
-    ed.armazenamento.salvar(ed.estado);
+  const template = params.get('modelo');
+  const example = params.get('exemplo');
+  const templateExists = TEMPLATES.some(m => m.id === template);
+  if (templateExists) {
+    doc(ed).template = template;
+    ed.storage.save(ed.state);
   }
-  renderTudo(ed);
-  marcarSalvo(ed, ed.armazenamento.salvar(ed.estado));
-  if (slugValido(exemplo)) {
-    const ok = await carregarExemplo(ed, exemplo);
-    if (ok && modeloExiste) {
-      doc(ed).modelo = modelo;
-      renderAparencia(ed);
-      tocar(ed);
+  renderAll(ed);
+  markSaved(ed, ed.storage.save(ed.state));
+  if (isValidSlug(example)) {
+    const ok = await loadExample(ed, example);
+    if (ok && templateExists) {
+      doc(ed).template = template;
+      renderAppearance(ed);
+      touch(ed);
     }
-    if (ok && window.matchMedia('(max-width: 999px)').matches) irParaAba(ed, 'previa');
+    if (ok && window.matchMedia('(max-width: 999px)').matches) goToTab(ed, 'preview');
   }
-  if (modelo || exemplo) window.history.replaceState(null, '', window.location.pathname);
-  document.documentElement.dataset.editorPronto = '1';
+  if (template || example) window.history.replaceState(null, '', window.location.pathname);
+  document.documentElement.dataset.editorReady = '1';
 }
 
-const ed = criarEditor();
-salvarAoSair(ed);
-ligarFormulario(ed);
-ligarAcoes(ed);
-ligarCamposAvulsos(ed);
-ligarFoto(ed);
-ligarPrevia(ed);
-ligarAbas(ed);
-ligarImpressao(ed);
-ligarImportacao(ed);
-acompanharOutrasAbas(ed);
-iniciar(ed);
+const ed = createEditor();
+saveOnLeave(ed);
+setupForm(ed);
+setupActions(ed);
+setupLooseFields(ed);
+setupPhoto(ed);
+setupPreview(ed);
+setupTabs(ed);
+setupPrinting(ed);
+setupImport(ed);
+followOtherTabs(ed);
+start(ed);

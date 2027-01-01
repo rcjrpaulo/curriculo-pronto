@@ -1,0 +1,175 @@
+{
+  "slug": "auxiliar-administrativo",
+  "occupation": "Auxiliar Administrativo",
+  "synonyms": ["auxiliar administrativa", "assistente administrativo", "auxiliar de escritório", "auxiliar adm"],
+  "area": "administrativo",
+  "description": "Modelo de currículo de auxiliar administrativo com exemplo preenchido, objetivos por setor, habilidades de escritório e erros que eliminam na triagem.",
+  "intro": "Vaga de auxiliar administrativo recebe centenas de currículos parecidos, e quem faz a triagem separa primeiro pelo setor: financeiro, compras, faturamento, departamento pessoal, almoxarifado. Depois confere se você cita as ferramentas que a empresa usa, principalmente Excel e sistema de gestão (ERP), e se há sinal de que o seu trabalho sai sem erro. Um currículo que diz \"rotinas administrativas\" e para aí não passa dessa fase. Funciona dizer quais rotinas, em que volume e com qual ferramenta: quantas notas você lançava por dia, quantos contratos arquivou, que planilha mantinha.",
+  "recruiter": [
+    "Setor em que você já trabalhou (financeiro, compras, faturamento, departamento pessoal, almoxarifado). \"Administrativo\" sozinho não diz nada.",
+    "Uso real de Excel: procura (PROCV ou PROCX), tabela dinâmica, filtros e fórmulas condicionais valem mais do que a palavra \"avançado\".",
+    "Sistema de gestão que você operou. Citar o nome do ERP ajuda quando a empresa usa o mesmo; se era sistema próprio, diga para que servia.",
+    "Volume de trabalho: notas fiscais lançadas, pedidos conferidos, atendimentos por telefone e e-mail em um dia comum.",
+    "Redação. Erro de português no currículo de quem vai escrever e-mail em nome da empresa costuma encerrar a leitura.",
+    "Tempo de casa e motivo das mudanças, porque a função lida com documentos e informações internas."
+  ],
+  "objectives": [
+    "Auxiliar administrativo no setor financeiro, com 3 anos de experiência em lançamento de notas, conciliação bancária e contas a pagar.",
+    "Atuar como auxiliar administrativo em compras ou faturamento, com domínio de Excel (PROCV e tabela dinâmica) e vivência em sistema ERP.",
+    "Primeira oportunidade como auxiliar administrativo. Concluí o técnico em Administração em 2026 e tenho prática em planilhas, arquivo e atendimento por telefone.",
+    "Auxiliar administrativo em clínica ou escritório de pequeno porte, para cuidar de agenda, recebimento de documentos, contas do mês e arquivo.",
+    "Auxiliar de departamento pessoal, com experiência em controle de ponto, conferência de benefícios e organização de documentos de admissão."
+  ],
+  "summaries": [
+    "Auxiliar administrativa com 4 anos de experiência em distribuidora e em escritório de contabilidade. Lanço em média 60 notas fiscais por dia em sistema ERP, faço conciliação bancária e mantenho a planilha de contas a pagar que a gerência usa no fechamento do mês. Excel no dia a dia com PROCV, tabela dinâmica e validação de dados.",
+    "Estou migrando do atendimento em loja para a área administrativa. Em três anos de comércio assumi tarefas de escritório: fechamento de caixa, controle de estoque em planilha e envio de documentos para a contabilidade. Concluí curso de Excel intermediário e de rotinas administrativas em 2026."
+  ],
+  "technicalSkills": [
+    "Excel (PROCV, tabela dinâmica, filtros)",
+    "Lançamento de notas fiscais",
+    "Sistema de gestão (ERP)",
+    "Contas a pagar e a receber",
+    "Conciliação bancária",
+    "Emissão de boletos e notas de serviço",
+    "Organização de arquivo físico e digital",
+    "Atendimento por telefone e e-mail",
+    "Controle de ponto e benefícios",
+    "Redação de e-mails e comunicados",
+    "Cotação e pedido de compras",
+    "Digitação e conferência de cadastros"
+  ],
+  "softSkills": [
+    "Atenção a detalhes",
+    "Organização de prazos",
+    "Sigilo com informações internas",
+    "Comunicação escrita clara",
+    "Capacidade de seguir procedimento",
+    "Iniciativa para avisar quando algo não fecha",
+    "Bom trato com colegas de outros setores"
+  ],
+  "verbs": [
+    "Lancei",
+    "Conferi",
+    "Organizei",
+    "Controlei",
+    "Emiti",
+    "Arquivei",
+    "Atualizei",
+    "Conciliei",
+    "Cadastrei",
+    "Agendei",
+    "Padronizei",
+    "Digitalizei"
+  ],
+  "achievements": [
+    "Lancei em média 60 notas fiscais de entrada por dia no ERP, com conferência de impostos e de centro de custo.",
+    "Montei planilha de contas a pagar com alerta de vencimento, que zerou o pagamento de juros por atraso em 2025.",
+    "Digitalizei e indexei cerca de 3 mil contratos do arquivo físico, o que reduziu a busca por um documento de horas para minutos.",
+    "Fiz a conciliação diária de 4 contas bancárias e apontei as diferenças ao financeiro antes do fechamento.",
+    "Padronizei o cadastro de fornecedores, eliminando perto de 200 registros duplicados."
+  ],
+  "mistakes": [
+    "Escrever só \"rotinas administrativas\" sem dizer quais. O recrutador não sabe se você lançava nota, atendia telefone ou fazia compras.",
+    "Colocar \"Pacote Office avançado\" e não saber fazer um PROCV no teste prático. Descreva o que você faz no Excel, não o nível.",
+    "Mandar o mesmo currículo para vaga de financeiro, de RH e de compras. Mude o objetivo e a ordem das atividades conforme o setor.",
+    "Deixar passar erro de digitação ou de concordância. Para uma função que vive de conferir dados, isso pesa mais do que em outras.",
+    "Listar dez cursos rápidos sem relação com escritório e deixar de fora o sistema que você realmente usou."
+  ],
+  "questions": [
+    {
+      "question": "Qual a diferença entre currículo de auxiliar e de assistente administrativo?",
+      "answer": "Na maioria das empresas, o assistente tem mais autonomia e responde por uma rotina inteira, enquanto o auxiliar executa tarefas com supervisão. Isso varia de empresa para empresa e não é regra fixa. No currículo, use o nome do cargo que está no anúncio e mostre o que você já resolvia sem precisar de conferência."
+    },
+    {
+      "question": "Como colocar Excel no currículo sem parecer exagero?",
+      "answer": "Troque o nível por tarefas. \"Excel: PROCV, tabela dinâmica, formatação condicional e gráficos\" é mais confiável do que \"Excel avançado\", e você consegue provar no teste. Se só usa soma, filtro e formatação, escreva isso e inclua o curso que está fazendo."
+    },
+    {
+      "question": "Sem experiência em escritório, o que vale colocar?",
+      "answer": "Tudo o que envolveu controle e papel: fechamento de caixa, planilha de estoque, organização de documentos em outro trabalho, tesouraria de igreja ou de grêmio estudantil, projeto do curso técnico. Curso de Excel e de rotinas administrativas ajuda, desde que você diga o que aprendeu a fazer."
+    }
+  ],
+  "related": ["recepcionista", "assistente-financeiro", "analista-de-rh", "estagiario-de-administracao", "atendente"],
+  "example": {
+    "template": "classico",
+    "color": "#1f4e79",
+    "resume": {
+      "personal": {
+        "name": "Tatiane Figueiredo Barcelos",
+        "jobTitle": "Auxiliar administrativa",
+        "phone": "(67) 90000-0000",
+        "email": "tatiane.barcelos@exemplo.com",
+        "city": "Campo Grande, MS (Jardim dos Estados)",
+        "linkedin": "",
+        "site": "",
+        "age": ""
+      },
+      "objective": "Auxiliar administrativa no setor financeiro ou de faturamento, com experiência em lançamento de notas, contas a pagar e conciliação bancária.",
+      "summary": "Auxiliar administrativa com 4 anos de experiência em distribuidora e em escritório de contabilidade. Lanço cerca de 60 notas fiscais por dia em sistema ERP, faço conciliação bancária e mantenho a planilha de contas a pagar usada no fechamento do mês.",
+      "experiences": [
+        {
+          "jobTitle": "Auxiliar administrativa",
+          "company": "Distribuidora Cerrado Verde (empresa fictícia)",
+          "location": "Campo Grande, MS",
+          "start": "05/2023",
+          "end": "",
+          "current": true,
+          "description": "Lançamento de cerca de 60 notas fiscais de entrada por dia no ERP\nConciliação diária de 4 contas bancárias e controle de contas a pagar\nPlanilha com alerta de vencimento que zerou os juros por atraso em 2025"
+        },
+        {
+          "jobTitle": "Auxiliar de escritório",
+          "company": "Escritório Contábil Ipê Roxo (empresa fictícia)",
+          "location": "Campo Grande, MS",
+          "start": "02/2021",
+          "end": "04/2023",
+          "current": false,
+          "description": "Recebimento, conferência e arquivo de documentos de 45 clientes\nEmissão de boletos e notas de serviço\nAtendimento por telefone e e-mail e agendamento de reuniões\nDigitalização de cerca de 3 mil documentos do arquivo físico"
+        }
+      ],
+      "education": [
+        {
+          "course": "Técnico em Administração",
+          "institution": "Escola Técnica Estadual do Planalto (fictícia)",
+          "start": "2019",
+          "end": "2020",
+          "status": "Concluído",
+          "detail": ""
+        },
+        {
+          "course": "Ensino Médio completo",
+          "institution": "Colégio Estadual Jardim das Acácias (fictícia)",
+          "start": "",
+          "end": "2018",
+          "status": "Concluído",
+          "detail": ""
+        }
+      ],
+      "courses": [
+        {
+          "name": "Excel Intermediário",
+          "institution": "Curso livre on-line",
+          "year": "2024",
+          "hours": "30h"
+        },
+        {
+          "name": "Rotinas de Contas a Pagar e a Receber",
+          "institution": "Curso livre on-line",
+          "year": "2023",
+          "hours": "16h"
+        }
+      ],
+      "languages": [],
+      "skills": [
+        "Excel (PROCV e tabela dinâmica)",
+        "Lançamento de notas fiscais",
+        "Sistema ERP",
+        "Contas a pagar e a receber",
+        "Conciliação bancária",
+        "Emissão de boletos",
+        "Arquivo físico e digital",
+        "Atendimento por telefone e e-mail"
+      ],
+      "additional": "Disponibilidade para horário comercial e para início imediato"
+    }
+  }
+}

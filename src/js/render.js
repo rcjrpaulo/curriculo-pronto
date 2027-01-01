@@ -1,122 +1,123 @@
-// Transforma os dados do currículo em HTML. É o mesmo código no editor (navegador) e no build (Node),
-// então o exemplo que aparece nas páginas é idêntico ao que o editor produz.
-// O texto sai como texto de verdade (nada de imagem), para o PDF ficar selecionável e legível por ATS.
+// Turns the résumé data into HTML. It is the same code in the editor (browser) and in the build (Node), so the
+// example shown on the pages is identical to what the editor produces.
+// The text comes out as real text (no images), so that the PDF is selectable and readable by an ATS.
 
-import { IDS_MODELOS, corValida, fotoValida, normalizarCurriculo } from './modelo.js';
-import { criarPartes, esc, urlSegura } from './render-partes.js';
+import { TEMPLATE_IDS, isValidColor, isValidPhoto, normalizeResume } from './model.js';
+import { createParts, esc, safeUrl } from './render-parts.js';
 
-export { esc, urlSegura };
+export { esc, safeUrl };
 
-function criarContexto(documento, opcoes) {
-  const h = Math.min(Math.max(Number(opcoes.h) || 2, 1), 4);
+function createContext(resumeDoc, options) {
+  const h = Math.min(Math.max(Number(options.h) || 2, 1), 4);
   return {
-    modelo: IDS_MODELOS.includes(documento.modelo) ? documento.modelo : 'classico',
-    cor: corValida(documento.cor) ? documento.cor : '#1f4e79',
-    blocos: criarPartes({
-      c: normalizarCurriculo(documento.curriculo),
-      foto: fotoValida(documento.foto) ? documento.foto : '',
-      rascunho: opcoes.rascunho === true,
+    template: TEMPLATE_IDS.includes(resumeDoc.template) ? resumeDoc.template : 'classico',
+    color: isValidColor(resumeDoc.color) ? resumeDoc.color : '#1f4e79',
+    blocks: createParts({
+      c: normalizeResume(resumeDoc.resume),
+      photo: isValidPhoto(resumeDoc.photo) ? resumeDoc.photo : '',
+      draft: options.draft === true,
       h,
     }),
   };
 }
 
-const MONTAGEM = {
+const LAYOUTS = {
   classico(b) {
     return (
-      `<header class="cv-topo">${b.nome()}${b.cargo()}${b.contatoLinha(' | ')}</header>` +
-      b.dicaVazio() +
-      b.objetivo() +
-      b.resumo() +
-      b.experiencias() +
-      b.formacao() +
-      b.cursos('Cursos e certificações') +
-      b.idiomas() +
-      b.habilidades() +
-      b.adicionais()
+      `<header class="cv-top">${b.name()}${b.jobTitle()}${b.contactLine(' | ')}</header>` +
+      b.emptyHint() +
+      b.objective() +
+      b.summary() +
+      b.experiences() +
+      b.education() +
+      b.courses('Cursos e certificações') +
+      b.languages() +
+      b.skills() +
+      b.additional()
     );
   },
   moderno(b) {
     return (
-      // O corpo vem antes no HTML para o nome ser a primeira coisa do PDF; a grade põe a coluna à esquerda.
-      `<div class="cv-corpo"><header class="cv-topo">${b.nome()}${b.cargo()}</header>` +
-      b.dicaVazio() +
-      b.objetivo() +
-      b.resumo('Perfil') +
-      b.experiencias('Experiência') +
-      b.formacao() +
-      b.cursos() +
-      b.adicionais() +
+      // The body comes first in the HTML so that the name is the first thing in the PDF; the grid puts the
+      // column on the left.
+      `<div class="cv-body"><header class="cv-top">${b.name()}${b.jobTitle()}</header>` +
+      b.emptyHint() +
+      b.objective() +
+      b.summary('Perfil') +
+      b.experiences('Experiência') +
+      b.education() +
+      b.courses() +
+      b.additional() +
       '</div>' +
-      `<div class="cv-lado">${b.foto()}${b.secao('contato', 'Contato', b.contatoLista(true))}${b.habilidades()}${b.idiomas()}</div>`
+      `<div class="cv-side">${b.photo()}${b.section('contact', 'Contato', b.contactList(true))}${b.skills()}${b.languages()}</div>`
     );
   },
   compacto(b) {
     return (
-      `<header class="cv-topo"><div class="cv-topo__id">${b.nome()}${b.cargo()}</div>${b.contatoLista(false)}</header>` +
-      b.dicaVazio() +
-      b.objetivo() +
-      b.resumo('Resumo') +
-      b.experiencias('Experiência') +
-      b.formacao() +
-      b.cursos() +
-      b.habilidades() +
-      b.idiomas() +
-      b.adicionais('Adicionais')
+      `<header class="cv-top"><div class="cv-top__id">${b.name()}${b.jobTitle()}</div>${b.contactList(false)}</header>` +
+      b.emptyHint() +
+      b.objective() +
+      b.summary('Resumo') +
+      b.experiences('Experiência') +
+      b.education() +
+      b.courses() +
+      b.skills() +
+      b.languages() +
+      b.additional('Adicionais')
     );
   },
   'primeiro-emprego'(b) {
     return (
-      `<header class="cv-topo">${b.foto()}<div class="cv-topo__id">${b.nome()}${b.cargo()}${b.contatoLinha(' · ')}</div></header>` +
-      b.dicaVazio() +
-      b.objetivo() +
-      b.resumo('Sobre mim') +
-      b.formacao('Formação escolar') +
-      b.cursos('Cursos e certificados') +
-      b.habilidades('O que eu sei fazer') +
-      b.idiomas() +
-      b.experiencias('Experiências e atividades') +
-      b.adicionais()
+      `<header class="cv-top">${b.photo()}<div class="cv-top__id">${b.name()}${b.jobTitle()}${b.contactLine(' · ')}</div></header>` +
+      b.emptyHint() +
+      b.objective() +
+      b.summary('Sobre mim') +
+      b.education('Formação escolar') +
+      b.courses('Cursos e certificados') +
+      b.skills('O que eu sei fazer') +
+      b.languages() +
+      b.experiences('Experiências e atividades') +
+      b.additional()
     );
   },
   executivo(b) {
     return (
-      `<header class="cv-topo">${b.nome()}${b.cargo()}${b.contatoLinha(' • ')}</header>` +
-      b.dicaVazio() +
-      b.resumo('Perfil profissional') +
-      b.objetivo() +
-      b.experiencias('Experiência profissional') +
-      b.formacao('Formação acadêmica') +
-      b.cursos('Formação complementar') +
-      b.habilidades('Competências') +
-      b.idiomas() +
-      b.adicionais()
+      `<header class="cv-top">${b.name()}${b.jobTitle()}${b.contactLine(' • ')}</header>` +
+      b.emptyHint() +
+      b.summary('Perfil profissional') +
+      b.objective() +
+      b.experiences('Experiência profissional') +
+      b.education('Formação acadêmica') +
+      b.courses('Formação complementar') +
+      b.skills('Competências') +
+      b.languages() +
+      b.additional()
     );
   },
   criativo(b) {
     return (
-      `<header class="cv-topo">${b.foto()}<div class="cv-topo__id">${b.nome()}${b.cargo()}${b.contatoLinha(' · ')}</div></header>` +
-      '<div class="cv-colunas">' +
-      `<div class="cv-corpo">${b.dicaVazio()}${b.resumo('Sobre mim')}${b.experiencias('Experiência')}${b.formacao()}</div>` +
-      `<div class="cv-lado">${b.objetivo()}${b.habilidades()}${b.idiomas()}${b.cursos()}${b.adicionais('Mais informações')}</div>` +
+      `<header class="cv-top">${b.photo()}<div class="cv-top__id">${b.name()}${b.jobTitle()}${b.contactLine(' · ')}</div></header>` +
+      '<div class="cv-columns">' +
+      `<div class="cv-body">${b.emptyHint()}${b.summary('Sobre mim')}${b.experiences('Experiência')}${b.education()}</div>` +
+      `<div class="cv-side">${b.objective()}${b.skills()}${b.languages()}${b.courses()}${b.additional('Mais informações')}</div>` +
       '</div>'
     );
   },
 };
 
-// documento: { modelo, cor, foto, curriculo }
-// opcoes: { h: nível do título do nome (padrão 2), rascunho: mostra textos de apoio quando vazio }
-export function renderCurriculo(documento, opcoes = {}) {
-  const ctx = criarContexto(documento || {}, opcoes);
-  const miolo = MONTAGEM[ctx.modelo](ctx.blocos);
-  // A cor vai em data-cor (e não em style="") para a página funcionar com uma política de
-  // segurança (CSP) que proíbe estilo em linha. Quem insere o HTML chama aplicarCores().
-  return `<article class="cv cv--${ctx.modelo}" data-cor="${ctx.cor}" lang="pt-BR">${miolo}</article>`;
+// document: { template, color, photo, resume }
+// options: { h: heading level of the name (default 2), draft: shows support texts when empty }
+export function renderResume(resumeDoc, options = {}) {
+  const ctx = createContext(resumeDoc || {}, options);
+  const inner = LAYOUTS[ctx.template](ctx.blocks);
+  // The color goes in data-color (and not in style="") so that the page works with a security policy (CSP) that
+  // forbids inline styles. Whoever inserts the HTML calls applyColors().
+  return `<article class="cv cv--${ctx.template}" data-color="${ctx.color}" lang="pt-BR">${inner}</article>`;
 }
 
-// Nome de arquivo sugerido: "Curriculo-Maria-Souza"
-export function nomeDeArquivo(documento, prefixo = 'Curriculo') {
-  const nome = String(documento?.curriculo?.pessoal?.nome || '')
+// Suggested file name: "Curriculo-Maria-Souza"
+export function fileName(resumeDoc, prefix = 'Curriculo') {
+  const name = String(resumeDoc?.resume?.personal?.name || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^A-Za-z0-9 ]+/g, ' ')
@@ -125,15 +126,15 @@ export function nomeDeArquivo(documento, prefixo = 'Curriculo') {
     .filter(Boolean)
     .slice(0, 4)
     .join('-');
-  return nome ? `${prefixo}-${nome}` : prefixo;
+  return name ? `${prefix}-${name}` : prefix;
 }
 
-// Aplica a cor de destaque de cada currículo dentro de "raiz" (no navegador).
-export function aplicarCores(raiz) {
-  const alvos =
-    raiz.matches && raiz.matches('.cv[data-cor]') ? [raiz] : Array.from(raiz.querySelectorAll('.cv[data-cor]'));
-  for (const cv of alvos) {
-    const cor = cv.getAttribute('data-cor');
-    if (corValida(cor)) cv.style.setProperty('--cor', cor);
+// Applies the highlight color of each résumé inside "root" (in the browser).
+export function applyColors(root) {
+  const targets =
+    root.matches && root.matches('.cv[data-color]') ? [root] : Array.from(root.querySelectorAll('.cv[data-color]'));
+  for (const cv of targets) {
+    const color = cv.getAttribute('data-color');
+    if (isValidColor(color)) cv.style.setProperty('--color', color);
   }
 }

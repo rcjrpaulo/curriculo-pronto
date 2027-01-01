@@ -1,11 +1,12 @@
-// Teste de ponta a ponta com o Chrome instalado na máquina (puppeteer-core), uma instância só.
-// Sobe o próprio servidor com dist/ sob o basePath, usa o site como uma pessoa usaria e confere:
-//   - nenhuma requisição sai da origem do site (LGPD: nada vai para terceiros por padrão);
-//   - nenhum erro de console nem violação da Content-Security-Policy;
-//   - preencher, trocar de modelo, recarregar (salvou?), PDF com texto de verdade, Word, .json;
-//   - arquivo importado malicioso, localStorage adulterado e parâmetros de URL hostis;
-//   - apagar dados, janela de preferências e, numa variante com anúncios, o consentimento opt-in.
-// Uso: npm run build && npm run e2e      (PORTA=8103 por padrão; CP_TMP muda a pasta temporária)
+// End-to-end test with the Chrome installed on the machine (puppeteer-core), a single instance.
+// Starts its own server with dist/ under the basePath, uses the site as a person would and checks:
+//   - no request leaves the site origin (LGPD, the Brazilian data protection law: nothing goes to third parties
+//   by default);
+//   - no console error and no Content-Security-Policy violation;
+//   - fill in, switch templates, reload (was it saved?), PDF with real text, Word, .json;
+//   - malicious imported file, tampered localStorage and hostile URL parameters;
+//   - deleting data, the preferences dialog and, in a variant with ads, the opt-in consent.
+// Usage: npm run build && npm run e2e      (PORT=8103 by default; CP_TMP changes the temporary folder)
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -13,639 +14,680 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
-import { caminhoDoChrome } from './lib/chrome.mjs';
-import { lerPdf, contarPaginas } from './lib/pdf.mjs';
-import { criarServidor } from './servir.mjs';
+import { chromePath } from './lib/chrome.mjs';
+import { readPdf, countPages } from './lib/pdf.mjs';
+import { createSiteServer } from './serve.mjs';
 
-const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cfg = JSON.parse(await readFile(path.join(raiz, 'site.config.json'), 'utf8'));
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const cfg = JSON.parse(await readFile(path.join(root, 'site.config.json'), 'utf8'));
 const basePath = String(cfg.basePath || '').replace(/\/$/, '');
-const porta = Number(process.env.PORTA || 8103);
-const origem = `http://localhost:${porta}`;
-const base = origem + basePath;
+const port = Number(process.env.PORT || 8103);
+const origin = `http://localhost:${port}`;
+const base = origin + basePath;
 const tmp = mkdtempSync(path.join(process.env.CP_TMP || os.tmpdir(), 'cp-e2e-'));
-const pastaDownloads = path.join(tmp, 'downloads');
-const pastaPdf = process.env.CP_SAIDA || path.join(tmp, 'pdf');
-for (const p of [pastaDownloads, pastaPdf]) execFileSync('mkdir', ['-p', p]);
+const downloadsDir = path.join(tmp, 'downloads');
+const pdfDir = process.env.CP_OUTPUT || path.join(tmp, 'pdf');
+for (const p of [downloadsDir, pdfDir]) execFileSync('mkdir', ['-p', p]);
 
-const CELULAR = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+const MOBILE = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const DESKTOP = { width: 1280, height: 900, deviceScaleFactor: 1 };
-const espera = ms => new Promise(r => setTimeout(r, ms));
+const wait = ms => new Promise(r => setTimeout(r, ms));
 
-// ---------- pequeno executor de passos ----------
-let feitos = 0;
-const falhas = [];
-function ok(condicao, mensagem) {
-  if (!condicao) throw new Error(mensagem);
+// ---------- small step runner ----------
+let passed = 0;
+const failures = [];
+function ok(condition, message) {
+  if (!condition) throw new Error(message);
 }
-async function passo(nome, fn) {
+async function step(name, fn) {
   try {
     await fn();
-    feitos++;
-    console.log(`  ok  ${nome}`);
+    passed++;
+    console.log(`  ok  ${name}`);
   } catch (e) {
-    falhas.push(`${nome}: ${e.message}`);
-    console.log(`FALHA ${nome}\n      ${e.message}`);
+    failures.push(`${name}: ${e.message}`);
+    console.log(`FAIL  ${name}\n      ${e.message}`);
   }
 }
 
-// ---------- vigia de rede e de console ----------
-const rede = { total: 0, externas: [], esperadas: [] };
-const consoleErros = [];
-async function vigiar(pagina, { origemPermitida = origem, terceirosEsperados = null } = {}) {
-  await pagina.setRequestInterception(true);
-  pagina.on('request', req => {
+// ---------- network and console watch ----------
+const network = { total: 0, external: [], expected: [] };
+const consoleErrors = [];
+async function watch(page, { allowedOrigin = origin, expectedThirdParties = null } = {}) {
+  await page.setRequestInterception(true);
+  page.on('request', req => {
     const url = req.url();
-    rede.total++;
-    if (/^(data|blob|about):/.test(url) || url.startsWith(origemPermitida + '/')) return req.continue();
-    // Tudo o que sairia da origem é barrado aqui e contado como falha, a não ser na variante
-    // com anúncios, depois do consentimento, em que a tentativa é o comportamento esperado.
-    if (terceirosEsperados && terceirosEsperados.ativo) rede.esperadas.push(url);
-    else rede.externas.push(`${url} (pedido por ${pagina.url()})`);
+    network.total++;
+    if (/^(data|blob|about):/.test(url) || url.startsWith(allowedOrigin + '/')) return req.continue();
+    // Everything that would leave the origin is blocked here and counted as a failure, except in the variant
+    // with ads, after consent, where the attempt is the expected behavior.
+    if (expectedThirdParties && expectedThirdParties.active) network.expected.push(url);
+    else network.external.push(`${url} (requested by ${page.url()})`);
     return req.abort();
   });
-  pagina.on('console', m => {
+  page.on('console', m => {
     if (m.type() !== 'error') return;
-    if (terceirosEsperados && terceirosEsperados.ativo && /ERR_FAILED|Failed to load resource/.test(m.text())) return;
-    consoleErros.push(`${m.text()} (em ${pagina.url()})`);
+    if (expectedThirdParties && expectedThirdParties.active && /ERR_FAILED|Failed to load resource/.test(m.text()))
+      return;
+    consoleErrors.push(`${m.text()} (at ${page.url()})`);
   });
-  pagina.on('pageerror', e => consoleErros.push(`${e.message} (em ${pagina.url()})`));
+  page.on('pageerror', e => consoleErrors.push(`${e.message} (at ${page.url()})`));
 }
 
-async function abrirEditor(pagina, consulta = '') {
-  await pagina.goto(`${base}/criar-curriculo/${consulta}`, { waitUntil: 'networkidle0' });
-  await pagina.waitForSelector('html[data-editor-pronto="1"]');
+async function openEditor(page, query = '') {
+  await page.goto(`${base}/criar-curriculo/${query}`, { waitUntil: 'networkidle0' });
+  await page.waitForSelector('html[data-editor-ready="1"]');
 }
-async function abrirSecao(pagina, id) {
-  const botao = `[data-acao="abrir-secao"][data-secao="${id}"]:not([data-rolar])`;
-  await pagina.waitForSelector(botao);
-  if ((await pagina.$eval(botao, b => b.getAttribute('aria-expanded'))) !== 'true') {
-    await pagina.$eval(botao, b => b.click());
+async function openSection(page, id) {
+  const button = `[data-action="open-section"][data-section="${id}"]:not([data-scroll])`;
+  await page.waitForSelector(button);
+  if ((await page.$eval(button, b => b.getAttribute('aria-expanded'))) !== 'true') {
+    await page.$eval(button, b => b.click());
   }
-  await pagina.waitForSelector(`${botao}[aria-expanded="true"]`);
+  await page.waitForSelector(`${button}[aria-expanded="true"]`);
 }
-async function digitar(pagina, caminho, valor) {
-  const seletor = `[data-caminho="${caminho}"]`;
-  await pagina.waitForSelector(seletor, { visible: true });
-  await pagina.$eval(seletor, c => c.scrollIntoView({ block: 'center' }));
-  await pagina.type(seletor, valor);
+async function type(page, route, value) {
+  const selector = `[data-path="${route}"]`;
+  await page.waitForSelector(selector, { visible: true });
+  await page.$eval(selector, c => c.scrollIntoView({ block: 'center' }));
+  await page.type(selector, value);
 }
-const clicar = (pagina, seletor) =>
-  pagina.evaluate(s => {
-    const alvo = [...document.querySelectorAll(s)].find(e => e.offsetParent !== null) || document.querySelector(s);
-    if (!alvo) throw new Error(`não achei ${s}`);
-    alvo.click();
-  }, seletor);
-const guardado = pagina => pagina.evaluate(() => window.localStorage.getItem('curriculo-pronto:curriculos:v1') || '');
-const semTransbordo = pagina => pagina.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
-async function gerarPdf(pagina, arquivo) {
-  // O botão "Baixar PDF" abre a impressão do navegador. Aqui a janela de impressão é trocada por
-  // um marcador e o PDF sai pelo mesmo motor de impressão do Chrome (o do --print-to-pdf).
-  await pagina.evaluate(() => {
-    window.__imprimiu = false;
+const click = (page, selector) =>
+  page.evaluate(s => {
+    const target = [...document.querySelectorAll(s)].find(e => e.offsetParent !== null) || document.querySelector(s);
+    if (!target) throw new Error(`could not find ${s}`);
+    target.click();
+  }, selector);
+const saved = page => page.evaluate(() => window.localStorage.getItem('curriculo-pronto:resumes:v2') || '');
+const hasNoOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+async function makePdf(page, file) {
+  // The "Baixar PDF" button opens the browser print dialog. Here the print dialog is replaced by a marker and
+  // the PDF comes out of the same Chrome print engine (the one behind --print-to-pdf).
+  await page.evaluate(() => {
+    window.__printed = false;
     window.print = () => {
-      window.__imprimiu = true;
+      window.__printed = true;
     };
   });
-  await clicar(pagina, '[data-acao="baixar-pdf"]');
-  await pagina.waitForFunction(() => window.__imprimiu === true);
-  await pagina.pdf({ path: arquivo, preferCSSPageSize: true, printBackground: true });
-  return arquivo;
+  await click(page, '[data-action="download-pdf"]');
+  await page.waitForFunction(() => window.__printed === true);
+  await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true });
+  return file;
 }
-async function esperarArquivo(sufixo, jaVistos) {
+async function waitForFile(suffix, alreadySeen) {
   for (let i = 0; i < 100; i++) {
-    const novo = readdirSync(pastaDownloads).find(n => n.endsWith(sufixo) && !jaVistos.has(n));
-    if (novo) {
-      await espera(150);
-      return path.join(pastaDownloads, novo);
+    const isNew = readdirSync(downloadsDir).find(n => n.endsWith(suffix) && !alreadySeen.has(n));
+    if (isNew) {
+      await wait(150);
+      return path.join(downloadsDir, isNew);
     }
-    await espera(100);
+    await wait(100);
   }
-  throw new Error(`o arquivo ${sufixo} não foi baixado`);
+  throw new Error(`the file ${suffix} was not downloaded`);
 }
 
-const PESSOA = {
-  nome: 'Marina Teste Figueiredo',
-  cargo: 'Auxiliar administrativo',
+const PERSON = {
+  name: 'Marina Teste Figueiredo',
+  jobTitle: 'Auxiliar administrativo',
   email: 'marina.figueiredo@exemplo.com.br',
-  cidade: 'Campinas, SP',
-  objetivo: 'Atuar como auxiliar administrativo, com foco em organização de documentos e atendimento.',
-  empresa: 'Papelaria Aurora Fictícia',
-  funcao: 'Atendente de loja',
-  tarefa: 'Atendi cerca de 60 clientes por dia e organizei o estoque.',
-  curso: 'Ensino Médio completo',
-  escola: 'Escola Estadual Exemplo',
-  habilidade: 'Pacote Office',
+  city: 'Campinas, SP',
+  objective: 'Atuar como auxiliar administrativo, com foco em organização de documentos e atendimento.',
+  company: 'Papelaria Aurora Fictícia',
+  role: 'Atendente de loja',
+  task: 'Atendi cerca de 60 clientes por dia e organizei o estoque.',
+  course: 'Ensino Médio completo',
+  school: 'Escola Estadual Exemplo',
+  skill: 'Pacote Office',
 };
 
-const servidor = criarServidor();
+const server = createSiteServer();
 await new Promise((resolve, reject) => {
-  servidor.once('error', e => reject(new Error(`não consegui abrir a porta ${porta}: ${e.message}`)));
-  servidor.listen(porta, '127.0.0.1', resolve);
+  server.once('error', e => reject(new Error(`could not open port ${port}: ${e.message}`)));
+  server.listen(port, '127.0.0.1', resolve);
 });
-let servidorAds = null;
-const navegador = await puppeteer.launch({
-  executablePath: caminhoDoChrome(),
+let adsServer = null;
+const browser = await puppeteer.launch({
+  executablePath: chromePath(),
   headless: true,
-  userDataDir: path.join(tmp, 'perfil'),
-  // CP_SEM_SANDBOX=1 para ambientes (contêiner, CI) em que o Chrome não consegue criar a própria sandbox.
-  args: ['--disable-gpu', ...(process.env.CP_SEM_SANDBOX === '1' ? ['--no-sandbox'] : [])],
+  userDataDir: path.join(tmp, 'profile'),
+  // CP_NO_SANDBOX=1 for environments (container, CI) where Chrome cannot create its own sandbox.
+  args: ['--disable-gpu', ...(process.env.CP_NO_SANDBOX === '1' ? ['--no-sandbox'] : [])],
 });
 
 try {
-  const pagina = await navegador.newPage();
-  await vigiar(pagina);
-  const cdp = await pagina.createCDPSession();
-  await cdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: pastaDownloads });
+  const page = await browser.newPage();
+  await watch(page);
+  const cdp = await page.createCDPSession();
+  await cdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadsDir });
 
-  console.log('\nCelular (390x844)');
-  await pagina.setViewport(CELULAR);
+  console.log('\nMobile (390x844)');
+  await page.setViewport(MOBILE);
 
-  await passo('home abre e "Criar meu currículo" leva ao editor em um toque', async () => {
-    await pagina.goto(`${base}/`, { waitUntil: 'networkidle0' });
-    ok(await semTransbordo(pagina), 'a home tem rolagem horizontal no celular');
-    const destino = await pagina.evaluate(() => {
+  await step('home opens and "Criar meu currículo" leads to the editor in one tap', async () => {
+    await page.goto(`${base}/`, { waitUntil: 'networkidle0' });
+    ok(await hasNoOverflow(page), 'the home page scrolls horizontally on mobile');
+    const destination = await page.evaluate(() => {
       const a = [...document.querySelectorAll('main a')].find(e => /Criar meu currículo/i.test(e.textContent));
       return a ? a.getAttribute('href') : null;
     });
-    ok(destino && destino.includes('/criar-curriculo/'), `botão principal aponta para ${destino}`);
+    ok(destination && destination.includes('/criar-curriculo/'), `the main button points to ${destination}`);
     await Promise.all([
-      pagina.waitForNavigation({ waitUntil: 'networkidle0' }),
-      pagina.evaluate(h => document.querySelector(`main a[href="${h}"]`).click(), destino),
+      page.waitForNavigation({ waitUntil: 'networkidle0' }),
+      page.evaluate(h => document.querySelector(`main a[href="${h}"]`).click(), destination),
     ]);
-    await pagina.waitForSelector('html[data-editor-pronto="1"]');
-    ok(await semTransbordo(pagina), 'o editor tem rolagem horizontal no celular');
+    await page.waitForSelector('html[data-editor-ready="1"]');
+    ok(await hasNoOverflow(page), 'the editor scrolls horizontally on mobile');
   });
 
-  await passo('preenche dados pessoais, objetivo, experiência, formação e habilidade', async () => {
-    await abrirSecao(pagina, 'pessoal');
-    await digitar(pagina, 'pessoal.nome', PESSOA.nome);
-    await digitar(pagina, 'pessoal.cargo', PESSOA.cargo);
-    await digitar(pagina, 'pessoal.telefone', '19987654321');
-    await digitar(pagina, 'pessoal.email', PESSOA.email);
-    await digitar(pagina, 'pessoal.cidade', PESSOA.cidade);
-    const telefone = await pagina.$eval('[data-caminho="pessoal.telefone"]', c => c.value);
-    ok(telefone === '(19) 98765-4321', `máscara de telefone deu "${telefone}"`);
+  await step('fills in personal data, objective, experience, education and skill', async () => {
+    await openSection(page, 'personal');
+    await type(page, 'personal.name', PERSON.name);
+    await type(page, 'personal.jobTitle', PERSON.jobTitle);
+    await type(page, 'personal.phone', '19987654321');
+    await type(page, 'personal.email', PERSON.email);
+    await type(page, 'personal.city', PERSON.city);
+    const phone = await page.$eval('[data-path="personal.phone"]', c => c.value);
+    ok(phone === '(19) 98765-4321', `the phone mask gave "${phone}"`);
 
-    await abrirSecao(pagina, 'objetivo');
-    await digitar(pagina, 'objetivo', PESSOA.objetivo);
+    await openSection(page, 'objective');
+    await type(page, 'objective', PERSON.objective);
 
-    await abrirSecao(pagina, 'experiencias');
-    await clicar(pagina, '[data-acao="adicionar"][data-lista="experiencias"]');
-    await digitar(pagina, 'experiencias.0.cargo', PESSOA.funcao);
-    await digitar(pagina, 'experiencias.0.empresa', PESSOA.empresa);
-    await digitar(pagina, 'experiencias.0.inicio', '032022');
-    await digitar(pagina, 'experiencias.0.fim', '082024');
-    await digitar(pagina, 'experiencias.0.descricao', PESSOA.tarefa);
-    const inicio = await pagina.$eval('[data-caminho="experiencias.0.inicio"]', c => c.value);
-    ok(inicio === '03/2022', `máscara de data deu "${inicio}"`);
+    await openSection(page, 'experiences');
+    await click(page, '[data-action="add"][data-list="experiences"]');
+    await type(page, 'experiences.0.jobTitle', PERSON.role);
+    await type(page, 'experiences.0.company', PERSON.company);
+    await type(page, 'experiences.0.start', '032022');
+    await type(page, 'experiences.0.end', '082024');
+    await type(page, 'experiences.0.description', PERSON.task);
+    const start = await page.$eval('[data-path="experiences.0.start"]', c => c.value);
+    ok(start === '03/2022', `the date mask gave "${start}"`);
 
-    await abrirSecao(pagina, 'formacao');
-    await clicar(pagina, '[data-acao="adicionar"][data-lista="formacao"]');
-    await digitar(pagina, 'formacao.0.curso', PESSOA.curso);
-    await digitar(pagina, 'formacao.0.instituicao', PESSOA.escola);
-    await digitar(pagina, 'formacao.0.fim', '2021');
+    await openSection(page, 'education');
+    await click(page, '[data-action="add"][data-list="education"]');
+    await type(page, 'education.0.course', PERSON.course);
+    await type(page, 'education.0.institution', PERSON.school);
+    await type(page, 'education.0.end', '2021');
 
-    await abrirSecao(pagina, 'habilidades');
-    await pagina.waitForSelector('#nova-habilidade', { visible: true });
-    await pagina.type('#nova-habilidade', PESSOA.habilidade);
-    await clicar(pagina, '[data-acao="hab-adicionar"]');
-    await pagina.waitForFunction(
-      h => (window.localStorage.getItem('curriculo-pronto:curriculos:v1') || '').includes(h),
+    await openSection(page, 'skills');
+    await page.waitForSelector('#new-skill', { visible: true });
+    await page.type('#new-skill', PERSON.skill);
+    await click(page, '[data-action="skill-add"]');
+    await page.waitForFunction(
+      h => (window.localStorage.getItem('curriculo-pronto:resumes:v2') || '').includes(h),
       {},
-      PESSOA.habilidade
+      PERSON.skill
     );
   });
 
-  await passo('aba "Ver currículo" mostra a folha com os dados', async () => {
-    await clicar(pagina, '[data-aba-botao="previa"]');
-    await pagina.waitForSelector('#folha .cv', { visible: true });
-    const texto = await pagina.$eval('#folha .cv', e => e.textContent);
-    for (const trecho of [PESSOA.nome, PESSOA.empresa, PESSOA.escola, PESSOA.habilidade])
-      ok(texto.includes(trecho), `a prévia não mostra "${trecho}"`);
-    const largura = await pagina.$eval('#folha', e => e.getBoundingClientRect().width);
-    ok(largura > 250 && largura <= 390, `folha com ${largura}px no celular`);
-    ok(await semTransbordo(pagina), 'a aba da prévia tem rolagem horizontal');
+  await step('the "Ver currículo" tab shows the sheet with the data', async () => {
+    await click(page, '[data-tab-button="preview"]');
+    await page.waitForSelector('#sheet .cv', { visible: true });
+    const text = await page.$eval('#sheet .cv', e => e.textContent);
+    for (const fragment of [PERSON.name, PERSON.company, PERSON.school, PERSON.skill])
+      ok(text.includes(fragment), `the preview does not show "${fragment}"`);
+    const width = await page.$eval('#sheet', e => e.getBoundingClientRect().width);
+    ok(width > 250 && width <= 390, `sheet with ${width} px on mobile`);
+    ok(await hasNoOverflow(page), 'the preview tab scrolls horizontally');
   });
 
-  await passo('troca de modelo e de cor', async () => {
-    await clicar(pagina, '[data-acao="modelo"][data-modelo="moderno"]');
-    await pagina.waitForSelector('#folha .cv.cv--moderno');
-    const cores = await pagina.$$eval('[data-acao="cor"]', bs => bs.map(b => b.dataset.cor));
-    ok(cores.length >= 5, 'menos de 5 cores para escolher');
-    await clicar(pagina, `[data-acao="cor"][data-cor="${cores[2]}"]`);
-    await pagina.waitForFunction(c => document.querySelector('#folha .cv').dataset.cor === c, {}, cores[2]);
-    await pagina.waitForFunction(() =>
-      /"modelo":"moderno"/.test(window.localStorage.getItem('curriculo-pronto:curriculos:v1') || '')
+  await step('switches template and color', async () => {
+    await click(page, '[data-action="template"][data-template="moderno"]');
+    await page.waitForSelector('#sheet .cv.cv--moderno');
+    const colors = await page.$$eval('[data-action="color"]', bs => bs.map(b => b.dataset.color));
+    ok(colors.length >= 5, 'fewer than 5 colors to choose from');
+    await click(page, `[data-action="color"][data-color="${colors[2]}"]`);
+    await page.waitForFunction(c => document.querySelector('#sheet .cv').dataset.color === c, {}, colors[2]);
+    await page.waitForFunction(() =>
+      /"template":"moderno"/.test(window.localStorage.getItem('curriculo-pronto:resumes:v2') || '')
     );
   });
 
-  await passo('recarrega a página e está tudo salvo', async () => {
-    await pagina.reload({ waitUntil: 'networkidle0' });
-    await pagina.waitForSelector('html[data-editor-pronto="1"]');
-    const nome = await pagina.$eval('[data-caminho="pessoal.nome"]', c => c.value);
-    ok(nome === PESSOA.nome, `depois de recarregar o nome é "${nome}"`);
-    ok(await pagina.$('#folha .cv.cv--moderno'), 'o modelo escolhido não foi guardado');
-    const texto = await pagina.$eval('#folha .cv', e => e.textContent);
-    ok(
-      texto.includes(PESSOA.empresa) && texto.includes(PESSOA.tarefa),
-      'a experiência não voltou depois de recarregar'
-    );
+  await step('reloads the page and everything is saved', async () => {
+    await page.reload({ waitUntil: 'networkidle0' });
+    await page.waitForSelector('html[data-editor-ready="1"]');
+    const name = await page.$eval('[data-path="personal.name"]', c => c.value);
+    ok(name === PERSON.name, `after reloading the name is "${name}"`);
+    ok(await page.$('#sheet .cv.cv--moderno'), 'the chosen template was not stored');
+    const text = await page.$eval('#sheet .cv', e => e.textContent);
+    ok(text.includes(PERSON.company) && text.includes(PERSON.task), 'the experience did not come back after reloading');
   });
 
-  await passo('verificador lista melhorias objetivas', async () => {
-    await clicar(pagina, '[data-aba-botao="verificar"]');
-    await pagina.waitForSelector('#lista-avisos', { visible: true });
-    const resumo = await pagina.$eval('#resumo-avisos', e => e.textContent.trim());
-    ok(resumo.length > 10, 'o verificador não escreveu o resumo');
-    ok(!/nota|pontuação|score/i.test(resumo), `o verificador não deve dar nota: "${resumo}"`);
+  await step('the checker lists objective improvements', async () => {
+    await click(page, '[data-tab-button="check"]');
+    await page.waitForSelector('#notice-list', { visible: true });
+    const summary = await page.$eval('#notice-summary', e => e.textContent.trim());
+    ok(summary.length > 10, 'the checker did not write the summary');
+    ok(!/nota|pontuação|score/i.test(summary), `the checker must not give a score: "${summary}"`);
   });
 
-  let pdfDoFluxo = null;
-  await passo('PDF pelo botão "Baixar PDF": texto de verdade, na ordem certa, em 1 página A4', async () => {
-    pdfDoFluxo = await gerarPdf(pagina, path.join(pastaPdf, 'fluxo-moderno.pdf'));
-    const pdf = lerPdf(pdfDoFluxo);
-    ok(pdf, 'sem pdftotext nem PDFKit para ler o PDF');
-    const t = pdf.texto.replace(/\s+/g, ' ');
-    for (const trecho of [
-      PESSOA.nome,
-      PESSOA.email,
+  let flowPdf = null;
+  await step('PDF from the "Baixar PDF" button: real text, in the right order, on 1 A4 page', async () => {
+    flowPdf = await makePdf(page, path.join(pdfDir, 'moderno-flow.pdf'));
+    const pdf = readPdf(flowPdf);
+    ok(pdf, 'no pdftotext and no PDFKit to read the PDF');
+    const t = pdf.text.replace(/\s+/g, ' ');
+    for (const fragment of [
+      PERSON.name,
+      PERSON.email,
       '(19) 98765-4321',
-      PESSOA.empresa,
-      PESSOA.tarefa,
-      PESSOA.escola,
-      PESSOA.habilidade,
+      PERSON.company,
+      PERSON.task,
+      PERSON.school,
+      PERSON.skill,
     ]) {
-      ok(t.includes(trecho), `o PDF não tem o texto "${trecho}" (${pdf.ferramenta})`);
+      ok(t.includes(fragment), `the PDF does not have the text "${fragment}" (${pdf.tool})`);
     }
     ok(
-      t.indexOf(PESSOA.nome) < t.indexOf(PESSOA.empresa) && t.indexOf(PESSOA.empresa) < t.indexOf(PESSOA.escola),
-      'ordem de leitura do PDF: nome, experiência, formação'
+      t.indexOf(PERSON.name) < t.indexOf(PERSON.company) && t.indexOf(PERSON.company) < t.indexOf(PERSON.school),
+      'PDF reading order: name, experience, education'
     );
-    ok(pdf.paginas === 1, `o PDF saiu com ${pdf.paginas} páginas`);
-    const caixa = /\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)/.exec(readFileSync(pdfDoFluxo).toString('latin1'));
+    ok(pdf.pages === 1, `the PDF came out with ${pdf.pages} pages`);
+    const box = /\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)/.exec(readFileSync(flowPdf).toString('latin1'));
     ok(
-      caixa && Math.abs(Number(caixa[1]) - 595) < 2 && Math.abs(Number(caixa[2]) - 842) < 2,
-      `página fora do A4: ${caixa && caixa.slice(1).join('x')}`
+      box && Math.abs(Number(box[1]) - 595) < 2 && Math.abs(Number(box[2]) - 842) < 2,
+      `page outside A4: ${box && box.slice(1).join('x')}`
     );
   });
 
-  await passo('baixa o Word (.docx) com o texto dentro', async () => {
-    const antes = new Set(readdirSync(pastaDownloads));
-    await clicar(pagina, '[data-aba-botao="previa"]');
-    await clicar(pagina, '[data-acao="baixar-docx"]');
-    const arquivo = await esperarArquivo('.docx', antes);
-    const bytes = readFileSync(arquivo);
-    ok(bytes.subarray(0, 2).toString('latin1') === 'PK', 'o .docx não é um zip');
+  await step('downloads the Word file (.docx) with the text inside', async () => {
+    const before = new Set(readdirSync(downloadsDir));
+    await click(page, '[data-tab-button="preview"]');
+    await click(page, '[data-action="download-docx"]');
+    const file = await waitForFile('.docx', before);
+    const bytes = readFileSync(file);
+    ok(bytes.subarray(0, 2).toString('latin1') === 'PK', 'the .docx is not a zip');
     ok(
-      bytes.includes(Buffer.from(PESSOA.nome, 'utf8')) && bytes.includes(Buffer.from('word/document.xml')),
-      'o .docx não tem o nome ou o document.xml'
+      bytes.includes(Buffer.from(PERSON.name, 'utf8')) && bytes.includes(Buffer.from('word/document.xml')),
+      'the .docx does not have the name or the document.xml'
     );
-    execFileSync('unzip', ['-tq', arquivo], { stdio: 'ignore' });
+    execFileSync('unzip', ['-tq', file], { stdio: 'ignore' });
   });
 
-  let exportado = null;
-  await passo('exporta o currículo em .json', async () => {
-    const antes = new Set(readdirSync(pastaDownloads));
-    await clicar(pagina, '[data-acao="abrir-curriculos"]');
-    await pagina.waitForSelector('#dlg-curriculos[open]');
-    await clicar(pagina, '[data-acao="doc-exportar"]');
-    exportado = JSON.parse(readFileSync(await esperarArquivo('.json', antes), 'utf8'));
+  let exported = null;
+  await step('exports the résumé as .json', async () => {
+    const before = new Set(readdirSync(downloadsDir));
+    await click(page, '[data-action="open-resumes"]');
+    await page.waitForSelector('#dlg-resumes[open]');
+    await click(page, '[data-action="doc-export"]');
+    exported = JSON.parse(readFileSync(await waitForFile('.json', before), 'utf8'));
     ok(
-      exportado.curriculos.length === 1 && exportado.curriculos[0].curriculo.pessoal.nome === PESSOA.nome,
-      'o .json exportado não tem o currículo'
-    );
-  });
-
-  await passo('importa arquivo malicioso sem executar nada (XSS, javascript:, __proto__, foto falsa)', async () => {
-    const ataque = '<img src=x onerror="window.__xss=1">';
-    const doc = structuredClone(exportado.curriculos[0]);
-    doc.titulo = `${ataque}"><script>window.__xss=2</script>`;
-    doc.modelo = '"><svg onload=window.__xss=3>';
-    doc.cor = 'red;background:url(https://exemplo.invalid/x)';
-    doc.foto = 'data:text/html;base64,PHNjcmlwdD53aW5kb3cuX194c3M9NDwvc2NyaXB0Pg==';
-    doc.id = '__proto__';
-    doc.curriculo.pessoal.nome = ataque;
-    doc.curriculo.pessoal.linkedin = 'javascript:window.__xss=5';
-    doc.curriculo.pessoal.site = 'data:text/html,<script>window.__xss=6</script>';
-    doc.curriculo.objetivo = '</textarea><script>window.__xss=7</script>';
-    doc.curriculo.habilidades = [ataque, '"><iframe src=https://exemplo.invalid>'];
-    doc.curriculo.experiencias[0].descricao = `${ataque}\n- <b onmouseover=window.__xss=8>item</b>`;
-    doc.curriculo.campoQueNaoExiste = { x: 1 };
-    const arquivo = path.join(tmp, 'malicioso.json');
-    const texto = JSON.stringify({ formato: exportado.formato, versao: exportado.versao, curriculos: [doc] }).replace(
-      '{"formato"',
-      '{"__proto__":{"poluido":1},"constructor":{"prototype":{"poluido":1}},"formato"'
-    );
-    writeFileSync(arquivo, texto);
-    const campo = await pagina.$('#arquivo-importar');
-    await campo.uploadFile(arquivo);
-    await pagina.waitForFunction(() => /importado/.test(document.querySelector('#aviso').textContent));
-    await espera(400);
-    const r = await pagina.evaluate(() => ({
-      xss: window.__xss,
-      poluido: {}.poluido,
-      imagens: document.querySelectorAll('img[src="x"], iframe, svg[onload]').length,
-      scripts: [...document.scripts].filter(s => !s.src && s.type !== 'application/ld+json').length,
-      linksRuins: [...document.querySelectorAll('a[href]')].filter(a =>
-        /^(javascript|data|vbscript):/i.test(a.getAttribute('href'))
-      ).length,
-      comEventos: [...document.querySelectorAll('*')].filter(e => [...e.attributes].some(a => a.name.startsWith('on')))
-        .length,
-      nomeNaFolha: document.querySelector('#folha .cv').textContent.includes('<img src=x onerror="window.__xss=1">'),
-      modelo: document.querySelector('#folha .cv').className,
-      cor: document.querySelector('#folha .cv').dataset.cor,
-      foto: document.querySelectorAll('#folha img').length,
-      guardado: window.localStorage.getItem('curriculo-pronto:curriculos:v1'),
-    }));
-    ok(r.xss === undefined, `código do arquivo importado rodou (__xss=${r.xss})`);
-    ok(r.poluido === undefined, 'Object.prototype foi poluído pelo arquivo importado');
-    ok(
-      r.imagens === 0 && r.scripts === 0 && r.comEventos === 0,
-      `HTML do arquivo entrou na página (${JSON.stringify(r)})`
-    );
-    ok(r.linksRuins === 0, 'um link javascript:/data: do arquivo virou link na página');
-    ok(r.nomeNaFolha, 'o texto malicioso deveria aparecer como texto puro na folha');
-    ok(
-      /cv--(classico|moderno|compacto|primeiro-emprego|executivo|criativo)$/.test(r.modelo.trim().split(/\s+/).pop()),
-      `modelo inválido aceito: ${r.modelo}`
-    );
-    ok(/^#[0-9a-f]{6}$/i.test(r.cor), `cor inválida aceita: ${r.cor}`);
-    const docsGuardados = Object.values(JSON.parse(r.guardado).docs);
-    ok(r.foto === 0 && docsGuardados.every(d => d.foto === ''), 'foto que não é imagem foi aceita');
-    ok(
-      docsGuardados.every(d => /^c[a-z0-9]{8,30}$/.test(d.id)),
-      'id vindo do arquivo foi aceito'
-    );
-    ok(
-      !r.guardado.includes('campoQueNaoExiste') && !r.guardado.includes('"__proto__"'),
-      'campo desconhecido do arquivo foi guardado'
+      exported.resumes.length === 1 && exported.resumes[0].resume.personal.name === PERSON.name,
+      'the exported .json does not have the résumé'
     );
   });
 
-  await passo('recusa arquivo que não é currículo e arquivo grande demais, sem perder o que havia', async () => {
-    const antes = await guardado(pagina);
-    for (const [nome, conteudo, esperado] of [
-      ['nao-e-json.json', '<html><script>window.__xss=9</script>', /não é um \.json válido/],
-      ['outro.json', '{"qualquer":"coisa"}', /não foi exportado/],
-      ['enorme.json', `{"formato":"x","lixo":"${'a'.repeat(8_100_000)}"}`, /grande demais/],
-    ]) {
-      const arquivo = path.join(tmp, nome);
-      writeFileSync(arquivo, conteudo);
-      await pagina.$eval('#aviso', e => (e.textContent = ''));
-      await (await pagina.$('#arquivo-importar')).uploadFile(arquivo);
-      await pagina.waitForFunction(() => document.querySelector('#aviso').textContent.length > 5);
-      const aviso = await pagina.$eval('#aviso', e => e.textContent);
-      ok(esperado.test(aviso), `${nome}: aviso inesperado "${aviso}"`);
+  await step(
+    'imports a malicious file without running anything (XSS, javascript:, __proto__, fake photo)',
+    async () => {
+      const attack = '<img src=x onerror="window.__xss=1">';
+      const doc = structuredClone(exported.resumes[0]);
+      doc.title = `${attack}"><script>window.__xss=2</script>`;
+      doc.template = '"><svg onload=window.__xss=3>';
+      doc.color = 'red;background:url(https://exemplo.invalid/x)';
+      doc.photo = 'data:text/html;base64,PHNjcmlwdD53aW5kb3cuX194c3M9NDwvc2NyaXB0Pg==';
+      doc.id = '__proto__';
+      doc.resume.personal.name = attack;
+      doc.resume.personal.linkedin = 'javascript:window.__xss=5';
+      doc.resume.personal.site = 'data:text/html,<script>window.__xss=6</script>';
+      doc.resume.objective = '</textarea><script>window.__xss=7</script>';
+      doc.resume.skills = [attack, '"><iframe src=https://exemplo.invalid>'];
+      doc.resume.experiences[0].description = `${attack}\n- <b onmouseover=window.__xss=8>item</b>`;
+      doc.resume.unknownField = { x: 1 };
+      const file = path.join(tmp, 'malicious.json');
+      const text = JSON.stringify({ format: exported.format, version: exported.version, resumes: [doc] }).replace(
+        '{"format"',
+        '{"__proto__":{"polluted":1},"constructor":{"prototype":{"polluted":1}},"format"'
+      );
+      writeFileSync(file, text);
+      const field = await page.$('#import-file');
+      await field.uploadFile(file);
+      await page.waitForFunction(() => /importado/.test(document.querySelector('#notice').textContent));
+      await wait(400);
+      const r = await page.evaluate(() => ({
+        xss: window.__xss,
+        polluted: {}.polluted,
+        images: document.querySelectorAll('img[src="x"], iframe, svg[onload]').length,
+        scripts: [...document.scripts].filter(s => !s.src && s.type !== 'application/ld+json').length,
+        badLinks: [...document.querySelectorAll('a[href]')].filter(a =>
+          /^(javascript|data|vbscript):/i.test(a.getAttribute('href'))
+        ).length,
+        withEvents: [...document.querySelectorAll('*')].filter(e =>
+          [...e.attributes].some(a => a.name.startsWith('on'))
+        ).length,
+        nameOnSheet: document.querySelector('#sheet .cv').textContent.includes('<img src=x onerror="window.__xss=1">'),
+        template: document.querySelector('#sheet .cv').className,
+        color: document.querySelector('#sheet .cv').dataset.color,
+        photo: document.querySelectorAll('#sheet img').length,
+        saved: window.localStorage.getItem('curriculo-pronto:resumes:v2'),
+      }));
+      ok(r.xss === undefined, `code from the imported file ran (__xss=${r.xss})`);
+      ok(r.polluted === undefined, 'Object.prototype was polluted by the imported file');
+      ok(
+        r.images === 0 && r.scripts === 0 && r.withEvents === 0,
+        `HTML from the file got into the page (${JSON.stringify(r)})`
+      );
+      ok(r.badLinks === 0, 'a javascript:/data: link from the file became a link on the page');
+      ok(r.nameOnSheet, 'the malicious text should appear as plain text on the sheet');
+      ok(
+        /cv--(classico|moderno|compacto|primeiro-emprego|executivo|criativo)$/.test(
+          r.template.trim().split(/\s+/).pop()
+        ),
+        `invalid template accepted: ${r.template}`
+      );
+      ok(/^#[0-9a-f]{6}$/i.test(r.color), `invalid color accepted: ${r.color}`);
+      const savedDocs = Object.values(JSON.parse(r.saved).docs);
+      ok(r.photo === 0 && savedDocs.every(d => d.photo === ''), 'a photo that is not an image was accepted');
+      ok(
+        savedDocs.every(d => /^c[a-z0-9]{8,30}$/.test(d.id)),
+        'an id coming from the file was accepted'
+      );
+      ok(
+        !r.saved.includes('unknownField') && !r.saved.includes('"__proto__"'),
+        'an unknown field of the file was stored'
+      );
     }
-    ok((await guardado(pagina)) === antes, 'um arquivo recusado mudou os dados guardados');
-    ok((await pagina.evaluate(() => window.__xss)) === undefined, 'arquivo recusado executou código');
-  });
+  );
 
-  await passo('localStorage adulterado não quebra o editor nem injeta HTML', async () => {
-    for (const valor of [
-      '{{{ isto não é json',
+  await step(
+    'refuses a file that is not a résumé and a file that is too large, without losing what was there',
+    async () => {
+      const before = await saved(page);
+      for (const [name, content, expected] of [
+        ['not-json.json', '<html><script>window.__xss=9</script>', /não é um \.json válido/],
+        ['other.json', '{"any":"thing"}', /não foi exportado/],
+        ['huge.json', `{"format":"x","junk":"${'a'.repeat(8_100_000)}"}`, /grande demais/],
+      ]) {
+        const file = path.join(tmp, name);
+        writeFileSync(file, content);
+        await page.$eval('#notice', e => (e.textContent = ''));
+        await (await page.$('#import-file')).uploadFile(file);
+        await page.waitForFunction(() => document.querySelector('#notice').textContent.length > 5);
+        const notice = await page.$eval('#notice', e => e.textContent);
+        ok(expected.test(notice), `${name}: unexpected notice "${notice}"`);
+      }
+      ok((await saved(page)) === before, 'a refused file changed the stored data');
+      ok((await page.evaluate(() => window.__xss)) === undefined, 'a refused file ran code');
+    }
+  );
+
+  await step('tampered localStorage does not break the editor nor inject HTML', async () => {
+    for (const value of [
+      '{{{ this is not json',
       '"<img src=x onerror=window.__xss=10>"',
       JSON.stringify({
-        versao: 1,
-        ativo: '__proto__',
-        ordem: ['constructor', 'cabc12345', 'naoexiste'],
+        version: 1,
+        active: '__proto__',
+        order: ['constructor', 'cabc12345', 'doesnotexist'],
         docs: {
-          constructor: { id: 'constructor', curriculo: {} },
+          constructor: { id: 'constructor', resume: {} },
           cabc12345: {
             id: 'cabc12345',
-            titulo: '<img src=x onerror=window.__xss=11>',
-            modelo: 'x" onload="window.__xss=12',
-            cor: 'javascript:1',
-            foto: 'javascript:window.__xss=13',
-            curriculo: {
-              pessoal: { nome: { toString: 1 }, site: 'javascript:window.__xss=14' },
-              experiencias: 'não é lista',
-              habilidades: [1, null, { a: 1 }, '<script>window.__xss=15</script>'],
+            title: '<img src=x onerror=window.__xss=11>',
+            template: 'x" onload="window.__xss=12',
+            color: 'javascript:1',
+            photo: 'javascript:window.__xss=13',
+            resume: {
+              personal: { name: { toString: 1 }, site: 'javascript:window.__xss=14' },
+              experiences: 'not a list',
+              skills: [1, null, { a: 1 }, '<script>window.__xss=15</script>'],
             },
           },
         },
       }),
-      JSON.stringify({ versao: 1, ordem: 'x'.repeat(50000), docs: 'x'.repeat(50000) }),
+      JSON.stringify({ version: 1, order: 'x'.repeat(50000), docs: 'x'.repeat(50000) }),
     ]) {
-      await pagina.evaluate(v => window.localStorage.setItem('curriculo-pronto:curriculos:v1', v), valor);
-      await pagina.reload({ waitUntil: 'networkidle0' });
-      await pagina.waitForSelector('html[data-editor-pronto="1"]');
-      const r = await pagina.evaluate(() => ({
+      await page.evaluate(v => window.localStorage.setItem('curriculo-pronto:resumes:v2', v), value);
+      await page.reload({ waitUntil: 'networkidle0' });
+      await page.waitForSelector('html[data-editor-ready="1"]');
+      const r = await page.evaluate(() => ({
         xss: window.__xss,
-        ruins:
+        bad:
           document.querySelectorAll('img[src="x"], [onload], [onerror]').length +
           [...document.querySelectorAll('a[href]')].filter(a => /^javascript:/i.test(a.getAttribute('href'))).length,
-        folha: Boolean(document.querySelector('#folha .cv')),
+        sheet: Boolean(document.querySelector('#sheet .cv')),
       }));
-      ok(r.xss === undefined && r.ruins === 0, `dado adulterado virou código ou HTML (${JSON.stringify(r)})`);
-      ok(r.folha, 'o editor não abriu com o localStorage adulterado');
+      ok(r.xss === undefined && r.bad === 0, `tampered data became code or HTML (${JSON.stringify(r)})`);
+      ok(r.sheet, 'the editor did not open with the tampered localStorage');
     }
   });
 
-  await passo(
-    'parâmetros de URL hostis são ignorados (sem erro, sem redirecionamento, sem requisição externa)',
-    async () => {
-      for (const consulta of [
-        '?modelo=%3Cscript%3Ewindow.__xss%3D20%3C%2Fscript%3E&exemplo=..%2F..%2F..%2Fetc%2Fpasswd',
-        '?exemplo=https%3A%2F%2Fexemplo.invalid%2Fx.json&modelo=__proto__',
-        '?exemplo=%2F%2Fexemplo.invalid%2Fx&next=https%3A%2F%2Fexemplo.invalid&url=javascript%3Aalert(1)',
-        `?exemplo=${'a'.repeat(500)}`,
-      ]) {
-        await abrirEditor(pagina, consulta);
-        ok(new URL(pagina.url()).origin === origem, `saiu da origem: ${pagina.url()}`);
-        ok((await pagina.evaluate(() => window.__xss)) === undefined, 'parâmetro de URL executou código');
-        ok(await pagina.$('#folha .cv'), 'o editor não abriu');
-      }
-      await abrirEditor(pagina, '?modelo=executivo');
-      ok(await pagina.$('#folha .cv.cv--executivo'), '?modelo=executivo não escolheu o modelo');
+  await step('hostile URL parameters are ignored (no error, no redirect, no external request)', async () => {
+    for (const query of [
+      '?modelo=%3Cscript%3Ewindow.__xss%3D20%3C%2Fscript%3E&exemplo=..%2F..%2F..%2Fetc%2Fpasswd',
+      '?exemplo=https%3A%2F%2Fexemplo.invalid%2Fx.json&modelo=__proto__',
+      '?exemplo=%2F%2Fexemplo.invalid%2Fx&next=https%3A%2F%2Fexemplo.invalid&url=javascript%3Aalert(1)',
+      `?exemplo=${'a'.repeat(500)}`,
+    ]) {
+      await openEditor(page, query);
+      ok(new URL(page.url()).origin === origin, `left the origin: ${page.url()}`);
+      ok((await page.evaluate(() => window.__xss)) === undefined, 'a URL parameter ran code');
+      ok(await page.$('#sheet .cv'), 'the editor did not open');
     }
-  );
+    await openEditor(page, '?modelo=executivo');
+    ok(await page.$('#sheet .cv.cv--executivo'), '?modelo=executivo did not choose the template');
+  });
 
-  await passo('"Apagar tudo" no editor limpa currículos e foto do aparelho', async () => {
-    await clicar(pagina, '[data-acao="abrir-curriculos"]');
-    await pagina.waitForSelector('#dlg-curriculos[open]');
-    await clicar(pagina, '[data-acao="apagar-tudo"]');
-    await pagina.waitForSelector('#dlg-confirma[open]');
-    await clicar(pagina, '#confirma-sim');
-    await pagina.waitForFunction(
-      n => !(window.localStorage.getItem('curriculo-pronto:curriculos:v1') || '').includes(n),
+  await step('"Apagar tudo" in the editor clears résumés and photo from the device', async () => {
+    await click(page, '[data-action="open-resumes"]');
+    await page.waitForSelector('#dlg-resumes[open]');
+    await click(page, '[data-action="delete-all"]');
+    await page.waitForSelector('#dlg-confirm[open]');
+    await click(page, '#confirm-yes');
+    await page.waitForFunction(
+      n => !(window.localStorage.getItem('curriculo-pronto:resumes:v2') || '').includes(n),
       {},
-      PESSOA.nome
+      PERSON.name
     );
-    const g = await guardado(pagina);
-    ok(!g.includes('onerror') && !g.includes('Marina'), 'sobrou dado depois de apagar tudo');
+    const g = await saved(page);
+    ok(!g.includes('onerror') && !g.includes('Marina'), 'data was left after deleting everything');
   });
 
-  await passo('gerador de carta e de mensagem funcionam e guardam só no aparelho', async () => {
-    await pagina.goto(`${base}/gerador-de-carta-de-apresentacao/`, { waitUntil: 'networkidle0' });
-    ok(await semTransbordo(pagina), 'gerador de carta com rolagem horizontal no celular');
-    const campos = await pagina.$$eval('[data-campo]', cs =>
-      cs.filter(c => c.tagName === 'INPUT' && c.type === 'text').map(c => c.dataset.campo)
+  await step('the letter and message generators work and store only on the device', async () => {
+    await page.goto(`${base}/gerador-de-carta-de-apresentacao/`, { waitUntil: 'networkidle0' });
+    ok(await hasNoOverflow(page), 'letter generator scrolls horizontally on mobile');
+    const fields = await page.$$eval('[data-field]', cs =>
+      cs.filter(c => c.tagName === 'INPUT' && c.type === 'text').map(c => c.dataset.field)
     );
-    ok(campos.length >= 3, `poucos campos na carta: ${campos}`);
-    await pagina.type(`[data-campo="${campos[0]}"]`, '<b>Marina</b> Teste');
-    await espera(300);
-    const saida = await pagina.$eval('#saida-corpo', e => ('value' in e ? e.value : e.textContent));
-    ok(saida.includes('<b>Marina</b> Teste'), 'a carta não usou o nome digitado como texto');
-    ok((await pagina.$$('#saida-corpo b')).length === 0, 'o texto digitado virou HTML na carta');
-    await pagina.goto(`${base}/gerador-de-email-para-enviar-curriculo/`, { waitUntil: 'networkidle0' });
+    ok(fields.length >= 3, `few fields in the letter: ${fields}`);
+    await page.type(`[data-field="${fields[0]}"]`, '<b>Marina</b> Teste');
+    await wait(300);
+    const output = await page.$eval('#output-body', e => ('value' in e ? e.value : e.textContent));
+    ok(output.includes('<b>Marina</b> Teste'), 'the letter did not use the typed name as text');
+    ok((await page.$$('#output-body b')).length === 0, 'the typed text became HTML in the letter');
+    await page.goto(`${base}/gerador-de-email-para-enviar-curriculo/`, { waitUntil: 'networkidle0' });
     ok(
-      (await pagina.$eval('#saida-corpo', e => ('value' in e ? e.value : e.textContent))).length > 40,
-      'o gerador de mensagem não escreveu nada'
+      (await page.$eval('#output-body', e => ('value' in e ? e.value : e.textContent))).length > 40,
+      'the message generator did not write anything'
     );
   });
 
-  await passo('página de profissão: "Usar este exemplo" abre o editor preenchido', async () => {
-    await pagina.goto(`${base}/curriculo-de-vendedor/`, { waitUntil: 'networkidle0' });
-    ok(await semTransbordo(pagina), 'página de profissão com rolagem horizontal no celular');
-    const href = await pagina.evaluate(() => {
+  await step('occupation page: "Usar este exemplo" opens the editor filled in', async () => {
+    await page.goto(`${base}/curriculo-de-vendedor/`, { waitUntil: 'networkidle0' });
+    ok(await hasNoOverflow(page), 'occupation page scrolls horizontally on mobile');
+    const href = await page.evaluate(() => {
       const a = [...document.querySelectorAll('a')].find(e => /Usar este exemplo/i.test(e.textContent));
       return a ? a.href : null;
     });
-    ok(href && href.includes('/criar-curriculo/?exemplo=vendedor'), `link do exemplo: ${href}`);
-    await pagina.goto(href, { waitUntil: 'networkidle0' });
-    await pagina.waitForSelector('html[data-editor-pronto="1"]');
-    await pagina.waitForFunction(() => document.querySelector('[data-caminho="pessoal.nome"]')?.value.length > 3);
-    ok((await pagina.$eval('#folha .cv', e => e.textContent.length)) > 400, 'o exemplo não preencheu a folha');
+    ok(href && href.includes('/criar-curriculo/?exemplo=vendedor'), `example link: ${href}`);
+    await page.goto(href, { waitUntil: 'networkidle0' });
+    await page.waitForSelector('html[data-editor-ready="1"]');
+    await page.waitForFunction(() => document.querySelector('[data-path="personal.name"]')?.value.length > 3);
+    ok((await page.$eval('#sheet .cv', e => e.textContent.length)) > 400, 'the example did not fill the sheet');
   });
 
-  await passo('privacidade: "Apagar meus dados deste aparelho" limpa o armazenamento do site', async () => {
-    await pagina.goto(`${base}/privacidade/`, { waitUntil: 'networkidle0' });
-    await pagina.evaluate(() => {
-      window.localStorage.setItem('curriculo-pronto:carta:v1', '{"nome":"x"}');
-      window.localStorage.setItem('outro-site:chave', 'não é nosso');
+  await step('privacy: "Apagar meus dados deste aparelho" clears the site storage', async () => {
+    await page.goto(`${base}/privacidade/`, { waitUntil: 'networkidle0' });
+    await page.evaluate(() => {
+      window.localStorage.setItem('curriculo-pronto:letter:v2', '{"name":"x"}');
+      window.localStorage.setItem('other-site:key', 'not ours');
     });
     ok(
-      (await pagina.evaluate(
+      (await page.evaluate(
         () => Object.keys(window.localStorage).filter(k => k.startsWith('curriculo-pronto:')).length
       )) >= 2,
-      'não havia dados para apagar'
+      'there was no data to delete'
     );
-    pagina.once('dialog', d => d.accept());
-    await clicar(pagina, '[data-apagar-dados]');
-    await pagina.waitForFunction(
+    page.once('dialog', d => d.accept());
+    await click(page, '[data-delete-data]');
+    await page.waitForFunction(
       () => Object.keys(window.localStorage).filter(k => k.startsWith('curriculo-pronto:')).length === 0
     );
     ok(
-      (await pagina.evaluate(() => window.localStorage.getItem('outro-site:chave'))) === 'não é nosso',
-      'apagou chave que não é do site'
+      (await page.evaluate(() => window.localStorage.getItem('other-site:key'))) === 'not ours',
+      'deleted a key that does not belong to the site'
     );
-    await pagina.evaluate(() => window.localStorage.removeItem('outro-site:chave'));
-    const registros = await pagina.evaluate(async () =>
+    await page.evaluate(() => window.localStorage.removeItem('other-site:key'));
+    const registrations = await page.evaluate(async () =>
       'serviceWorker' in navigator ? (await navigator.serviceWorker.getRegistrations()).length : 0
     );
-    ok(registros === 0, 'o site registrou um service worker');
+    ok(registrations === 0, 'the site registered a service worker');
     ok(
-      /Endereço compartilhado com outros sites/.test(await pagina.$eval('main', m => m.textContent)) ===
+      /Endereço compartilhado com outros sites/.test(await page.$eval('main', m => m.textContent)) ===
         /\.github\.io$/.test(new URL(cfg.baseUrl).host),
-      'aviso de endereço compartilhado fora do esperado na política'
+      'the shared address warning is not as expected in the policy'
     );
   });
 
-  await passo('rodapé: "Preferências de privacidade" abre a janela, sem nada para autorizar por padrão', async () => {
-    await pagina.goto(`${base}/`, { waitUntil: 'networkidle0' });
-    ok(!(await pagina.$('.consentimento')), 'a faixa de consentimento apareceu sem anúncios configurados');
-    await clicar(pagina, 'footer [data-abrir-preferencias]');
-    await pagina.waitForSelector('dialog.pref[open]');
-    const texto = await pagina.$eval('dialog.pref', e => e.textContent);
+  await step('data written by the first version of the site (keys in Portuguese) opens in full', async () => {
+    // Captured from that version. Seeded on a page that does not read the keys, then the real screens open.
+    const first = JSON.parse(await readFile(path.join(root, 'tests/fixtures/first-version.json'), 'utf8'));
+    await page.evaluate(storage => {
+      for (const [k, v] of Object.entries(storage))
+        window.localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+    }, first.storage);
+    for (const [address, text] of [
+      ['gerador-de-carta-de-apresentacao', first.letterText],
+      ['gerador-de-email-para-enviar-curriculo', first.messageText],
+    ]) {
+      await page.goto(`${base}/${address}/`, { waitUntil: 'networkidle0' });
+      const body = await page.$eval('#output-body', c => c.value);
+      // the letter starts with the city and today's date
+      const withoutDate = t => t.replace(/^(.*), \d+ de .* de \d{4}/, '$1');
+      ok(withoutDate(body) === withoutDate(text), `${address}: the old draft gave another text`);
+    }
+    await openEditor(page);
+    const sheet = await page.$eval('#sheet', e => e.textContent);
+    for (const t of ['Ana Lima', 'Repositora', 'Guarujá', 'Excel', 'Inglês', 'CNH B'])
+      ok(sheet.includes(t), `"${t}" did not arrive in the editor`);
+    ok(await page.$('#sheet .cv--moderno img'), 'the template or the photo was lost');
+    const keys = await page.evaluate(() => Object.keys(window.localStorage).sort().join());
     ok(
-      /Apagar meus dados deste aparelho/.test(texto) && /não usa cookies/.test(texto),
-      'janela de preferências incompleta'
+      keys ===
+        'curriculo-pronto:letter:v2,curriculo-pronto:message:v2,curriculo-pronto:profissao,curriculo-pronto:resumes:v2',
+      `keys after the migration: ${keys}`
     );
+    const before = await saved(page);
+    const file = path.join(tmp, 'first-version.json');
+    writeFileSync(file, JSON.stringify(first.file));
+    await (await page.$('#import-file')).uploadFile(file);
+    await page.waitForFunction(
+      n => JSON.parse(window.localStorage.getItem('curriculo-pronto:resumes:v2')).order.length === n,
+      {},
+      JSON.parse(before).order.length + first.file.curriculos.length
+    );
+    await page.evaluate(() => window.localStorage.clear());
+  });
+
+  await step('footer: "Preferências de privacidade" opens the dialog, with nothing to allow by default', async () => {
+    await page.goto(`${base}/`, { waitUntil: 'networkidle0' });
+    ok(!(await page.$('.consent')), 'the consent banner appeared without configured ads');
+    await click(page, 'footer [data-open-preferences]');
+    await page.waitForSelector('dialog.pref[open]');
+    const text = await page.$eval('dialog.pref', e => e.textContent);
+    ok(/Apagar meus dados deste aparelho/.test(text) && /não usa cookies/.test(text), 'incomplete preferences dialog');
     ok(
-      (await pagina.$$('dialog.pref input[type="checkbox"]')).length === 0,
-      'há caixas de consentimento sem terceiros configurados'
+      (await page.$$('dialog.pref input[type="checkbox"]')).length === 0,
+      'there are consent checkboxes without configured third parties'
     );
   });
 
-  await passo('largura de 320 px sem rolagem horizontal (home, editor, profissão, guia)', async () => {
-    await pagina.setViewport({ ...CELULAR, width: 320, height: 640 });
-    for (const caminho of [
+  await step('320 px width without horizontal scrolling (home, editor, occupation, guide)', async () => {
+    await page.setViewport({ ...MOBILE, width: 320, height: 640 });
+    for (const route of [
       '/',
       '/criar-curriculo/',
       '/curriculo-de-vendedor/',
       '/guias/como-fazer-um-curriculo/',
       '/privacidade/',
     ]) {
-      await pagina.goto(base + caminho, { waitUntil: 'networkidle0' });
+      await page.goto(base + route, { waitUntil: 'networkidle0' });
       ok(
-        await semTransbordo(pagina),
-        `${caminho} transborda em 320 px (${await pagina.evaluate(() => document.documentElement.scrollWidth)} px)`
+        await hasNoOverflow(page),
+        `${route} overflows at 320 px (${await page.evaluate(() => document.documentElement.scrollWidth)} px)`
       );
     }
   });
 
   console.log('\nDesktop (1280x900)');
-  await pagina.setViewport(DESKTOP);
+  await page.setViewport(DESKTOP);
 
-  await passo('editor no desktop mostra formulário e folha lado a lado', async () => {
-    await abrirEditor(pagina, '?exemplo=vendedor');
-    await pagina.waitForFunction(() => document.querySelector('[data-caminho="pessoal.nome"]')?.value.length > 3);
-    const r = await pagina.evaluate(() => {
-      const f = document.querySelector('#painel-form').getBoundingClientRect();
-      const p = document.querySelector('#folha').getBoundingClientRect();
-      return { form: f.width, folha: p.width, lado: p.left >= f.right - 1 };
+  await step('editor on desktop shows form and sheet side by side', async () => {
+    await openEditor(page, '?exemplo=vendedor');
+    await page.waitForFunction(() => document.querySelector('[data-path="personal.name"]')?.value.length > 3);
+    const r = await page.evaluate(() => {
+      const f = document.querySelector('#panel-form').getBoundingClientRect();
+      const p = document.querySelector('#sheet').getBoundingClientRect();
+      return { form: f.width, sheet: p.width, side: p.left >= f.right - 1 };
     });
-    ok(r.form > 300 && r.folha > 300 && r.lado, `disposição do desktop: ${JSON.stringify(r)}`);
+    ok(r.form > 300 && r.sheet > 300 && r.side, `desktop layout: ${JSON.stringify(r)}`);
   });
 
-  const modelos = await pagina.$$eval('[data-acao="modelo"]', bs => bs.map(b => b.dataset.modelo));
-  await passo(`os ${modelos.length} modelos geram PDF A4 com texto de verdade e na ordem de leitura`, async () => {
-    ok(modelos.length === 6, `esperava 6 modelos, achei ${modelos.length}`);
-    const { nome, empresa } = await pagina.evaluate(() => {
-      const estado = JSON.parse(window.localStorage.getItem('curriculo-pronto:curriculos:v1'));
-      const c = estado.docs[estado.ativo].curriculo;
-      return { nome: c.pessoal.nome, empresa: c.experiencias[0].empresa };
+  const templates = await page.$$eval('[data-action="template"]', bs => bs.map(b => b.dataset.template));
+  await step(`the ${templates.length} templates generate an A4 PDF with real text and in reading order`, async () => {
+    ok(templates.length === 6, `expected 6 templates, found ${templates.length}`);
+    const { name, company } = await page.evaluate(() => {
+      const state = JSON.parse(window.localStorage.getItem('curriculo-pronto:resumes:v2'));
+      const c = state.docs[state.active].resume;
+      return { name: c.personal.name, company: c.experiences[0].company };
     });
-    const resumo = [];
-    for (const m of modelos) {
-      await clicar(pagina, `[data-acao="modelo"][data-modelo="${m}"]`);
-      await pagina.waitForSelector(`#folha .cv.cv--${m}`);
-      const arquivo = await gerarPdf(pagina, path.join(pastaPdf, `vendedor-${m}.pdf`));
-      const pdf = lerPdf(arquivo) || { texto: null, paginas: contarPaginas(arquivo) };
-      if (pdf.texto !== null) {
-        // sem diferenciar maiúsculas: alguns modelos mostram o nome e os títulos em caixa alta
-        const t = pdf.texto.replace(/\s+/g, ' ').toLowerCase();
+    const summary = [];
+    for (const m of templates) {
+      await click(page, `[data-action="template"][data-template="${m}"]`);
+      await page.waitForSelector(`#sheet .cv.cv--${m}`);
+      const file = await makePdf(page, path.join(pdfDir, `vendedor-${m}.pdf`));
+      const pdf = readPdf(file) || { text: null, pages: countPages(file) };
+      if (pdf.text !== null) {
+        // case insensitive: some templates show the name and the headings in uppercase
+        const t = pdf.text.replace(/\s+/g, ' ').toLowerCase();
         ok(
-          t.includes(nome.toLowerCase()) && t.includes(empresa.toLowerCase()),
-          `modelo ${m}: o PDF não tem o nome ou a empresa`
+          t.includes(name.toLowerCase()) && t.includes(company.toLowerCase()),
+          `template ${m}: the PDF does not have the name or the company`
         );
         ok(
-          t.indexOf(nome.toLowerCase()) < t.indexOf(empresa.toLowerCase()),
-          `modelo ${m}: ordem de leitura trocada no PDF`
+          t.indexOf(name.toLowerCase()) < t.indexOf(company.toLowerCase()),
+          `template ${m}: reading order swapped in the PDF`
         );
         ok(
           /experiência/.test(t) && /formação/.test(t) && /objetivo/.test(t),
-          `modelo ${m}: títulos de seção ilegíveis no PDF (letras separadas?)`
+          `template ${m}: section headings illegible in the PDF (letters split apart?)`
         );
       }
-      // No próprio modelo o exemplo tem de caber em 1 página (passo seguinte); nos outros, até 2.
-      ok(pdf.paginas >= 1 && pdf.paginas <= 2, `modelo ${m}: o exemplo saiu com ${pdf.paginas} páginas`);
-      resumo.push(`${m}=${pdf.paginas}p`);
+      // In its own template the example must fit on 1 page (next step); in the others, up to 2.
+      ok(pdf.pages >= 1 && pdf.pages <= 2, `template ${m}: the example came out with ${pdf.pages} pages`);
+      summary.push(`${m}=${pdf.pages}p`);
     }
-    console.log(`      ${resumo.join('  ')}`);
+    console.log(`      ${summary.join('  ')}`);
   });
 
-  await passo('os exemplos de profissão cabem em 1 página A4 no modelo em que aparecem', async () => {
-    const slugs = readdirSync(path.join(raiz, 'conteudo/profissoes'))
+  await step('the occupation examples fit on 1 A4 page in the template where they appear', async () => {
+    const slugs = readdirSync(path.join(root, 'content/occupations'))
       .filter(n => n.endsWith('.json'))
       .map(n => n.replace(/\.json$/, ''));
-    ok(slugs.length >= 40, `só ${slugs.length} profissões`);
-    const estouros = [];
+    ok(slugs.length >= 40, `only ${slugs.length} occupations`);
+    const overflows = [];
     for (const slug of slugs) {
-      const resposta = await pagina.goto(`${base}/curriculo-de-${slug}/`, { waitUntil: 'domcontentloaded' });
-      ok(resposta.status() === 200, `/curriculo-de-${slug}/ respondeu ${resposta.status()}`);
-      await pagina.waitForSelector('.cv');
-      // Proporção altura/largura da folha: 297/210 quando cabe em uma página (independe da escala).
-      const folhas = await pagina.$eval('.cv', cv => cv.scrollHeight / cv.offsetWidth / (297 / 210));
-      if (folhas > 1.003) estouros.push(`${slug} (${folhas.toFixed(2)} página)`);
+      const response = await page.goto(`${base}/curriculo-de-${slug}/`, { waitUntil: 'domcontentloaded' });
+      ok(response.status() === 200, `/curriculo-de-${slug}/ answered ${response.status()}`);
+      await page.waitForSelector('.cv');
+      // Height/width ratio of the sheet: 297/210 when it fits on one page (independent of the scale).
+      const sheets = await page.$eval('.cv', cv => cv.scrollHeight / cv.offsetWidth / (297 / 210));
+      if (sheets > 1.003) overflows.push(`${slug} (${sheets.toFixed(2)} page)`);
     }
-    ok(estouros.length === 0, `exemplos que passam de uma página: ${estouros.join(', ')}`);
+    ok(overflows.length === 0, `examples that go over one page: ${overflows.join(', ')}`);
   });
 
-  await passo('páginas de conteúdo abrem sem erro e sem pedir nada fora da origem', async () => {
-    for (const caminho of [
+  await step('content pages open without errors and without requesting anything outside the origin', async () => {
+    for (const route of [
       '/',
       '/modelos-de-curriculo/',
       '/curriculo-de-jovem-aprendiz/',
@@ -659,27 +701,27 @@ try {
       '/privacidade/',
       '/pagina-que-nao-existe/',
     ]) {
-      const resposta = await pagina.goto(base + caminho, { waitUntil: 'networkidle0' });
-      const esperado = caminho === '/pagina-que-nao-existe/' ? 404 : 200;
-      ok(resposta.status() === esperado, `${caminho} respondeu ${resposta.status()}`);
-      ok((await pagina.$$('h1')).length === 1, `${caminho} sem um h1 único`);
-      const csp = await pagina.$eval('meta[http-equiv="Content-Security-Policy"]', m => m.content).catch(() => '');
+      const response = await page.goto(base + route, { waitUntil: 'networkidle0' });
+      const expected = route === '/pagina-que-nao-existe/' ? 404 : 200;
+      ok(response.status() === expected, `${route} answered ${response.status()}`);
+      ok((await page.$$('h1')).length === 1, `${route} without a single h1`);
+      const csp = await page.$eval('meta[http-equiv="Content-Security-Policy"]', m => m.content).catch(() => '');
       ok(
         /default-src 'self'/.test(csp) && /script-src 'self'(;|$)/.test(csp) && /object-src 'none'/.test(csp),
-        `${caminho} sem CSP restritiva`
+        `${route} without a restrictive CSP`
       );
     }
   });
-  // 404 de propósito no passo acima: o Chrome registra "Failed to load resource" para ele.
-  for (let i = consoleErros.length - 1; i >= 0; i--)
-    if (/404/.test(consoleErros[i]) && /pagina-que-nao-existe/.test(consoleErros[i])) consoleErros.splice(i, 1);
+  // 404 on purpose in the step above: Chrome logs "Failed to load resource" for it.
+  for (let i = consoleErrors.length - 1; i >= 0; i--)
+    if (/404/.test(consoleErrors[i]) && /pagina-que-nao-existe/.test(consoleErrors[i])) consoleErrors.splice(i, 1);
 
-  await passo('a CSP barra de verdade script e estilo embutidos', async () => {
-    await pagina.goto(`${base}/sobre/`, { waitUntil: 'networkidle0' });
-    const antes = consoleErros.length;
-    const r = await pagina.evaluate(async () => {
-      const violacoes = [];
-      document.addEventListener('securitypolicyviolation', e => violacoes.push(e.violatedDirective));
+  await step('the CSP really blocks embedded scripts and styles', async () => {
+    await page.goto(`${base}/sobre/`, { waitUntil: 'networkidle0' });
+    const before = consoleErrors.length;
+    const r = await page.evaluate(async () => {
+      const violations = [];
+      document.addEventListener('securitypolicyviolation', e => violations.push(e.violatedDirective));
       const s = document.createElement('script');
       s.textContent = 'window.__inline = 1';
       document.head.appendChild(s);
@@ -687,181 +729,177 @@ try {
       d.setAttribute('onclick', 'window.__inline = 2');
       document.body.appendChild(d);
       d.click();
-      // Texto passado ao setTimeout é avaliado como código: sem 'unsafe-eval', a CSP barra.
+      // Text passed to setTimeout is evaluated as code: without 'unsafe-eval', the CSP blocks it.
       try {
-        // eslint-disable-next-line no-implied-eval -- é justamente o que a CSP precisa barrar neste teste
-        setTimeout('window.__avaliou = 1', 0);
+        // eslint-disable-next-line no-implied-eval -- it is exactly what the CSP must block in this test
+        setTimeout('window.__evaluated = 1', 0);
       } catch {
-        /* esperado */
+        /* expected */
       }
       await new Promise(ok2 => setTimeout(ok2, 150));
-      return { inline: window.__inline, avaliou: window.__avaliou === 1, violacoes };
+      return { inline: window.__inline, evaluated: window.__evaluated === 1, violations };
     });
-    consoleErros.splice(antes); // as violações provocadas aqui são o resultado esperado
-    ok(r.inline === undefined, 'script embutido rodou apesar da CSP');
-    ok(r.avaliou === false, 'código em texto (eval) rodou apesar da CSP');
-    ok(r.violacoes.length >= 2, `esperava violações de CSP registradas, vieram ${r.violacoes.length}`);
+    consoleErrors.splice(before); // the violations provoked here are the expected result
+    ok(r.inline === undefined, 'an embedded script ran despite the CSP');
+    ok(r.evaluated === false, 'code in text (eval) ran despite the CSP');
+    ok(r.violations.length >= 2, `expected recorded CSP violations, got ${r.violations.length}`);
   });
-  await pagina.close();
+  await page.close();
 
-  // ---------- Variante com anúncios e estatísticas ligados: consentimento opt-in ----------
-  console.log('\nVariante com AdSense e GA4 configurados (consentimento)');
+  // ---------- Variant with ads and analytics on: opt-in consent ----------
+  console.log('\nVariant with AdSense and GA4 configured (consent)');
   const distAds = path.join(tmp, 'dist-ads');
   const cfgAds = path.join(tmp, 'site.config.ads.json');
   writeFileSync(
     cfgAds,
     JSON.stringify({
       ...cfg,
-      emailContato: 'contato@exemplo.com.br',
+      contactEmail: 'contato@exemplo.com.br',
       adsenseClient: 'ca-pub-1234567890123456',
       ga4Id: 'G-TESTE12345',
     })
   );
-  execFileSync(process.execPath, [path.join(raiz, 'scripts/build.mjs')], {
+  execFileSync(process.execPath, [path.join(root, 'scripts/build.mjs')], {
     env: { ...process.env, CP_DIST: distAds, CP_CONFIG: cfgAds },
     stdio: 'ignore',
   });
-  servidorAds = criarServidor({ dist: distAds });
-  await new Promise(resolve => servidorAds.listen(0, '127.0.0.1', resolve));
-  const origemAds = `http://localhost:${servidorAds.address().port}`;
-  const terceiros = { ativo: false };
-  const contexto = await navegador.createBrowserContext();
-  const pAds = await contexto.newPage();
-  await pAds.setViewport(CELULAR);
-  await vigiar(pAds, { origemPermitida: origemAds, terceirosEsperados: terceiros });
-  const botaoPorTexto = (seletor, texto) =>
+  adsServer = createSiteServer({ dist: distAds });
+  await new Promise(resolve => adsServer.listen(0, '127.0.0.1', resolve));
+  const adsOrigin = `http://localhost:${adsServer.address().port}`;
+  const thirdParties = { active: false };
+  const context = await browser.createBrowserContext();
+  const pAds = await context.newPage();
+  await pAds.setViewport(MOBILE);
+  await watch(pAds, { allowedOrigin: adsOrigin, expectedThirdParties: thirdParties });
+  const clickByText = (selector, text) =>
     pAds.evaluate(
       (s, t) => {
         const b = [...document.querySelectorAll(`${s} button`)].find(e => e.textContent.trim() === t);
-        if (!b) throw new Error(`sem botão "${t}" em ${s}`);
+        if (!b) throw new Error(`no button "${t}" in ${s}`);
         b.click();
       },
-      seletor,
-      texto
+      selector,
+      text
     );
 
-  await passo('antes de escolher: faixa com recusar/aceitar iguais e nenhuma requisição ao Google', async () => {
-    await pAds.goto(`${origemAds}${basePath}/`, { waitUntil: 'networkidle0' });
-    await pAds.waitForSelector('.consentimento');
-    const botoes = await pAds.$$eval('.consentimento button', bs =>
+  await step('before choosing: banner with equal refuse/accept buttons and no request to Google', async () => {
+    await pAds.goto(`${adsOrigin}${basePath}/`, { waitUntil: 'networkidle0' });
+    await pAds.waitForSelector('.consent');
+    const buttons = await pAds.$$eval('.consent button', bs =>
       bs.map(b => ({ t: b.textContent.trim(), c: b.className, w: Math.round(b.getBoundingClientRect().height) }))
     );
-    const recusar = botoes.find(b => /^Recusar/.test(b.t));
-    const aceitar = botoes.find(b => /^Aceitar/.test(b.t));
-    ok(recusar && aceitar, `botões da faixa: ${botoes.map(b => b.t)}`);
-    ok(recusar.c === aceitar.c && recusar.w === aceitar.w, 'recusar e aceitar têm aparência diferente');
-    ok(rede.externas.length === 0, `houve requisição externa antes do consentimento: ${rede.externas}`);
+    const refuse = buttons.find(b => /^Recusar/.test(b.t));
+    const accept = buttons.find(b => /^Aceitar/.test(b.t));
+    ok(refuse && accept, `banner buttons: ${buttons.map(b => b.t)}`);
+    ok(refuse.c === accept.c && refuse.w === accept.w, 'refuse and accept look different');
+    ok(network.external.length === 0, `there was an external request before the consent: ${network.external}`);
     ok(
       (await pAds.$$('script[src*="google"], iframe, ins.adsbygoogle')).length === 0,
-      'há script do Google na página antes do consentimento'
+      'there is a Google script on the page before the consent'
     );
-    const modo = await pAds.evaluate(() => JSON.stringify(Array.from(window.dataLayer || [], a => Array.from(a))));
+    const mode = await pAds.evaluate(() => JSON.stringify(Array.from(window.dataLayer || [], a => Array.from(a))));
     ok(
       /"consent","default",\{"ad_storage":"denied","ad_user_data":"denied","ad_personalization":"denied","analytics_storage":"denied"\}/.test(
-        modo
+        mode
       ),
-      `Consent Mode v2 padrão não está todo negado: ${modo}`
+      `Consent Mode v2 default is not all denied: ${mode}`
     );
     const csp = await pAds.$eval('meta[http-equiv="Content-Security-Policy"]', m => m.content);
     ok(
       /googlesyndication/.test(csp) && !/script-src[^;]*'unsafe-inline'/.test(csp) && !/unsafe-eval/.test(csp),
-      'CSP da variante com anúncios fora do esperado'
+      'CSP of the variant with ads is not as expected'
     );
   });
 
-  await passo('recusar: nada de terceiros carrega, e a escolha fica só no navegador', async () => {
-    await botaoPorTexto(
-      '.consentimento',
-      (await pAds.$$eval('.consentimento button', bs => bs.map(b => b.textContent.trim()))).find(t =>
-        /^Recusar/.test(t)
-      )
+  await step('refuse: nothing from third parties loads, and the choice stays only in the browser', async () => {
+    await clickByText(
+      '.consent',
+      (await pAds.$$eval('.consent button', bs => bs.map(b => b.textContent.trim()))).find(t => /^Recusar/.test(t))
     );
-    await espera(300);
-    await pAds.goto(`${origemAds}${basePath}/curriculo-de-vendedor/`, { waitUntil: 'networkidle0' });
-    ok(!(await pAds.$('.consentimento')), 'a faixa voltou depois de recusar');
-    ok(rede.externas.length === 0, `requisição externa depois de recusar: ${rede.externas}`);
-    const escolha = JSON.parse(
-      await pAds.evaluate(() => window.localStorage.getItem('curriculo-pronto:consentimento'))
-    );
-    ok(escolha.anuncios === false && escolha.estatisticas === false, 'a recusa não foi guardada');
-    ok((await pAds.cookies()).length === 0, 'o site gravou cookie');
+    await wait(300);
+    await pAds.goto(`${adsOrigin}${basePath}/curriculo-de-vendedor/`, { waitUntil: 'networkidle0' });
+    ok(!(await pAds.$('.consent')), 'the banner came back after refusing');
+    ok(network.external.length === 0, `external request after refusing: ${network.external}`);
+    const choice = JSON.parse(await pAds.evaluate(() => window.localStorage.getItem('curriculo-pronto:consent')));
+    ok(choice.ads === false && choice.analytics === false, 'the refusal was not stored');
+    ok((await pAds.cookies()).length === 0, 'the site set a cookie');
   });
 
-  await passo(
-    'preferências: caixas separadas e desmarcadas; aceitar só anúncios carrega só o AdSense, sem personalização',
+  await step(
+    'preferences: separate and unchecked boxes; accepting only ads loads only AdSense, without personalization',
     async () => {
-      await pAds.evaluate(() => document.querySelector('footer [data-abrir-preferencias]').click());
+      await pAds.evaluate(() => document.querySelector('footer [data-open-preferences]').click());
       await pAds.waitForSelector('dialog.pref[open]');
-      const caixas = await pAds.$$eval('dialog.pref input[type="checkbox"]', cs =>
-        cs.map(c => ({ id: c.id, marcada: c.checked }))
+      const boxes = await pAds.$$eval('dialog.pref input[type="checkbox"]', cs =>
+        cs.map(c => ({ id: c.id, checked: c.checked }))
       );
-      ok(caixas.length === 2 && caixas.every(c => !c.marcada), `caixas de consentimento: ${JSON.stringify(caixas)}`);
-      terceiros.ativo = true;
-      await pAds.evaluate(() => document.querySelector('#pref-anuncios').click());
-      await botaoPorTexto('dialog.pref', 'Salvar escolha');
-      await espera(800);
+      ok(boxes.length === 2 && boxes.every(c => !c.checked), `consent boxes: ${JSON.stringify(boxes)}`);
+      thirdParties.active = true;
+      await pAds.evaluate(() => document.querySelector('#pref-ads').click());
+      await clickByText('dialog.pref', 'Salvar escolha');
+      await wait(800);
       ok(
-        rede.esperadas.some(u => u.startsWith('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js')),
-        'o AdSense não foi pedido depois do aceite'
+        network.expected.some(u => u.startsWith('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js')),
+        'AdSense was not requested after the acceptance'
       );
       ok(
-        !rede.esperadas.some(u => /googletagmanager|google-analytics/.test(u)),
-        'o Analytics foi pedido sem aceite de estatísticas'
+        !network.expected.some(u => /googletagmanager|google-analytics/.test(u)),
+        'Analytics was requested without accepting analytics'
       );
       const r = await pAds.evaluate(() => ({
         npa: window.adsbygoogle && window.adsbygoogle.requestNonPersonalizedAds,
-        modo: JSON.stringify(Array.from(window.dataLayer, a => Array.from(a)).pop()),
+        mode: JSON.stringify(Array.from(window.dataLayer, a => Array.from(a)).pop()),
       }));
-      ok(r.npa === 1, 'anúncios não personalizados não foram pedidos');
+      ok(r.npa === 1, 'non-personalized ads were not requested');
       ok(
-        /"ad_storage":"granted"/.test(r.modo) &&
-          /"ad_personalization":"denied"/.test(r.modo) &&
-          /"analytics_storage":"denied"/.test(r.modo),
-        `Consent Mode depois do aceite: ${r.modo}`
+        /"ad_storage":"granted"/.test(r.mode) &&
+          /"ad_personalization":"denied"/.test(r.mode) &&
+          /"analytics_storage":"denied"/.test(r.mode),
+        `Consent Mode after the acceptance: ${r.mode}`
       );
     }
   );
 
-  await passo('revogar pelo rodapé recarrega a página e volta a não carregar nada', async () => {
-    terceiros.ativo = false;
-    const antes = rede.externas.length;
-    await pAds.evaluate(() => document.querySelector('footer [data-abrir-preferencias]').click());
+  await step('revoking from the footer reloads the page and goes back to loading nothing', async () => {
+    thirdParties.active = false;
+    const before = network.external.length;
+    await pAds.evaluate(() => document.querySelector('footer [data-open-preferences]').click());
     await pAds.waitForSelector('dialog.pref[open]');
     await Promise.all([
       pAds.waitForNavigation({ waitUntil: 'networkidle0' }),
-      botaoPorTexto('dialog.pref', 'Recusar tudo'),
+      clickByText('dialog.pref', 'Recusar tudo'),
     ]);
-    await espera(300);
-    ok(rede.externas.length === antes, `requisição externa depois de revogar: ${rede.externas.slice(antes)}`);
-    ok((await pAds.$$('script[src*="google"]')).length === 0, 'script do Google continua na página depois de revogar');
+    await wait(300);
+    ok(network.external.length === before, `external request after revoking: ${network.external.slice(before)}`);
+    ok((await pAds.$$('script[src*="google"]')).length === 0, 'the Google script is still on the page after revoking');
   });
-  await contexto.close();
+  await context.close();
 
   console.log('');
-  await passo('nenhuma requisição saiu da origem do site com a configuração padrão', async () => {
-    ok(rede.total > 100, `poucas requisições observadas (${rede.total}); o vigia não está ligado?`);
+  await step('no request left the site origin with the default configuration', async () => {
+    ok(network.total > 100, `few requests observed (${network.total}); is the watch off?`);
     ok(
-      rede.externas.length === 0,
-      `${rede.externas.length} requisição(ões) externa(s):\n      ${rede.externas.join('\n      ')}`
+      network.external.length === 0,
+      `${network.external.length} external request(s):\n      ${network.external.join('\n      ')}`
     );
   });
-  await passo('nenhum erro de console nem violação de CSP durante o uso', async () => {
+  await step('no console error and no CSP violation during use', async () => {
     ok(
-      consoleErros.length === 0,
-      `${consoleErros.length} erro(s):\n      ${consoleErros.slice(0, 10).join('\n      ')}`
+      consoleErrors.length === 0,
+      `${consoleErrors.length} error(s):\n      ${consoleErrors.slice(0, 10).join('\n      ')}`
     );
   });
 } finally {
-  await navegador.close();
-  await new Promise(r => servidor.close(r));
-  if (servidorAds) await new Promise(r => servidorAds.close(r));
+  await browser.close();
+  await new Promise(r => server.close(r));
+  if (adsServer) await new Promise(r => adsServer.close(r));
 }
 
 console.log(
-  `\ne2e: ${feitos} passo(s) ok, ${falhas.length} falha(s). ${rede.total} requisições observadas, ${rede.externas.length} para fora da origem. PDFs em ${pastaPdf}`
+  `\ne2e: ${passed} step(s) ok, ${failures.length} failure(s). ${network.total} requests observed, ${network.external.length} leaving the origin. PDFs in ${pdfDir}`
 );
-if (!existsSync(pastaPdf)) process.exit(1);
-if (falhas.length) {
-  for (const f of falhas) console.error(` - ${f}`);
+if (!existsSync(pdfDir)) process.exit(1);
+if (failures.length) {
+  for (const f of failures) console.error(` - ${f}`);
   process.exit(1);
 }

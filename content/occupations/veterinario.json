@@ -1,0 +1,196 @@
+{
+  "slug": "veterinario",
+  "occupation": "Veterinário",
+  "synonyms": [
+    "médico-veterinário",
+    "médica-veterinária",
+    "veterinária",
+    "clínico de pequenos animais",
+    "veterinário plantonista"
+  ],
+  "area": "saude",
+  "description": "Currículo de veterinário com exemplo pronto, onde colocar o CRMV, objetivos para clínica, plantão, grandes animais e inspeção e erros comuns da área.",
+  "intro": "A medicina veterinária tem caminhos muito distantes uns dos outros, e a primeira tarefa do currículo é dizer em qual você está: clínica e cirurgia de pequenos animais, plantão de emergência, animais de produção, inspeção de alimentos, saúde pública, laboratório ou área comercial. O número do CRMV vem no topo. Clínicas e hospitais veterinários querem saber espécies atendidas, volume de consultas e de cirurgias, procedimentos que você faz sem supervisão e disponibilidade para plantão. No campo e na indústria, contam o tamanho dos rebanhos, os indicadores zootécnicos e a experiência com fiscalização e boas práticas.",
+  "recruiter": [
+    "Inscrição ativa no CRMV do estado da vaga, com o número ao lado do nome.",
+    "Área e espécies: pequenos animais, felinos, silvestres e exóticos, equinos, bovinos de leite ou de corte, suínos, aves.",
+    "Procedimentos que você realiza com autonomia: consultas, vacinação, castrações, cirurgias de tecidos moles, anestesia, ultrassom, internação.",
+    "Volume: consultas por dia, cirurgias por mês, animais internados por plantão ou tamanho do rebanho assistido.",
+    "Disponibilidade para plantões noturnos, fins de semana e sobreaviso, comum em hospitais 24 horas.",
+    "Residência, especialização ou aprimoramento, com a área e a instituição.",
+    "Comunicação com tutores e produtores: explicação de diagnóstico, orçamento e adesão ao tratamento."
+  ],
+  "objectives": [
+    "Médica-veterinária clínica de pequenos animais, com 4 anos de experiência em consultas, internação e cirurgias de tecidos moles.",
+    "Veterinário plantonista em hospital veterinário 24 horas, com prática em emergência, terapia intensiva e disponibilidade para o período noturno.",
+    "Médico-veterinário de campo em bovinocultura de leite, com experiência em reprodução, qualidade do leite e sanidade de rebanhos.",
+    "Médica-veterinária recém-formada, com CRMV ativo e estágio de 480 horas em clínica e cirurgia de pequenos animais, em busca da primeira oportunidade.",
+    "Médico-veterinário para inspeção e controle de qualidade em indústria de alimentos de origem animal."
+  ],
+  "summaries": [
+    "Médica-veterinária com 4 anos de experiência em clínica e cirurgia de cães e gatos. Realizo em média 14 consultas por dia e cerca de 30 cirurgias por mês, entre castrações, remoção de tumores de pele e cesarianas, além de acompanhar a internação. Faço ultrassom abdominal básico e coleta de material para exames. Boa adesão dos tutores aos tratamentos e às revisões, com retorno de cerca de 70% dos pacientes vacinados no ano seguinte. Aprimoramento em clínica cirúrgica e CRMV ativo.",
+    "Médico-veterinário formado em 2026, com inscrição ativa no CRMV. Fiz 480 horas de estágio curricular em hospital veterinário universitário, nas áreas de clínica médica, cirurgia e anestesiologia de pequenos animais, e acompanhei cerca de 200 atendimentos. Participei por dois anos do projeto de extensão de castração de animais de comunidades, com auxílio em mais de 150 cirurgias. Tenho disponibilidade para plantões noturnos e de fim de semana."
+  ],
+  "technicalSkills": [
+    "Clínica médica de cães e gatos",
+    "Cirurgia de tecidos moles",
+    "Anestesia e monitoramento",
+    "Emergência e terapia intensiva",
+    "Vacinação e medicina preventiva",
+    "Ultrassonografia básica",
+    "Coleta de material e interpretação de exames",
+    "Internação e fluidoterapia",
+    "Atendimento de felinos",
+    "Reprodução e sanidade de rebanhos",
+    "Inspeção de produtos de origem animal",
+    "Prontuário e sistema de gestão veterinária",
+    "Orientação a tutores e produtores"
+  ],
+  "softSkills": [
+    "Calma em emergências",
+    "Empatia com o tutor",
+    "Clareza ao explicar diagnóstico e custo",
+    "Firmeza em decisões difíceis",
+    "Trabalho em equipe com auxiliares",
+    "Resistência a plantões longos",
+    "Atualização constante"
+  ],
+  "verbs": [
+    "Atendi",
+    "Operei",
+    "Diagnostiquei",
+    "Tratei",
+    "Anestesiei",
+    "Vacinei",
+    "Internei",
+    "Orientei",
+    "Acompanhei",
+    "Implantei",
+    "Reduzi",
+    "Inspecionei"
+  ],
+  "achievements": [
+    "Atendi em média 14 consultas por dia em clínica de pequenos animais com 3 veterinários.",
+    "Realizei cerca de 30 cirurgias por mês, entre castrações, remoção de tumores de pele e cesarianas, com complicação pós-operatória abaixo de 2%.",
+    "Assumi plantões noturnos com até 12 animais internados, incluindo pacientes em terapia intensiva.",
+    "Implantei o lembrete de vacinas por mensagem, que elevou de 52% para 70% o retorno dos pacientes no ano seguinte.",
+    "Reduzi a contagem de células somáticas do leite de um rebanho de 180 vacas em 35% em 8 meses, com ajuste da rotina de ordenha.",
+    "Auxiliei em mais de 150 castrações em projeto de extensão voltado a animais de comunidades."
+  ],
+  "mistakes": [
+    "Deixar o CRMV de fora ou sem a sigla do estado. É a primeira informação que a clínica confere.",
+    "Não dizer a área de atuação. Clínica de pequenos animais, campo e inspeção exigem currículos diferentes.",
+    "Listar cirurgias que apenas assistiu como se fosse o cirurgião. O responsável técnico vai perguntar quantas você fez.",
+    "Omitir a disponibilidade para plantão, que é o que define a maior parte das vagas em hospital veterinário.",
+    "Encher o currículo de fotos de animais e de casos. Deixe isso para o portfólio ou para a entrevista.",
+    "Escrever \"amo animais\" no objetivo. Todo candidato ama; diga o que você sabe fazer por eles."
+  ],
+  "questions": [
+    {
+      "question": "Onde coloco o CRMV no currículo de veterinário?",
+      "answer": "No topo, junto do nome, com a sigla do estado (por exemplo, CRMV-PR 00000). A lei que regula a profissão só permite o exercício a quem tem diploma registrado e carteira profissional expedida pelo Conselho Federal ou pelos Conselhos Regionais de Medicina Veterinária. Se a vaga for em outro estado, informe a situação da sua inscrição por lá."
+    },
+    {
+      "question": "Sou recém-formado. Como montar o currículo de veterinário?",
+      "answer": "Detalhe o estágio curricular por área, com carga horária e número aproximado de atendimentos e cirurgias acompanhados. Inclua estágios extracurriculares, monitoria, projetos de extensão, ligas e iniciação científica. Diga a área em que quer seguir e ofereça disponibilidade para plantões, que são a porta de entrada mais comum em hospitais veterinários."
+    },
+    {
+      "question": "Vale citar residência ou aprimoramento mesmo em andamento?",
+      "answer": "Vale, e com destaque. Coloque na formação, com a área, a instituição, a situação \"cursando\" e a previsão de término. Residência e aprimoramento representam prática intensa e supervisionada, e muitas clínicas tratam esse período como experiência. Descreva também a casuística: tipos de caso e volume."
+    },
+    {
+      "question": "Como adaptar o currículo para a área comercial ou a indústria?",
+      "answer": "Leve para o topo o que interessa a esse empregador: conhecimento técnico de produtos, visitas a clínicas ou a propriedades, palestras, treinamentos dados e qualquer resultado de venda ou de produtividade. Indicadores zootécnicos, programas de qualidade e experiência com fiscalização contam mais do que a lista de procedimentos clínicos."
+    }
+  ],
+  "related": ["biomedico", "farmaceutico", "enfermeiro", "nutricionista"],
+  "sources": [
+    {
+      "title": "Lei nº 5.517/1968, sobre o exercício da profissão de médico-veterinário e os Conselhos de Medicina Veterinária (arts. 2º e 3º)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l5517.htm",
+      "accessedOn": "2026-12-30"
+    }
+  ],
+  "example": {
+    "template": "moderno",
+    "color": "#1f4e79",
+    "resume": {
+      "personal": {
+        "name": "Guilherme Stefanello Rosa",
+        "jobTitle": "Médico-Veterinário | CRMV-PR 00000 (número fictício)",
+        "phone": "(45) 90000-0000",
+        "email": "guilherme.rosa@exemplo.com",
+        "city": "Cascavel, PR",
+        "linkedin": "",
+        "site": "",
+        "age": ""
+      },
+      "objective": "Médico-veterinário em clínica e cirurgia de pequenos animais, em clínica ou hospital veterinário de Cascavel e região, com disponibilidade para plantões.",
+      "summary": "Médico-veterinário com 4 anos de experiência em clínica e cirurgia de cães e gatos. Média de 14 consultas por dia e cerca de 30 cirurgias por mês, além de internação e ultrassom abdominal básico. Aprimoramento em clínica cirúrgica e CRMV ativo.",
+      "experiences": [
+        {
+          "jobTitle": "Médico-veterinário clínico e cirurgião",
+          "company": "Clínica Veterinária Quatro Patas do Oeste (clínica fictícia)",
+          "location": "Cascavel, PR",
+          "start": "03/2023",
+          "end": "",
+          "current": true,
+          "description": "Média de 14 consultas por dia em equipe de 3 veterinários\nCerca de 30 cirurgias por mês, com complicação pós-operatória abaixo de 2%\nLembrete de vacinas por mensagem: retorno no ano seguinte de 52% para 70%\nAcompanhamento de internados e orientação aos tutores"
+        },
+        {
+          "jobTitle": "Veterinário plantonista",
+          "company": "Hospital Veterinário Araucária 24h (hospital fictício)",
+          "location": "Toledo, PR",
+          "start": "02/2021",
+          "end": "02/2023",
+          "current": false,
+          "description": "Plantões noturnos de 12 horas, com até 12 animais internados\nAtendimento de emergências, estabilização e terapia intensiva\nColeta de material e interpretação de exames de urgência"
+        }
+      ],
+      "education": [
+        {
+          "course": "Aprimoramento em Clínica Cirúrgica de Pequenos Animais",
+          "institution": "Hospital Veterinário Escola Iguaçu (fictício)",
+          "start": "2021",
+          "end": "2022",
+          "status": "Concluído",
+          "detail": ""
+        },
+        {
+          "course": "Graduação em Medicina Veterinária",
+          "institution": "Universidade do Oeste Paranaense (fictícia)",
+          "start": "2016",
+          "end": "2020",
+          "status": "Concluído",
+          "detail": ""
+        }
+      ],
+      "courses": [
+        {
+          "name": "Ultrassonografia Abdominal em Cães e Gatos",
+          "institution": "Curso teórico-prático",
+          "year": "2024",
+          "hours": "60h"
+        },
+        {
+          "name": "Emergências em Pequenos Animais",
+          "institution": "Curso de atualização",
+          "year": "2022",
+          "hours": "30h"
+        }
+      ],
+      "languages": [],
+      "skills": [
+        "Clínica de cães e gatos",
+        "Cirurgia de tecidos moles",
+        "Anestesia e monitoramento",
+        "Emergência e internação",
+        "Ultrassom abdominal básico",
+        "Vacinação e prevenção",
+        "Interpretação de exames",
+        "Orientação a tutores"
+      ],
+      "additional": "CRMV-PR 00000 (número fictício), inscrição ativa\nDisponibilidade para plantões noturnos e de fim de semana; CNH B"
+    }
+  }
+}

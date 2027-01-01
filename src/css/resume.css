@@ -1,0 +1,774 @@
+/*
+ * Résumé sheet (A4) and the 6 templates.
+ * Measured in mm and pt so that screen and print match. The sheet is always white, even in the dark theme.
+ */
+
+.cv {
+  --color: #1f4e79;
+  --ink: #1c2126;
+  --ink-2: #4b545e;
+  --line: #d5dadf;
+  --color-soft: #eef2f6;
+  --color-soft: color-mix(in srgb, var(--color) 9%, #fff);
+  --mx: 16mm;
+  --my: 14mm;
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  color: var(--ink);
+  font-family: Arial, 'Helvetica Neue', Helvetica, 'Liberation Sans', 'Noto Sans', sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.38;
+  text-align: left;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cv *,
+.cv *::before,
+.cv *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * The sheet does not inherit the site heading typography (h1, h2, h3): the résumé must look the same in the
+ * preview, on the example pages and in the PDF, whatever the heading level.
+ */
+.cv * {
+  font-family: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-wrap: inherit;
+}
+
+.cv a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cv ul {
+  list-style: none;
+}
+
+.cv-name {
+  font-size: 22pt;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.cv-job-title {
+  font-size: 12pt;
+  color: var(--color);
+  font-weight: 600;
+  margin-top: 1.2mm;
+}
+
+.cv-contact {
+  margin-top: 2.2mm;
+  font-size: 9.8pt;
+  color: var(--ink-2);
+}
+
+.cv-contact__item {
+  white-space: nowrap;
+}
+
+.cv-sec {
+  margin-top: 4.6mm;
+}
+
+.cv-title {
+  font-size: 10.5pt;
+  line-height: 1.2;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color);
+  margin-bottom: 2mm;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.cv-sec p + p {
+  margin-top: 1.4mm;
+}
+
+.cv-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-item + .cv-item {
+  margin-top: 3.4mm;
+}
+
+.cv-item__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+}
+
+.cv-item__title {
+  font-size: 10.8pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cv-item__period {
+  flex: none;
+  font-size: 9.5pt;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cv-item__sub {
+  color: var(--ink-2);
+  font-size: 10pt;
+}
+
+.cv-item__detail {
+  margin-top: 0.8mm;
+  font-size: 10pt;
+}
+
+.cv-list {
+  margin-top: 1.1mm;
+}
+
+.cv-list > li {
+  list-style: disc outside;
+  margin-left: 4.4mm;
+  padding-left: 0.2mm;
+  break-inside: avoid;
+}
+
+.cv-list > li + li {
+  margin-top: 0.7mm;
+}
+
+.cv-list > li::marker {
+  color: var(--color);
+}
+
+.cv-course__extra,
+.cv-language__level {
+  color: var(--ink-2);
+}
+
+.cv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4mm 1.8mm;
+}
+
+.cv-tags > li {
+  break-inside: avoid;
+}
+
+.cv-photo {
+  display: block;
+  width: 30mm;
+  height: 30mm;
+  object-fit: cover;
+  border-radius: 50%;
+  flex: none;
+}
+
+.cv-empty {
+  color: #a3abb4 !important;
+}
+
+.cv-empty-hint {
+  margin-top: 12mm;
+  padding: 6mm;
+  border: 0.4mm dashed #c5ccd3;
+  border-radius: 2mm;
+  color: #7a838d;
+  text-align: center;
+  font-size: 11pt;
+}
+
+/* ---------- 1. Clássico: one column, nothing that could confuse an ATS ---------- */
+
+.cv--classico {
+  padding: var(--my) var(--mx);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--classico .cv-top {
+  padding-bottom: 3.5mm;
+  border-bottom: 0.6mm solid var(--color);
+}
+
+.cv--classico .cv-job-title {
+  color: var(--ink);
+}
+
+.cv--classico .cv-title {
+  padding-bottom: 1mm;
+  border-bottom: 0.25mm solid var(--line);
+}
+
+.cv--classico .cv-tags {
+  display: block;
+  columns: 2;
+  column-gap: 8mm;
+}
+
+.cv--classico .cv-tags > li {
+  list-style: disc outside;
+  margin-left: 4.4mm;
+  padding-left: 0.2mm;
+  margin-bottom: 0.7mm;
+}
+
+.cv--classico .cv-tags > li::marker {
+  color: var(--color);
+}
+
+/* ---------- 2. Moderno: colored sidebar ---------- */
+
+.cv--moderno {
+  display: grid;
+  grid-template-columns: 66mm minmax(0, 1fr);
+}
+
+.cv--moderno .cv-side {
+  grid-column: 1;
+  grid-row: 1;
+  background: var(--color);
+  color: #fff;
+  padding: var(--my) 7mm;
+  font-size: 9.6pt;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--moderno .cv-body {
+  grid-column: 2;
+  grid-row: 1;
+  padding: var(--my) 13mm var(--my) 10mm;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--moderno .cv-photo {
+  width: 36mm;
+  height: 36mm;
+  margin: 0 auto 2mm;
+  border: 0.8mm solid rgba(255, 255, 255, 0.85);
+}
+
+.cv--moderno .cv-side .cv-sec:first-child {
+  margin-top: 0;
+}
+
+.cv--moderno .cv-side .cv-title {
+  color: #fff;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.25mm solid rgba(255, 255, 255, 0.45);
+}
+
+.cv--moderno .cv-contacts__item + .cv-contacts__item {
+  margin-top: 1.8mm;
+}
+
+.cv--moderno .cv-val--long {
+  font-size: 8.2pt;
+}
+
+.cv--moderno .cv-val--long2 {
+  font-size: 7.2pt;
+}
+
+.cv--moderno .cv-label {
+  display: block;
+  font-size: 7.8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cv--moderno .cv-tags {
+  display: block;
+}
+
+.cv--moderno .cv-tags > li {
+  list-style: square outside;
+  margin-left: 4mm;
+  margin-bottom: 1mm;
+}
+
+.cv--moderno .cv-tags > li::marker {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cv--moderno .cv-languages > li + li {
+  margin-top: 0.8mm;
+}
+
+.cv--moderno .cv-language__level {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.cv--moderno .cv-name {
+  font-size: 24pt;
+}
+
+.cv--moderno .cv-top {
+  padding-bottom: 1mm;
+}
+
+.cv--moderno .cv-body .cv-title {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+}
+
+.cv--moderno .cv-body .cv-title::after {
+  content: '';
+  flex: 1;
+  height: 0.25mm;
+  background: var(--line);
+}
+
+/* ---------- 3. Compacto: everything on one page ---------- */
+
+.cv--compacto {
+  --mx: 13mm;
+  --my: 11mm;
+  padding: var(--my) var(--mx);
+  font-size: 9.2pt;
+  line-height: 1.34;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--compacto .cv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8mm;
+  padding-bottom: 2.6mm;
+  border-bottom: 0.5mm solid var(--ink);
+}
+
+.cv--compacto .cv-name {
+  font-size: 18pt;
+}
+
+.cv--compacto .cv-job-title {
+  font-size: 10.5pt;
+  margin-top: 0.6mm;
+}
+
+.cv--compacto .cv-contacts {
+  text-align: right;
+  font-size: 8.8pt;
+  color: var(--ink-2);
+  flex: none;
+  max-width: 52%;
+}
+
+.cv--compacto .cv-sec {
+  display: grid;
+  grid-template-columns: 30mm minmax(0, 1fr);
+  column-gap: 4mm;
+  margin-top: 0;
+  padding: 2.5mm 0;
+  border-bottom: 0.2mm solid var(--line);
+}
+
+.cv--compacto .cv-sec:last-child {
+  border-bottom: 0;
+}
+
+.cv--compacto .cv-title {
+  font-size: 8.6pt;
+  margin: 0.4mm 0 0;
+}
+
+.cv--compacto .cv-sec > :not(.cv-title) {
+  grid-column: 2;
+}
+
+.cv--compacto .cv-item + .cv-item {
+  margin-top: 2.2mm;
+}
+
+.cv--compacto .cv-item__title {
+  font-size: 9.6pt;
+}
+
+.cv--compacto .cv-item__sub,
+.cv--compacto .cv-item__detail {
+  font-size: 9pt;
+}
+
+.cv--compacto .cv-item__period {
+  font-size: 8.6pt;
+}
+
+.cv--compacto .cv-list {
+  margin-top: 0.6mm;
+}
+
+.cv--compacto .cv-list > li + li {
+  margin-top: 0.3mm;
+}
+
+.cv--compacto .cv-tags {
+  display: block;
+}
+
+.cv--compacto .cv-tags > li {
+  display: inline;
+}
+
+.cv--compacto .cv-tags > li + li::before {
+  content: ' · ';
+  color: var(--color);
+  font-weight: 700;
+}
+
+.cv--compacto .cv-languages > li {
+  display: inline;
+}
+
+.cv--compacto .cv-languages > li + li::before {
+  content: ' · ';
+  color: var(--color);
+  font-weight: 700;
+}
+
+/* ---------- 4. Primeiro Emprego (first job): education and courses at the top, larger type ---------- */
+
+.cv--primeiro-emprego {
+  --mx: 17mm;
+  padding: var(--my) var(--mx);
+  font-size: 10.8pt;
+  line-height: 1.42;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--primeiro-emprego .cv-top {
+  display: flex;
+  align-items: center;
+  gap: 6mm;
+  padding: 5.5mm 7mm;
+  background: var(--color-soft);
+  border-left: 2mm solid var(--color);
+  border-radius: 0 3mm 3mm 0;
+}
+
+.cv--primeiro-emprego .cv-top__id {
+  min-width: 0;
+}
+
+.cv--primeiro-emprego .cv-name {
+  font-size: 23pt;
+}
+
+.cv--primeiro-emprego .cv-contact {
+  font-size: 10.4pt;
+}
+
+.cv--primeiro-emprego .cv-photo {
+  width: 32mm;
+  height: 32mm;
+  border-radius: 3mm;
+}
+
+.cv--primeiro-emprego .cv-sec {
+  margin-top: 5mm;
+}
+
+.cv--primeiro-emprego .cv-title {
+  font-size: 11.5pt;
+  text-transform: none;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  margin-bottom: 2mm;
+}
+
+.cv--primeiro-emprego .cv-title::before {
+  content: '';
+  width: 3mm;
+  height: 3mm;
+  border-radius: 0.8mm;
+  background: var(--color);
+  flex: none;
+}
+
+.cv--primeiro-emprego .cv-item__title {
+  font-size: 11pt;
+}
+
+.cv--primeiro-emprego .cv-item__sub,
+.cv--primeiro-emprego .cv-item__detail {
+  font-size: 10.2pt;
+}
+
+.cv--primeiro-emprego .cv-tags > li {
+  padding: 0.9mm 3mm;
+  border-radius: 10mm;
+  background: var(--color-soft);
+  border: 0.25mm solid color-mix(in srgb, var(--color) 28%, #fff);
+  font-size: 10.4pt;
+}
+
+.cv--primeiro-emprego .cv-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 7mm;
+}
+
+/* ---------- 5. Executivo: serif and sober ---------- */
+
+.cv--executivo {
+  --mx: 17mm;
+  --my: 13mm;
+  padding: var(--my) var(--mx);
+  font-family: Georgia, 'Times New Roman', 'Liberation Serif', 'Noto Serif', serif;
+  font-size: 10.3pt;
+  line-height: 1.4;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--executivo .cv-top {
+  text-align: center;
+  padding-bottom: 4mm;
+  border-bottom: 1mm double var(--ink);
+}
+
+.cv--executivo .cv-name {
+  font-size: 23pt;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cv--executivo .cv-job-title {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 12.5pt;
+  color: var(--color);
+}
+
+.cv--executivo .cv-contact {
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 9.2pt;
+}
+
+.cv--executivo .cv-sec {
+  margin-top: 4.4mm;
+}
+
+.cv--executivo .cv-title {
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 9pt;
+  /* restrained letter spacing: above ~0.1em PDF readers split the letters apart ("P E R F I L") */
+  letter-spacing: 0.08em;
+  color: var(--color);
+  padding-bottom: 1.2mm;
+  border-bottom: 0.25mm solid var(--line);
+  margin-bottom: 2mm;
+}
+
+.cv--executivo .cv-item__title {
+  font-size: 11.2pt;
+}
+
+.cv--executivo .cv-item__sub {
+  font-style: italic;
+}
+
+.cv--executivo .cv-item__period {
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 9pt;
+}
+
+.cv--executivo .cv-list > li {
+  list-style-type: '–  ';
+}
+
+.cv--executivo .cv-list > li::marker {
+  color: var(--ink-2);
+}
+
+.cv--executivo .cv-tags {
+  display: block;
+  columns: 3;
+  column-gap: 7mm;
+}
+
+.cv--executivo .cv-tags > li {
+  margin-bottom: 0.8mm;
+}
+
+.cv--executivo .cv-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 8mm;
+}
+
+/* ---------- 6. Criativo: color band at the top and a supporting column ---------- */
+
+.cv--criativo {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv--criativo .cv-top {
+  display: flex;
+  align-items: center;
+  gap: 8mm;
+  background: var(--color);
+  color: #fff;
+  padding: 12mm 15mm 10mm;
+}
+
+.cv--criativo .cv-top__id {
+  min-width: 0;
+}
+
+.cv--criativo .cv-name {
+  color: #fff;
+  font-size: 26pt;
+  letter-spacing: -0.015em;
+}
+
+.cv--criativo .cv-job-title {
+  color: #fff;
+  font-weight: 400;
+  font-size: 13pt;
+}
+
+.cv--criativo .cv-contact {
+  color: #fff;
+  margin-top: 3mm;
+}
+
+.cv--criativo .cv-photo {
+  width: 32mm;
+  height: 32mm;
+  border-radius: 4mm;
+  border: 0.8mm solid rgba(255, 255, 255, 0.9);
+}
+
+.cv--criativo .cv-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 62mm;
+  flex: 1;
+}
+
+.cv--criativo .cv-body {
+  padding: 9mm 9mm 12mm 15mm;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--criativo .cv-side {
+  padding: 9mm 10mm 12mm 8mm;
+  background: var(--color-soft);
+  font-size: 9.8pt;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cv--criativo .cv-title {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5pt;
+  color: var(--ink);
+  margin-bottom: 2.4mm;
+}
+
+.cv--criativo .cv-title::after {
+  content: '';
+  display: block;
+  width: 9mm;
+  height: 0.9mm;
+  margin-top: 1.2mm;
+  background: var(--color);
+}
+
+.cv--criativo .cv-sec {
+  margin-top: 6mm;
+}
+
+.cv--criativo .cv-body > .cv-sec:first-child,
+.cv--criativo .cv-side > .cv-sec:first-child {
+  margin-top: 0;
+}
+
+.cv--criativo .cv-tags > li {
+  padding: 0.7mm 2.4mm;
+  border-radius: 1.2mm;
+  background: #fff;
+  border: 0.25mm solid color-mix(in srgb, var(--color) 30%, #fff);
+}
+
+.cv--criativo .cv-languages > li + li {
+  margin-top: 0.8mm;
+}
+
+.cv--criativo .cv-side .cv-list > li + li {
+  margin-top: 1.2mm;
+}
+
+/*
+ * ---------- Printing: this is where the PDF comes from ----------
+ * The @page rule (A4, zero margin) is in editor.css, loaded only by the editor and the generators.
+ * The full-page rules apply only to the editor print area (#print-area), so that printing a content page that
+ * has an example does not come out without margins or with a repeated band.
+ */
+
+@media print {
+  .cv {
+    min-height: 0;
+    box-shadow: none !important;
+  }
+
+  /* A full page even when the text is short, so that the column and the color band reach the bottom. */
+  #print-area .cv--moderno,
+  #print-area .cv--criativo {
+    min-height: 296.5mm;
+  }
+
+  /* From the second page on, the sidebar is still painted. */
+  #print-area .cv--moderno::before,
+  #print-area .cv--criativo .cv-columns::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: -1;
+  }
+
+  #print-area .cv--moderno::before {
+    left: 0;
+    width: 66mm;
+    background: var(--color);
+  }
+
+  #print-area .cv--criativo .cv-columns::before {
+    right: 0;
+    width: 62mm;
+    background: var(--color-soft);
+  }
+}

@@ -1,4 +1,4 @@
-# Atualizações semanais de dependências (só a de testes) e das actions do workflow.
+# Weekly updates of the dependencies (test ones only) and of the workflow actions.
 version: 2
 updates:
   - package-ecosystem: npm

@@ -1,0 +1,196 @@
+{
+  "slug": "tecnico-de-enfermagem",
+  "occupation": "Técnico de Enfermagem",
+  "synonyms": [
+    "técnica de enfermagem",
+    "técnico em enfermagem",
+    "técnico de enfermagem do trabalho",
+    "técnico de enfermagem em home care"
+  ],
+  "area": "saude",
+  "description": "Currículo de técnico de enfermagem com exemplo pronto, objetivos por setor e plantão, onde pôr o COREN e como apresentar estágio e primeira experiência.",
+  "intro": "A triagem de técnico de enfermagem começa pelo COREN: sem o número da inscrição ativa visível, o currículo costuma ser descartado antes da leitura. Em seguida a coordenação de enfermagem procura o setor em que você atuou, porque UTI, pronto-socorro, centro cirúrgico, clínica médica e home care exigem rotinas diferentes, e a escala que você aceita. Só depois entram os procedimentos que você domina e os cursos. Monte o currículo nessa mesma ordem e seja exato com os nomes dos setores e os períodos.",
+  "recruiter": [
+    "Inscrição ativa no COREN do estado onde é a vaga, com o número logo abaixo do nome.",
+    "Setores em que você trabalhou e por quanto tempo: UTI adulto ou neonatal, emergência, centro cirúrgico, clínica médica, maternidade, hemodiálise.",
+    "Perfil da instituição e do paciente: hospital geral, UPA, clínica, home care, quantos leitos ou pacientes por plantão.",
+    "Escala e disponibilidade: 12x36 diurno ou noturno, 6x1, plantões extras, fins de semana.",
+    "Procedimentos de rotina: punção venosa, administração de medicamentos, curativos, sinais vitais, coleta, aspiração, cuidados com sondas.",
+    "Registro e segurança do paciente: anotação em prontuário eletrônico, passagem de plantão, protocolos de identificação e de prevenção de queda.",
+    "Cursos de atualização recentes e, para recém-formados, onde foi o estágio e em quais setores."
+  ],
+  "objectives": [
+    "Técnica de enfermagem em UTI adulto, com 4 anos de experiência em terapia intensiva e disponibilidade para plantão noturno em escala 12x36.",
+    "Técnico de enfermagem em pronto atendimento ou UPA, com prática em sala de medicação, classificação de risco e sala vermelha.",
+    "Técnico de enfermagem recém-formado, com COREN ativo e estágio em clínica médica e centro cirúrgico, em busca da primeira oportunidade em hospital ou clínica.",
+    "Técnica de enfermagem em home care, com experiência em pacientes acamados, traqueostomizados e em uso de sonda, disponível para plantões de 12 ou 24 horas.",
+    "Técnico de enfermagem do trabalho em indústria, com curso de especialização na área e experiência em ambulatório, exames periódicos e campanhas de vacinação."
+  ],
+  "summaries": [
+    "Técnica de enfermagem com 6 anos de experiência hospitalar, os últimos 4 em UTI adulto de 20 leitos. Responsável pelos cuidados integrais de 2 pacientes críticos por plantão: monitorização, medicações, balanço hídrico, mudança de decúbito e apoio em intubação e em passagem de cateter. Registra tudo em prontuário eletrônico e participou da equipe que reduziu as lesões por pressão na unidade. COREN ativo e disponibilidade para o noturno.",
+    "Técnico de enfermagem formado em 2026, com inscrição ativa no COREN. Cumpri 400 horas de estágio supervisionado em clínica médica, pronto atendimento e unidade básica de saúde, onde realizei sinais vitais, administração de medicamentos, curativos e vacinação sob supervisão. Antes do curso trabalhei três anos como cuidador de idosos, o que me deu prática com higiene, mobilização e rotina de medicação em domicílio."
+  ],
+  "technicalSkills": [
+    "Punção venosa periférica",
+    "Administração de medicamentos",
+    "Aferição e registro de sinais vitais",
+    "Curativos simples e complexos",
+    "Cuidados com sondas, drenos e cateteres",
+    "Aspiração de vias aéreas",
+    "Monitorização de paciente crítico",
+    "Balanço hídrico",
+    "Coleta de material para exames",
+    "Anotação em prontuário eletrônico",
+    "Preparo de paciente para cirurgia e exames",
+    "Higiene e mudança de decúbito",
+    "Suporte básico de vida",
+    "Sala de vacina"
+  ],
+  "softSkills": [
+    "Atenção na conferência de medicação",
+    "Calma em intercorrências",
+    "Acolhimento de pacientes e familiares",
+    "Sigilo sobre informações do paciente",
+    "Trabalho sob supervisão do enfermeiro",
+    "Resistência a plantões longos",
+    "Clareza na passagem de plantão"
+  ],
+  "verbs": [
+    "Assisti",
+    "Administrei",
+    "Puncionei",
+    "Monitorei",
+    "Registrei",
+    "Realizei",
+    "Auxiliei",
+    "Preparei",
+    "Orientei",
+    "Acompanhei",
+    "Comuniquei",
+    "Colaborei"
+  ],
+  "achievements": [
+    "Prestei cuidados integrais a 2 pacientes críticos por plantão em UTI adulto de 20 leitos, em escala 12x36 noturna.",
+    "Participei do grupo de prevenção de lesão por pressão que reduziu os casos na unidade em cerca de 30% em um ano.",
+    "Administrei medicações para cerca de 60 pacientes por plantão em sala de medicação de pronto atendimento, sem evento adverso registrado.",
+    "Fui escolhida para acompanhar 5 técnicos recém-admitidos no período de integração da UTI em 2025.",
+    "Mantive 100% de conformidade nas auditorias de anotação de enfermagem do meu turno durante dois trimestres seguidos.",
+    "Apliquei em média 90 doses por dia em campanha de vacinação contra a gripe, com registro no sistema no mesmo turno."
+  ],
+  "mistakes": [
+    "Esquecer o número do COREN ou deixá-lo perdido no fim do currículo. Ele deve estar no topo, com a sigla do estado.",
+    "Escrever \"experiência em hospital\" sem citar o setor. UTI, emergência e clínica médica são vagas diferentes para quem seleciona.",
+    "Listar procedimentos que só fez uma vez no estágio como se fossem rotina. A prova prática ou a primeira semana mostram a diferença.",
+    "Copiar a lista de atribuições do técnico em vez de contar o que você fazia, em que tipo de unidade e com quantos pacientes.",
+    "Não informar a escala que aceita. Vaga de enfermagem é definida por plantão, e esse dado decide quem é chamado.",
+    "Citar nome, leito ou diagnóstico de paciente em exemplos. Além de desnecessário, quebra o sigilo profissional."
+  ],
+  "questions": [
+    {
+      "question": "Onde coloco o COREN no currículo de técnico de enfermagem?",
+      "answer": "Logo abaixo do nome, junto do cargo, no formato usado pelo seu conselho, com a sigla do estado e a categoria (por exemplo, COREN-CE 000.000-TE). A lei do exercício da enfermagem só permite a atuação de quem está inscrito no Conselho Regional da área onde trabalha. Por isso, se a vaga é em outro estado, informe como está a sua situação no conselho de lá."
+    },
+    {
+      "question": "Acabei de me formar. O estágio conta como experiência?",
+      "answer": "Conta e deve ocupar o lugar da experiência. Informe a instituição, os setores por onde passou, a carga horária e os procedimentos que realizou sob supervisão. Some qualquer trabalho anterior com cuidado de pessoas, como cuidador de idosos ou atendente de farmácia. Diga também se já está com a inscrição no COREN ativa ou em andamento."
+    },
+    {
+      "question": "Posso mandar o mesmo currículo para UTI, clínica e home care?",
+      "answer": "Pode, mas rende pouco. O ideal é ter uma versão por tipo de vaga, mudando o objetivo, a ordem das habilidades e os destaques da experiência. Para UTI, monitorização e paciente crítico vêm primeiro. Para home care, cuidados com acamados, sondas e orientação da família. O histórico é o mesmo, muda o que aparece primeiro."
+    },
+    {
+      "question": "Devo colocar que também sou estudante de enfermagem?",
+      "answer": "Sim, na formação, com o semestre e a previsão de conclusão. Para a maioria das instituições isso é ponto a favor. Só deixe claro no objetivo que a vaga pretendida é de técnico, para o recrutador não achar que você procura estágio de graduação, e informe os horários das aulas se eles limitarem os plantões."
+    }
+  ],
+  "related": ["enfermeiro", "cuidador-de-idosos", "farmaceutico", "fisioterapeuta", "recepcionista"],
+  "sources": [
+    {
+      "title": "Lei nº 7.498/1986, sobre a regulamentação do exercício da enfermagem (arts. 2º e 15)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l7498.htm",
+      "accessedOn": "2026-12-30"
+    }
+  ],
+  "example": {
+    "template": "moderno",
+    "color": "#17616e",
+    "resume": {
+      "personal": {
+        "name": "Rosângela Pereira Lima",
+        "jobTitle": "Técnica de Enfermagem | COREN-CE 000.000-TE (número fictício)",
+        "phone": "(85) 90000-0000",
+        "email": "rosangela.lima@exemplo.com",
+        "city": "Fortaleza, CE (Messejana)",
+        "linkedin": "",
+        "site": "",
+        "age": ""
+      },
+      "objective": "Técnica de enfermagem em UTI adulto ou unidade de cuidados intermediários, com disponibilidade para plantão noturno em escala 12x36.",
+      "summary": "Técnica de enfermagem com 6 anos de experiência hospitalar, 4 deles em UTI adulto de 20 leitos. Cuidados integrais a pacientes críticos, registro em prontuário eletrônico e participação no grupo de prevenção de lesão por pressão. COREN ativo.",
+      "experiences": [
+        {
+          "jobTitle": "Técnica de enfermagem (UTI adulto)",
+          "company": "Hospital Santa Aurora (hospital fictício)",
+          "location": "Fortaleza, CE",
+          "start": "11/2022",
+          "end": "",
+          "current": true,
+          "description": "Cuidados integrais a 2 pacientes críticos por plantão em UTI de 20 leitos, escala 12x36 noturna\nMonitorização, medicações, balanço hídrico e apoio em intubação e passagem de cateter\nGrupo de prevenção de lesão por pressão, com queda de cerca de 30% dos casos em um ano"
+        },
+        {
+          "jobTitle": "Técnica de enfermagem (clínica médica)",
+          "company": "Hospital Regional Dunas (hospital fictício)",
+          "location": "Caucaia, CE",
+          "start": "09/2020",
+          "end": "10/2022",
+          "current": false,
+          "description": "Assistência a cerca de 8 pacientes por plantão em enfermaria de clínica médica\nPunção venosa, administração de medicamentos, curativos e coleta de exames"
+        }
+      ],
+      "education": [
+        {
+          "course": "Técnico em Enfermagem",
+          "institution": "Escola Técnica Litoral do Saber (fictícia)",
+          "start": "2018",
+          "end": "2020",
+          "status": "Concluído",
+          "detail": ""
+        },
+        {
+          "course": "Ensino Médio completo",
+          "institution": "Escola Estadual Lagoa Redonda (fictícia)",
+          "start": "",
+          "end": "2016",
+          "status": "Concluído",
+          "detail": ""
+        }
+      ],
+      "courses": [
+        {
+          "name": "Atualização em Terapia Intensiva para Técnicos",
+          "institution": "Curso de extensão",
+          "year": "2024",
+          "hours": "40h"
+        },
+        {
+          "name": "Suporte Básico de Vida",
+          "institution": "Curso de capacitação",
+          "year": "2025",
+          "hours": "8h"
+        }
+      ],
+      "languages": [],
+      "skills": [
+        "Paciente crítico",
+        "Punção venosa",
+        "Administração de medicamentos",
+        "Balanço hídrico",
+        "Curativos",
+        "Prontuário eletrônico",
+        "Aspiração de vias aéreas",
+        "Prevenção de lesão por pressão"
+      ],
+      "additional": "COREN-CE 000.000-TE (número fictício), inscrição ativa\nDisponibilidade para plantão noturno 12x36 e plantões extras"
+    }
+  }
+}

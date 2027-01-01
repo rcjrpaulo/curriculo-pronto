@@ -1,9 +1,9 @@
-# Conteúdo editorial, imagens e saída de build: quem cuida do formato é a pessoa que escreve ou o próprio gerador.
-conteudo/
+# Editorial content, images and build output: their format is up to whoever writes them or to the generator itself.
+content/
 docs/
-src/estatico/
+src/static/
 vendor/
-capturas/
+screenshots/
 dist/
 coverage/
 package-lock.json

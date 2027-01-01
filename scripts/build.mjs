@@ -1,195 +1,194 @@
-// Gera o site estático em dist/.
+// Generates the static site in dist/.
 //   npm run build
-// Lê site.config.json e conteudo/, valida o conteúdo e escreve todas as páginas, os dados usados
-// pelo editor, o sitemap, o robots.txt e o manifest. Sem dependências além do Node.
+// Reads site.config.json and content/, validates the content and writes every page, the data used by the
+// editor, the sitemap, robots.txt and the manifest. No dependencies besides Node.
 
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync } from 'node:fs';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MODELOS } from '../src/js/modelo.js';
-import { arquivosDe } from './lib/arquivos.mjs';
-import { carregarConteudo, validarTudo } from './lib/conteudo.mjs';
-import { criarSite } from './lib/layout.mjs';
-import { paginaEditor } from './lib/paginas/editor.mjs';
-import { criarPaginasFerramentas } from './lib/paginas/ferramentas.mjs';
-import { criarPaginasInstitucionais } from './lib/paginas/institucionais.mjs';
-import { criarPaginas } from './lib/paginas.mjs';
-import { arquivoHeaders, arquivoSecurityTxt } from './lib/seguranca.mjs';
-import { validarConfig } from './lib/config.mjs';
+import { TEMPLATES } from '../src/js/model.js';
+import { listFiles } from './lib/files.mjs';
+import { loadContent, validateAll } from './lib/content.mjs';
+import { createSite } from './lib/layout.mjs';
+import { editorPage } from './lib/pages/editor.mjs';
+import { createToolPages } from './lib/pages/tools.mjs';
+import { createInstitutionalPages } from './lib/pages/institutional.mjs';
+import { createPages } from './lib/pages.mjs';
+import { headersFile, securityTxtFile } from './lib/security.mjs';
+import { validateConfig } from './lib/config.mjs';
 
-// CP_RAIZ existe para os testes rodarem o build sobre uma cópia do projeto com conteúdo quebrado.
-const raiz = process.env.CP_RAIZ
-  ? path.resolve(process.env.CP_RAIZ)
+// CP_ROOT exists so that the tests can run the build on a copy of the project with broken content.
+const root = process.env.CP_ROOT
+  ? path.resolve(process.env.CP_ROOT)
   : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// CP_CONFIG e CP_DIST existem para os testes gerarem uma variante do site (por exemplo, com anúncios
-// ligados) em outra pasta, sem tocar no site.config.json nem em dist/.
-const dist = process.env.CP_DIST ? path.resolve(process.env.CP_DIST) : path.join(raiz, 'dist');
-const arquivoConfig = process.env.CP_CONFIG ? path.resolve(process.env.CP_CONFIG) : path.join(raiz, 'site.config.json');
-const inicio = Date.now();
+// CP_CONFIG and CP_DIST exist so that the tests can generate a variant of the site (for example, with ads on)
+// in another folder, without touching site.config.json or dist/.
+const dist = process.env.CP_DIST ? path.resolve(process.env.CP_DIST) : path.join(root, 'dist');
+const configFile = process.env.CP_CONFIG ? path.resolve(process.env.CP_CONFIG) : path.join(root, 'site.config.json');
+const start = Date.now();
 
-async function escrever(relativo, conteudo) {
-  const destino = path.join(dist, relativo);
-  await mkdir(path.dirname(destino), { recursive: true });
-  await writeFile(destino, conteudo);
+async function write(relativePath, content) {
+  const destination = path.join(dist, relativePath);
+  await mkdir(path.dirname(destination), { recursive: true });
+  await writeFile(destination, content);
 }
 
-// ---------- Leitura e conferência ----------
+// ---------- Reading and checking ----------
 
-async function lerConfig() {
-  const cfg = JSON.parse(await readFile(arquivoConfig, 'utf8'));
+async function readConfig() {
+  const cfg = JSON.parse(await readFile(configFile, 'utf8'));
   if (cfg.basePath && /\/$/.test(cfg.basePath))
-    throw new Error('site.config.json: "basePath" não deve terminar com / (ou fique vazio)');
-  const conferencia = validarConfig(cfg);
-  if (conferencia.erros.length) throw new Error(`site.config.json:\n  - ${conferencia.erros.join('\n  - ')}`);
-  return { cfg, avisos: conferencia.avisos };
+    throw new Error('site.config.json: "basePath" must not end with / (or leave it empty)');
+  const check = validateConfig(cfg);
+  if (check.errors.length) throw new Error(`site.config.json:\n  - ${check.errors.join('\n  - ')}`);
+  return { cfg, notices: check.notices };
 }
 
-/** Data do texto mais recente: é a "última atualização" das páginas montadas a partir de vários arquivos. */
-function dataDoConteudo({ situacoes, guias, paginas }) {
-  const datas = [...situacoes, ...guias, ...paginas].map(a => a.meta.atualizadoEm).filter(Boolean);
-  return datas.sort().at(-1) || new Date().toISOString().slice(0, 10);
+/** Date of the most recent text: it is the "last update" of the pages assembled from several files. */
+function latestContentDate({ situations, guides, pages }) {
+  const dates = [...situations, ...guides, ...pages].map(a => a.meta.updatedAt).filter(Boolean);
+  return dates.sort().at(-1) || new Date().toISOString().slice(0, 10);
 }
 
-async function lerConteudo() {
-  const conteudo = await carregarConteudo(raiz);
-  const erros = validarTudo(conteudo);
-  if (erros.length) {
-    for (const erro of erros) console.error(`✗ ${erro}`);
-    throw new Error(`Conteúdo inválido (${erros.length} problema(s)). Rode "npm run validar".`);
+async function readContent() {
+  const content = await loadContent(root);
+  const errors = validateAll(content);
+  if (errors.length) {
+    for (const error of errors) console.error(`✗ ${error}`);
+    throw new Error(`Invalid content (${errors.length} problem(s)). Run "npm run validate".`);
   }
-  const modelosTexto = JSON.parse(await readFile(path.join(raiz, 'conteudo/modelos.json'), 'utf8'));
-  for (const m of MODELOS) if (!modelosTexto[m.id]) throw new Error(`conteudo/modelos.json: falta o modelo "${m.id}"`);
-  conteudo.dataConteudo = dataDoConteudo(conteudo);
-  return { conteudo, modelosTexto };
+  const templateTexts = JSON.parse(await readFile(path.join(root, 'content/templates.json'), 'utf8'));
+  for (const m of TEMPLATES)
+    if (!templateTexts[m.id]) throw new Error(`content/templates.json: missing template "${m.id}"`);
+  content.contentDate = latestContentDate(content);
+  return { content, templateTexts };
 }
 
-/** Versão dos arquivos de CSS e JS, para o navegador não usar cópia antiga depois de uma publicação. */
-async function calcularVersao(cfg) {
-  const fontes = [...(await arquivosDe(path.join(raiz, 'src/css'))), ...(await arquivosDe(path.join(raiz, 'src/js')))];
+/** Version of the CSS and JS files, so that the browser does not use an old copy after a release. */
+async function computeVersion(cfg) {
+  const sources = [...(await listFiles(path.join(root, 'src/css'))), ...(await listFiles(path.join(root, 'src/js')))];
   const hash = createHash('sha256');
-  for (const f of fontes) hash.update(await readFile(f));
+  for (const f of sources) hash.update(await readFile(f));
   hash.update(JSON.stringify(cfg));
   return hash.digest('hex').slice(0, 10);
 }
 
-/** Com CP_DIST, só limpa a pasta se ela estiver vazia ou for mesmo uma saída deste build. */
-async function limparSaida() {
-  const usada = existsSync(dist) && readdirSync(dist).length > 0;
-  if (process.env.CP_DIST && usada && !existsSync(path.join(dist, '.nojekyll'))) {
-    throw new Error(`CP_DIST aponta para uma pasta que não é uma saída deste build: ${dist}`);
+/** With CP_DIST, only cleans the folder if it is empty or really is an output of this build. */
+async function cleanOutput() {
+  const inUse = existsSync(dist) && readdirSync(dist).length > 0;
+  if (process.env.CP_DIST && inUse && !existsSync(path.join(dist, '.nojekyll'))) {
+    throw new Error(`CP_DIST points to a folder that is not an output of this build: ${dist}`);
   }
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
 }
 
-// ---------- Escrita ----------
+// ---------- Writing ----------
 
-async function escreverRecursos(versao) {
-  for (const f of await arquivosDe(path.join(raiz, 'src/css'))) {
-    await escrever(`assets/css/${path.basename(f)}`, await readFile(f));
+async function writeAssets(version) {
+  for (const f of await listFiles(path.join(root, 'src/css'))) {
+    await write(`assets/css/${path.basename(f)}`, await readFile(f));
   }
-  for (const f of await arquivosDe(path.join(raiz, 'src/js'))) {
+  for (const f of await listFiles(path.join(root, 'src/js'))) {
     let js = await readFile(f, 'utf8');
-    // Os módulos importam uns aos outros por caminho relativo: acrescenta a versão em cada import.
-    js = js.replace(/(from\s+['"])(\.\/[\w.-]+\.js)(['"])/g, `$1$2?v=${versao}$3`);
-    await escrever(`assets/js/${path.basename(f)}`, js);
+    // The modules import each other by relative path: adds the version to each import.
+    js = js.replace(/(from\s+['"])(\.\/[\w.-]+\.js)(['"])/g, `$1$2?v=${version}$3`);
+    await write(`assets/js/${path.basename(f)}`, js);
   }
-  await cp(path.join(raiz, 'src/estatico'), dist, { recursive: true });
+  await cp(path.join(root, 'src/static'), dist, { recursive: true });
   try {
-    const vendor = (await readdir(path.join(raiz, 'vendor'))).filter(f => !f.startsWith('.'));
-    if (vendor.length) await cp(path.join(raiz, 'vendor'), path.join(dist, 'vendor'), { recursive: true });
+    const vendor = (await readdir(path.join(root, 'vendor'))).filter(f => !f.startsWith('.'));
+    if (vendor.length) await cp(path.join(root, 'vendor'), path.join(dist, 'vendor'), { recursive: true });
   } catch {
-    /* sem vendor/: nada a copiar */
+    /* no vendor/: nothing to copy */
   }
 }
 
-/** Dados que o editor busca quando a pessoa abre os exemplos prontos. */
-async function escreverDados({ profissoes }) {
-  const sugestoes = {
-    profissoes: profissoes.map(p => ({
+/** Data the editor fetches when the person opens the ready-made examples. */
+async function writeData({ occupations }) {
+  const suggestions = {
+    occupations: occupations.map(p => ({
       slug: p.slug,
-      nome: p.profissao,
-      objetivos: p.objetivos,
-      resumos: p.resumos,
-      habilidades: [...p.habilidadesTecnicas, ...p.habilidadesComportamentais],
-      realizacoes: p.realizacoes,
+      name: p.occupation,
+      objectives: p.objectives,
+      summaries: p.summaries,
+      skills: [...p.technicalSkills, ...p.softSkills],
+      achievements: p.achievements,
     })),
   };
-  await escrever('dados/sugestoes.json', JSON.stringify(sugestoes));
-  for (const p of profissoes) {
-    await escrever(`dados/exemplos/${p.slug}.json`, JSON.stringify({ profissao: p.profissao, ...p.exemplo }));
+  await write('data/suggestions.json', JSON.stringify(suggestions));
+  for (const p of occupations) {
+    await write(`data/examples/${p.slug}.json`, JSON.stringify({ occupation: p.occupation, ...p.example }));
   }
 }
 
-function montarPaginas(site, conteudo, modelosTexto) {
-  const base = criarPaginas(site, conteudo, modelosTexto);
-  const ferramentas = criarPaginasFerramentas(site, base);
-  const institucionais = criarPaginasInstitucionais(site, base, conteudo.dataConteudo);
+function buildPages(site, content, templateTexts) {
+  const base = createPages(site, content, templateTexts);
+  const tools = createToolPages(site, base);
+  const institutional = createInstitutionalPages(site, base, content.contentDate);
 
-  const paginas = [
+  const pages = [
     base.home(),
-    { caminho: '/criar-curriculo/', html: paginaEditor(site) },
-    base.indiceModelos(),
-    ...MODELOS.map(m => base.paginaModelo(m)),
-    base.indiceProfissoes(),
-    ...conteudo.profissoes.map(p => base.paginaProfissao(p)),
-    base.indiceArtigos('situacao'),
-    ...conteudo.situacoes.map(a => base.paginaArtigo(a)),
-    base.indiceArtigos('guia'),
-    ...conteudo.guias.map(a => base.paginaArtigo(a)),
-    base.paginaObjetivos(),
-    ...conteudo.areas
-      .filter(a => conteudo.profissoes.some(p => p.area === a.slug))
-      .map(a => base.paginaObjetivosArea(a)),
-    base.paginaResumos(),
-    base.paginaHabilidades(),
-    ferramentas.carta(),
-    ferramentas.email(),
-    institucionais.sobre(),
-    institucionais.contato(),
-    institucionais.privacidade(),
-    institucionais.termos(),
+    { path: '/criar-curriculo/', html: editorPage(site) },
+    base.templateIndex(),
+    ...TEMPLATES.map(m => base.templatePage(m)),
+    base.occupationIndex(),
+    ...content.occupations.map(p => base.occupationPage(p)),
+    base.articleIndex('situation'),
+    ...content.situations.map(a => base.articlePage(a)),
+    base.articleIndex('guide'),
+    ...content.guides.map(a => base.articlePage(a)),
+    base.objectivesPage(),
+    ...content.areas.filter(a => content.occupations.some(p => p.area === a.slug)).map(a => base.areaObjectivesPage(a)),
+    base.summariesPage(),
+    base.skillsPage(),
+    tools.letter(),
+    tools.email(),
+    institutional.about(),
+    institutional.contact(),
+    institutional.privacy(),
+    institutional.terms(),
   ];
-  return { paginas, erro404: institucionais.erro404() };
+  return { pages, notFound: institutional.notFound() };
 }
 
-async function escreverPaginas({ paginas, erro404 }) {
-  const vistos = new Set();
-  for (const p of paginas) {
-    if (vistos.has(p.caminho)) throw new Error(`duas páginas com o mesmo endereço: ${p.caminho}`);
-    vistos.add(p.caminho);
-    await escrever(path.join(p.caminho.replace(/^\//, ''), 'index.html'), p.html);
+async function writePages({ pages, notFound }) {
+  const seen = new Set();
+  for (const p of pages) {
+    if (seen.has(p.path)) throw new Error(`two pages with the same address: ${p.path}`);
+    seen.add(p.path);
+    await write(path.join(p.path.replace(/^\//, ''), 'index.html'), p.html);
   }
-  await escrever('404.html', erro404.html);
+  await write('404.html', notFound.html);
 }
 
-const prioridade = c =>
+const priority = c =>
   c === '/' ? '1.0' : c === '/criar-curriculo/' ? '0.9' : c.split('/').length <= 3 ? '0.7' : '0.6';
 
-async function escreverSitemap(site, paginas) {
-  const hoje = new Date().toISOString().slice(0, 10);
+async function writeSitemap(site, pages) {
+  const today = new Date().toISOString().slice(0, 10);
   const sitemap =
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    paginas
+    pages
       .map(
         p =>
-          `  <url><loc>${site.abs(p.caminho)}</loc><lastmod>${hoje}</lastmod><priority>${prioridade(p.caminho)}</priority></url>`
+          `  <url><loc>${site.abs(p.path)}</loc><lastmod>${today}</lastmod><priority>${priority(p.path)}</priority></url>`
       )
       .join('\n') +
     '\n</urlset>\n';
-  await escrever('sitemap.xml', sitemap);
-  await escrever('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.abs('/sitemap.xml')}\n`);
+  await write('sitemap.xml', sitemap);
+  await write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.abs('/sitemap.xml')}\n`);
 }
 
-async function escreverManifesto({ nome, url }) {
-  await escrever(
+async function writeManifest({ name, url }) {
+  await write(
     'manifest.webmanifest',
     JSON.stringify(
       {
-        name: nome,
-        short_name: nome,
+        name: name,
+        short_name: name,
         description: 'Gerador de currículo gratuito que roda todo no navegador.',
         lang: 'pt-BR',
         start_url: url('/criar-curriculo/'),
@@ -209,46 +208,46 @@ async function escreverManifesto({ nome, url }) {
   );
 }
 
-async function escreverArquivosDeServidor(cfg) {
+async function writeServerFiles(cfg) {
   if (cfg.adsenseClient) {
     const pub = String(cfg.adsenseClient).replace(/^ca-/, '');
-    await escrever('ads.txt', `google.com, ${pub}, DIRECT, f08c47fec0942fa0\n`);
+    await write('ads.txt', `google.com, ${pub}, DIRECT, f08c47fec0942fa0\n`);
   }
-  await escrever('.nojekyll', '');
+  await write('.nojekyll', '');
 
-  // _headers vale em Cloudflare Pages e Netlify (o GitHub Pages ignora): ver NOTAS.md.
-  await escrever('_headers', arquivoHeaders(cfg));
-  const securityTxt = arquivoSecurityTxt(cfg);
-  if (securityTxt) await escrever('.well-known/security.txt', securityTxt);
+  // _headers works on Cloudflare Pages and Netlify (GitHub Pages ignores it): see NOTES.md.
+  await write('_headers', headersFile(cfg));
+  const securityTxt = securityTxtFile(cfg);
+  if (securityTxt) await write('.well-known/security.txt', securityTxt);
 }
 
-async function principal() {
-  const { cfg, avisos } = await lerConfig();
-  const { conteudo, modelosTexto } = await lerConteudo();
-  const versao = await calcularVersao(cfg);
-  await limparSaida();
+async function main() {
+  const { cfg, notices } = await readConfig();
+  const { content, templateTexts } = await readContent();
+  const version = await computeVersion(cfg);
+  await cleanOutput();
 
-  const site = criarSite(cfg, versao);
-  const { paginas, erro404 } = montarPaginas(site, conteudo, modelosTexto);
-  await escreverRecursos(versao);
-  await escreverDados(conteudo);
-  await escreverPaginas({ paginas, erro404 });
-  await escreverSitemap(site, paginas);
-  await escreverManifesto(site);
-  await escreverArquivosDeServidor(cfg);
+  const site = createSite(cfg, version);
+  const { pages, notFound } = buildPages(site, content, templateTexts);
+  await writeAssets(version);
+  await writeData(content);
+  await writePages({ pages, notFound });
+  await writeSitemap(site, pages);
+  await writeManifest(site);
+  await writeServerFiles(cfg);
 
-  const segundos = ((Date.now() - inicio) / 1000).toFixed(1);
+  const seconds = ((Date.now() - start) / 1000).toFixed(1);
   console.log(
-    `Site gerado em ${path.relative(raiz, dist) || '.'}/: ${paginas.length} páginas + 404 (${conteudo.profissoes.length} profissões, ${conteudo.situacoes.length} situações, ${conteudo.guias.length} guias). ` +
-      `basePath "${cfg.basePath || '/'}", versão ${versao}, ${segundos}s.`
+    `Site generated in ${path.relative(root, dist) || '.'}/: ${pages.length} pages + 404 (${content.occupations.length} occupations, ${content.situations.length} situations, ${content.guides.length} guides). ` +
+      `basePath "${cfg.basePath || '/'}", version ${version}, ${seconds}s.`
   );
-  if (avisos.length) {
-    const barra = '='.repeat(100);
-    console.warn(`\n${barra}\nATENÇÃO (LGPD)\n${avisos.map(a => `  - ${a}`).join('\n')}\n${barra}\n`);
+  if (notices.length) {
+    const bar = '='.repeat(100);
+    console.warn(`\n${bar}\nWARNING (LGPD)\n${notices.map(a => `  - ${a}`).join('\n')}\n${bar}\n`);
   }
 }
 
-principal().catch(erro => {
-  console.error(`\nFalha no build: ${erro.message}`);
+main().catch(error => {
+  console.error(`\nBuild failed: ${error.message}`);
   process.exit(1);
 });

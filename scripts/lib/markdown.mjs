@@ -1,9 +1,9 @@
-// Markdown mínimo para os textos de conteudo/guias, conteudo/situacoes e conteudo/paginas.
-// Suporta: ## e ### títulos, parágrafos, listas (- e 1.), > aviso, tabelas simples, **negrito**,
-// *itálico*, [texto](link) e blocos :::exemplo, :::bom, :::ruim e :::nota.
-// Tudo é escapado: não existe HTML cru nos arquivos de conteúdo.
+// Minimal Markdown for the texts in content/guides, content/situations and content/pages.
+// Supports: ## and ### headings, paragraphs, lists (- and 1.), > notice, simple tables, **bold**, *italic*,
+// [text](link) and the blocks :::exemplo (example), :::bom (good), :::ruim (bad) and :::nota (note).
+// Everything is escaped: there is no raw HTML in the content files.
 
-export function escaparHtml(s) {
+export function escapeHtml(s) {
   return String(s)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -12,7 +12,7 @@ export function escaparHtml(s) {
     .replace(/'/g, '&#39;');
 }
 
-export function slugificar(s) {
+export function slugify(s) {
   return String(s)
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -21,171 +21,174 @@ export function slugificar(s) {
     .replace(/^-+|-+$/g, '');
 }
 
-// resolverLink(url) recebe o destino escrito no texto ("/guias/x/" ou "https://...") e devolve o href final.
-export function formatarLinha(texto, resolverLink = u => u) {
-  let s = escaparHtml(texto);
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, rotulo, url) => {
-    const destino = url.replace(/&amp;/g, '&');
-    const externo = /^https?:\/\//i.test(destino);
-    // Só três tipos de destino são aceitos: caminho interno ("/x/"), âncora ("#x") e http(s).
-    // Qualquer outro esquema (javascript:, data:, etc.) interrompe o build.
-    if (!externo && !/^[/#]/.test(destino)) throw new Error(`link com destino não permitido: ${destino}`);
-    const href = escaparHtml(resolverLink(destino));
-    return externo
-      ? `<a href="${href}" rel="noopener noreferrer external">${rotulo}</a>`
-      : `<a href="${href}">${rotulo}</a>`;
+// resolveLink(url) gets the destination written in the text ("/guias/x/" or "https://...") and returns the
+// final href.
+export function formatInline(text, resolveLink = u => u) {
+  let s = escapeHtml(text);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+    const destination = url.replace(/&amp;/g, '&');
+    const isExternal = /^https?:\/\//i.test(destination);
+    // Only three kinds of destination are accepted: internal path ("/x/"), anchor ("#x") and http(s).
+    // Any other scheme (javascript:, data:, etc.) stops the build.
+    if (!isExternal && !/^[/#]/.test(destination))
+      throw new Error(`link with a destination that is not allowed: ${destination}`);
+    const href = escapeHtml(resolveLink(destination));
+    return isExternal
+      ? `<a href="${href}" rel="noopener noreferrer external">${label}</a>`
+      : `<a href="${href}">${label}</a>`;
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  // itálico: *texto*, sem espaço logo depois do primeiro asterisco nem antes do último
+  // italic: *text*, without a space right after the first asterisk or before the last one
   s = s.replace(/(^|[\s(])\*([^*\s](?:[^*\n]*[^*\s])?)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
   return s;
 }
 
-// Separa o cabeçalho JSON (entre linhas ---) do corpo do arquivo.
-export function separarCabecalho(fonte) {
-  const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(fonte);
-  if (!m) throw new Error('arquivo sem cabeçalho: comece com --- e um objeto JSON, e feche com ---');
+// Splits the JSON front matter (between --- lines) from the body of the file.
+export function splitFrontMatter(source) {
+  const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(source);
+  if (!m) throw new Error('file without front matter: start with --- and a JSON object, and close with ---');
   let meta;
   try {
     meta = JSON.parse(m[1]);
   } catch (e) {
-    throw new Error(`cabeçalho não é JSON válido: ${e.message}`, { cause: e });
+    throw new Error(`the front matter is not valid JSON: ${e.message}`, { cause: e });
   }
-  return { meta, corpo: m[2] };
+  return { meta, body: m[2] };
 }
 
-const vazia = linha => linha === undefined || linha.trim() === '';
-const RE_TITULO = /^(#{2,3})\s+(.*)$/;
-const RE_BLOCO = /^:::(exemplo|bom|ruim|nota)\s*(.*)$/;
-const RE_CITACAO = /^>\s?/;
-const RE_TABELA = /^\|/;
-const RE_MARCADOR = /^[-*]\s+/;
-const RE_NUMERO = /^\d+\.\s+/;
-const RE_INICIO_DE_BLOCO = /^(#{2,3}\s|:::|>\s?|\||[-*]\s+|\d+\.\s+)/;
+const isBlank = line => line === undefined || line.trim() === '';
+const RE_HEADING = /^(#{2,3})\s+(.*)$/;
+const RE_BLOCK = /^:::(exemplo|bom|ruim|nota)\s*(.*)$/;
+const RE_QUOTE = /^>\s?/;
+const RE_TABLE = /^\|/;
+const RE_BULLET = /^[-*]\s+/;
+const RE_NUMBER = /^\d+\.\s+/;
+const RE_BLOCK_START = /^(#{2,3}\s|:::|>\s?|\||[-*]\s+|\d+\.\s+)/;
 
-/** Tira do começo de `linhas` as que passam no teste e devolve. */
-function consumir(linhas, teste) {
-  const fim = linhas.findIndex(l => !teste(l));
-  return linhas.splice(0, fim === -1 ? linhas.length : fim);
+/** Takes from the start of `lines` the ones that pass the test and returns them. */
+function take(lines, predicate) {
+  const end = lines.findIndex(l => !predicate(l));
+  return lines.splice(0, end === -1 ? lines.length : end);
 }
 
-function titulo(linhas, { fmt, titulos }) {
-  const m = RE_TITULO.exec(linhas.shift());
-  const nivel = m[1].length;
-  const texto = m[2].trim();
-  let id = slugificar(texto) || 'secao';
-  while (titulos.some(t => t.id === id)) id += '-2';
-  titulos.push({ nivel, texto, id });
-  return `<h${nivel} id="${id}">${fmt(texto)}</h${nivel}>`;
+function title(lines, { fmt, headings }) {
+  const m = RE_HEADING.exec(lines.shift());
+  const level = m[1].length;
+  const text = m[2].trim();
+  let id = slugify(text) || 'secao';
+  while (headings.some(t => t.id === id)) id += '-2';
+  headings.push({ level, text, id });
+  return `<h${level} id="${id}">${fmt(text)}</h${level}>`;
 }
 
-function blocoEspecial(linhas, { fmt }) {
-  const [, tipo, resto] = RE_BLOCO.exec(linhas.shift());
-  const rotulo = resto.trim();
-  const dentro = consumir(linhas, l => l.trim() !== ':::');
-  if (linhas.length === 0) throw new Error(`bloco :::${tipo} sem fechamento (:::)`);
-  linhas.shift();
-  const paragrafos = dentro
+function specialBlock(lines, { fmt }) {
+  const [, type, rest] = RE_BLOCK.exec(lines.shift());
+  const label = rest.trim();
+  const inner = take(lines, l => l.trim() !== ':::');
+  if (lines.length === 0) throw new Error(`block :::${type} without closing (:::)`);
+  lines.shift();
+  const paragraphs = inner
     .join('\n')
     .trim()
     .split(/\n\s*\n/)
-    .map(par => `<p>${par.split('\n').map(fmt).join('<br>')}</p>`)
+    .map(block => `<p>${block.split('\n').map(fmt).join('<br>')}</p>`)
     .join('');
-  if (tipo === 'exemplo') {
+  if (type === 'exemplo') {
     return (
-      `<figure class="exemplo"><figcaption>${rotulo ? fmt(rotulo) : 'Exemplo'}</figcaption><div class="exemplo__texto" data-copiavel>${paragrafos}</div>` +
-      `<button type="button" class="btn-copiar" data-copiar-anterior>Copiar</button></figure>`
+      `<figure class="example"><figcaption>${label ? fmt(label) : 'Exemplo'}</figcaption><div class="example__text" data-copyable>${paragraphs}</div>` +
+      `<button type="button" class="btn-copy" data-copy-previous>Copiar</button></figure>`
     );
   }
-  if (tipo === 'nota') {
-    return `<aside class="nota">${rotulo ? `<strong>${fmt(rotulo)}</strong>` : ''}${paragrafos}</aside>`;
+  if (type === 'nota') {
+    return `<aside class="note">${label ? `<strong>${fmt(label)}</strong>` : ''}${paragraphs}</aside>`;
   }
-  const padrao = tipo === 'bom' ? 'Melhor assim' : 'Evite';
-  return `<div class="compara compara--${tipo}"><span class="compara__rotulo">${fmt(rotulo || padrao)}</span>${paragrafos}</div>`;
+  const isGood = type === 'bom';
+  const fallback = isGood ? 'Melhor assim' : 'Evite';
+  return `<div class="compare compare--${isGood ? 'good' : 'bad'}"><span class="compare__label">${fmt(label || fallback)}</span>${paragraphs}</div>`;
 }
 
-function citacao(linhas, { fmt }) {
-  const dentro = consumir(linhas, l => RE_CITACAO.test(l)).map(l => l.replace(RE_CITACAO, ''));
-  return `<aside class="nota"><p>${dentro.map(fmt).join(' ')}</p></aside>`;
+function quote(lines, { fmt }) {
+  const inner = take(lines, l => RE_QUOTE.test(l)).map(l => l.replace(RE_QUOTE, ''));
+  return `<aside class="note"><p>${inner.map(fmt).join(' ')}</p></aside>`;
 }
 
-const celulas = linha =>
-  linha
+const cells = line =>
+  line
     .trim()
     .replace(/^\||\|$/g, '')
     .split('|')
     .map(c => c.trim());
 
-function tabela(linhas, { fmt }) {
-  const [cabecalho, ...resto] = consumir(linhas, l => RE_TABELA.test(l));
-  const corpo = resto.filter(l => !/^\|[\s:|-]+\|?$/.test(l.trim()));
-  const linhaHtml = l =>
-    `<tr>${celulas(l)
+function table(lines, { fmt }) {
+  const [header, ...rest] = take(lines, l => RE_TABLE.test(l));
+  const body = rest.filter(l => !/^\|[\s:|-]+\|?$/.test(l.trim()));
+  const rowHtml = l =>
+    `<tr>${cells(l)
       .map(c => `<td>${fmt(c)}</td>`)
       .join('')}</tr>`;
-  const titulosHtml = celulas(cabecalho).map(c => `<th scope="col">${fmt(c)}</th>`);
+  const headingsHtml = cells(header).map(c => `<th scope="col">${fmt(c)}</th>`);
   return (
-    `<div class="tabela-rolavel"><table><thead><tr>${titulosHtml.join('')}</tr></thead>` +
-    `<tbody>${corpo.map(linhaHtml).join('')}</tbody></table></div>`
+    `<div class="table-scroll"><table><thead><tr>${headingsHtml.join('')}</tr></thead>` +
+    `<tbody>${body.map(rowHtml).join('')}</tbody></table></div>`
   );
 }
 
-function lista(linhas, { fmt }) {
-  const ordenada = RE_NUMERO.test(linhas[0]);
-  const re = ordenada ? RE_NUMERO : RE_MARCADOR;
-  const itens = [];
-  for (const l of consumir(linhas, x => re.test(x) || /^\s{2,}\S/.test(x))) {
-    if (re.test(l)) itens.push(l.replace(re, ''));
-    else itens[itens.length - 1] += ` ${l.trim()}`;
+function list(lines, { fmt }) {
+  const ordered = RE_NUMBER.test(lines[0]);
+  const re = ordered ? RE_NUMBER : RE_BULLET;
+  const items = [];
+  for (const l of take(lines, x => re.test(x) || /^\s{2,}\S/.test(x))) {
+    if (re.test(l)) items.push(l.replace(re, ''));
+    else items[items.length - 1] += ` ${l.trim()}`;
   }
-  const tag = ordenada ? 'ol' : 'ul';
-  return `<${tag}>${itens.map(t => `<li>${fmt(t)}</li>`).join('')}</${tag}>`;
+  const tag = ordered ? 'ol' : 'ul';
+  return `<${tag}>${items.map(t => `<li>${fmt(t)}</li>`).join('')}</${tag}>`;
 }
 
-function paragrafo(linhas, { fmt }) {
-  const dentro = consumir(linhas, l => !vazia(l) && !RE_INICIO_DE_BLOCO.test(l));
-  // linha que começa com marcador desconhecido: trata como parágrafo para não travar
-  if (dentro.length === 0) dentro.push(linhas.shift());
-  return `<p>${fmt(dentro.map(l => l.trim()).join(' '))}</p>`;
+function paragraph(lines, { fmt }) {
+  const inner = take(lines, l => !isBlank(l) && !RE_BLOCK_START.test(l));
+  // line that starts with an unknown marker: treated as a paragraph so as not to hang
+  if (inner.length === 0) inner.push(lines.shift());
+  return `<p>${fmt(inner.map(l => l.trim()).join(' '))}</p>`;
 }
 
-// A primeira regra que reconhece a linha monta o bloco; o parágrafo aceita o que sobrar.
-const BLOCOS = [
-  [RE_TITULO, titulo],
-  [RE_BLOCO, blocoEspecial],
-  [RE_CITACAO, citacao],
-  [RE_TABELA, tabela],
-  [RE_MARCADOR, lista],
-  [RE_NUMERO, lista],
-  [/^/, paragrafo],
+// The first rule that recognizes the line builds the block; the paragraph takes what is left.
+const BLOCKS = [
+  [RE_HEADING, title],
+  [RE_BLOCK, specialBlock],
+  [RE_QUOTE, quote],
+  [RE_TABLE, table],
+  [RE_BULLET, list],
+  [RE_NUMBER, list],
+  [/^/, paragraph],
 ];
 
-// Devolve { html, titulos: [{ nivel, texto, id }], links: [destinos escritos no texto] }
-export function markdownParaHtml(fonte, opcoes = {}) {
-  const resolverLink = opcoes.resolverLink || (u => u);
-  const linhas = String(fonte).replace(/\r\n/g, '\n').split('\n');
-  const saida = [];
-  const titulos = [];
+// Returns { html, headings: [{ level, text, id }], links: [destinations written in the text] }
+export function markdownToHtml(source, options = {}) {
+  const resolveLink = options.resolveLink || (u => u);
+  const lines = String(source).replace(/\r\n/g, '\n').split('\n');
+  const output = [];
+  const headings = [];
   const links = [];
   const fmt = t => {
     for (const m of t.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) links.push(m[2]);
-    return formatarLinha(t, resolverLink);
+    return formatInline(t, resolveLink);
   };
 
-  while (linhas.length) {
-    if (vazia(linhas[0])) {
-      linhas.shift();
+  while (lines.length) {
+    if (isBlank(lines[0])) {
+      lines.shift();
       continue;
     }
-    const [, montar] = BLOCOS.find(([re]) => re.test(linhas[0]));
-    saida.push(montar(linhas, { fmt, titulos }));
+    const [, build] = BLOCKS.find(([re]) => re.test(lines[0]));
+    output.push(build(lines, { fmt, headings }));
   }
 
-  return { html: saida.join('\n'), titulos, links };
+  return { html: output.join('\n'), headings, links };
 }
 
-export function contarPalavras(fonte) {
-  return String(fonte)
+export function countWords(source) {
+  return String(source)
     .replace(/[#>*|:\-[\]()]/g, ' ')
     .split(/\s+/)
     .filter(Boolean).length;

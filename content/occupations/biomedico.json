@@ -1,0 +1,204 @@
+{
+  "slug": "biomedico",
+  "occupation": "Biomédico",
+  "synonyms": [
+    "biomédica",
+    "analista clínico",
+    "biomédico analista de laboratório",
+    "biomédico esteta",
+    "biomédico de banco de sangue"
+  ],
+  "area": "saude",
+  "description": "Currículo de biomédico com exemplo pronto, onde colocar o CRBM e as habilitações, objetivos por área do laboratório e o que o gestor confere primeiro.",
+  "intro": "No currículo do biomédico, o gestor do laboratório procura quatro informações antes de qualquer outra: registro no CRBM, habilitação, setores da bancada em que você tem prática e os equipamentos que já operou. \"Experiência em análises clínicas\" é vago demais, porque hematologia, bioquímica, microbiologia, imunologia e biologia molecular exigem rotinas diferentes. Diga onde você ficou, por quanto tempo, com que volume de amostras e em que turno. Controle de qualidade e liberação de laudos merecem linha própria. Quem atua em imagem, banco de sangue, estética ou pesquisa deve montar o currículo em torno dessa área, e não do laboratório.",
+  "recruiter": [
+    "Registro ativo no CRBM da região e habilitações que constam nele, como análises clínicas, imagenologia, banco de sangue ou estética.",
+    "Setores em que você tem prática de bancada: hematologia, bioquímica, imunologia, microbiologia, parasitologia, urinálise, biologia molecular.",
+    "Equipamentos e automação que já operou, com manutenção diária e calibração, e o sistema de informação do laboratório.",
+    "Volume e ritmo: amostras ou exames por dia, laboratório hospitalar ou de apoio, plantão noturno e de fim de semana.",
+    "Controle de qualidade interno e externo, tratamento de não conformidades e participação em auditorias de acreditação.",
+    "Conferência e liberação de resultados, comunicação de valores críticos e relação com a equipe médica.",
+    "Coleta de sangue e de outros materiais, quando a vaga inclui atendimento ao paciente."
+  ],
+  "objectives": [
+    "Biomédico analista clínico para o setor de hematologia e bioquímica de laboratório hospitalar, com disponibilidade para plantão noturno 12x36.",
+    "Biomédica para o setor de microbiologia, com experiência em culturas, identificação bacteriana e antibiograma em laboratório de grande volume.",
+    "Biomédico habilitado em imagenologia para atuar em ressonância magnética e tomografia computadorizada.",
+    "Biomédica recém-formada, com CRBM ativo e estágio de 600 horas em laboratório de análises clínicas, em busca da primeira oportunidade na bancada.",
+    "Biomédica esteta para clínica de estética, com habilitação na área e experiência em avaliação facial e protocolos de cuidados com a pele."
+  ],
+  "summaries": [
+    "Biomédica com 5 anos de experiência em análises clínicas, em laboratório hospitalar que processa cerca de 1.800 exames por dia. Atuo nos setores de hematologia e bioquímica, opero analisadores automatizados, faço revisão de lâminas e libero resultados no sistema do laboratório. Sou responsável pelo controle de qualidade interno do turno e participei de duas auditorias de acreditação sem não conformidade maior no setor. CRBM ativo, com habilitação em análises clínicas, e experiência em plantão noturno.",
+    "Biomédico formado em 2026, com registro no CRBM e habilitação em análises clínicas. Fiz 600 horas de estágio em laboratório de hospital público, passando por coleta, hematologia, urinálise e parasitologia, com cerca de 40 coletas por manhã e leitura supervisionada de lâminas. Na iniciação científica trabalhei um ano com extração de DNA e PCR. Tenho disponibilidade para plantões e fins de semana."
+  ],
+  "technicalSkills": [
+    "Hematologia e revisão de lâminas",
+    "Bioquímica clínica",
+    "Imunologia e hormônios",
+    "Microbiologia e antibiograma",
+    "Parasitologia e urinálise",
+    "Biologia molecular (PCR)",
+    "Operação de analisadores automatizados",
+    "Controle de qualidade interno e externo",
+    "Liberação de resultados e laudos",
+    "Coleta de sangue e de outros materiais",
+    "Sistema de informação laboratorial",
+    "Manutenção diária e calibração de equipamentos",
+    "Biossegurança e descarte de resíduos",
+    "Imuno-hematologia e banco de sangue"
+  ],
+  "softSkills": [
+    "Rigor com procedimentos",
+    "Atenção a resultados fora do esperado",
+    "Calma em plantão movimentado",
+    "Responsabilidade com prazos de entrega",
+    "Comunicação objetiva com a equipe médica",
+    "Organização da bancada",
+    "Honestidade ao registrar erros"
+  ],
+  "verbs": [
+    "Analisei",
+    "Processei",
+    "Liberei",
+    "Validei",
+    "Operei",
+    "Calibrei",
+    "Coletei",
+    "Identifiquei",
+    "Padronizei",
+    "Implantei",
+    "Treinei",
+    "Investiguei"
+  ],
+  "achievements": [
+    "Processei e liberei cerca de 450 hemogramas por plantão em laboratório hospitalar que realiza 1.800 exames por dia.",
+    "Assumi o controle de qualidade interno do turno em hematologia e bioquímica, sem não conformidade maior em duas auditorias de acreditação.",
+    "Reduzi o tempo de entrega dos exames de urgência do pronto-socorro de 70 para 45 minutos ao reorganizar a triagem das amostras.",
+    "Baixei o índice de recoleta de 3,2% para 1,4% com treinamento da equipe de coleta sobre hemólise e volume de amostra.",
+    "Implantei o procedimento de comunicação de valores críticos, com registro de 100% dos avisos ao médico solicitante.",
+    "Treinei 6 técnicos de laboratório na operação e na manutenção diária do novo analisador de bioquímica."
+  ],
+  "mistakes": [
+    "Deixar o CRBM e a habilitação de fora. São o primeiro filtro, sobretudo para estética, imagem e banco de sangue.",
+    "Escrever \"análises clínicas em geral\" sem citar setores. O gestor contrata para uma bancada específica.",
+    "Listar equipamentos que só viu funcionar no estágio como se operasse sozinho.",
+    "Ignorar controle de qualidade e acreditação, que são diferenciais fortes em laboratórios maiores.",
+    "Misturar no mesmo currículo estética, laboratório e imagem. Faça uma versão para cada área.",
+    "Não informar disponibilidade para plantão noturno e fins de semana, comum em laboratório hospitalar."
+  ],
+  "questions": [
+    {
+      "question": "Biomédico precisa informar o CRBM e a habilitação no currículo?",
+      "answer": "Sim. A lei que regulamenta a profissão só permite o exercício a quem tem a carteira profissional expedida pelo conselho, e as vagas costumam pedir uma habilitação específica. Coloque no topo o número do CRBM com a região e, logo abaixo ou no resumo, as habilitações que constam no seu registro. Se uma habilitação ainda está em andamento, diga isso com a previsão de conclusão."
+    },
+    {
+      "question": "O que colocar no currículo de biomédico sem experiência?",
+      "answer": "O estágio supervisionado, detalhado por setor: quantas horas em cada bancada, que exames acompanhou, quantas coletas fazia por turno. Junte iniciação científica, monitoria, trabalho de conclusão e cursos práticos, como coleta e hematologia. Disponibilidade para plantão noturno e fim de semana ajuda muito quem está começando."
+    },
+    {
+      "question": "Vale a pena ter um currículo para cada área da biomedicina?",
+      "answer": "Vale. O histórico é o mesmo, mas a ordem muda. Para laboratório, setores, equipamentos e controle de qualidade vêm na frente. Para imagem, os equipamentos e os tipos de exame. Para estética, os procedimentos para os quais você está habilitado e os cursos na área. Um currículo que tenta falar das três ao mesmo tempo não convence em nenhuma."
+    }
+  ],
+  "related": ["farmaceutico", "enfermeiro", "tecnico-em-radiologia", "tecnico-de-enfermagem", "esteticista"],
+  "sources": [
+    {
+      "title": "Lei nº 6.684/1979, que regulamenta as profissões de biólogo e de biomédico (arts. 3º e 20)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/1970-1979/l6684.htm",
+      "accessedOn": "2026-12-30"
+    },
+    {
+      "title": "Decreto nº 88.439/1983, que regulamenta o exercício da profissão de biomédico",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/d88439.htm",
+      "accessedOn": "2026-12-30"
+    }
+  ],
+  "example": {
+    "template": "compacto",
+    "color": "#1f6f54",
+    "resume": {
+      "personal": {
+        "name": "Letícia Yoshida Amaral",
+        "jobTitle": "Biomédica | CRBM-1 00000 (número fictício)",
+        "phone": "(18) 90000-0000",
+        "email": "leticia.amaral@exemplo.com",
+        "city": "Presidente Prudente, SP",
+        "linkedin": "linkedin.com/in/leticia-amaral-exemplo",
+        "site": "",
+        "age": ""
+      },
+      "objective": "Biomédica analista clínica nos setores de hematologia e bioquímica de laboratório hospitalar ou de apoio, com disponibilidade para plantão noturno.",
+      "summary": "Biomédica com 5 anos de experiência em análises clínicas, em laboratório hospitalar que processa cerca de 1.800 exames por dia. Hematologia e bioquímica, analisadores automatizados, revisão de lâminas, liberação de resultados e controle de qualidade interno do turno. CRBM ativo.",
+      "experiences": [
+        {
+          "jobTitle": "Biomédica analista clínica",
+          "company": "Hospital São Lucas do Oeste (hospital fictício)",
+          "location": "Presidente Prudente, SP",
+          "start": "08/2022",
+          "end": "",
+          "current": true,
+          "description": "Cerca de 450 hemogramas processados e liberados por plantão, em escala 12x36 noturna\nControle de qualidade interno de hematologia e bioquímica, sem não conformidade maior em duas auditorias\nExames de urgência do pronto-socorro entregues em 45 minutos, contra 70 antes da nova triagem\nTreinamento de 6 técnicos no novo analisador de bioquímica"
+        },
+        {
+          "jobTitle": "Biomédica",
+          "company": "Laboratório Vida Exata (laboratório fictício)",
+          "location": "Assis, SP",
+          "start": "02/2021",
+          "end": "07/2022",
+          "current": false,
+          "description": "Bancada de urinálise, parasitologia e bioquímica, com cerca de 300 amostras por dia\nColeta de sangue em 2 unidades de atendimento\nQueda do índice de recoleta de 3,2% para 1,4% após treinamento da equipe"
+        }
+      ],
+      "education": [
+        {
+          "course": "Pós-graduação em Hematologia Clínica e Laboratorial",
+          "institution": "Instituto de Ciências da Saúde do Oeste (fictício)",
+          "start": "2023",
+          "end": "2024",
+          "status": "Concluído",
+          "detail": ""
+        },
+        {
+          "course": "Bacharelado em Biomedicina",
+          "institution": "Universidade Alta Sorocabana (fictícia)",
+          "start": "2017",
+          "end": "2020",
+          "status": "Concluído",
+          "detail": "Habilitação em análises clínicas"
+        }
+      ],
+      "courses": [
+        {
+          "name": "Gestão da Qualidade em Laboratório Clínico",
+          "institution": "Curso de extensão",
+          "year": "2025",
+          "hours": "40h"
+        },
+        {
+          "name": "Interpretação do Hemograma",
+          "institution": "Curso de atualização",
+          "year": "2023",
+          "hours": "30h"
+        }
+      ],
+      "languages": [
+        {
+          "language": "Inglês",
+          "level": "Intermediário"
+        }
+      ],
+      "skills": [
+        "Hematologia",
+        "Bioquímica clínica",
+        "Revisão de lâminas",
+        "Analisadores automatizados",
+        "Controle de qualidade",
+        "Liberação de resultados",
+        "Urinálise e parasitologia",
+        "Coleta de sangue",
+        "Sistema do laboratório"
+      ],
+      "additional": "CRBM-1 00000 (número fictício), registro ativo, habilitação em análises clínicas\nDisponibilidade para plantão noturno 12x36 e fins de semana"
+    }
+  }
+}

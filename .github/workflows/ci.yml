@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    # Na main quem confere é o deploy.yml, que roda as mesmas verificações antes de publicar.
+    # On main the checks are done by deploy.yml, which runs the same ones before publishing.
     branches-ignore: [main]
 
 permissions:
@@ -14,11 +14,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verificar:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      # Actions oficiais fixadas pelo commit (a versão está no comentário). O Dependabot atualiza.
+      # Official actions pinned by commit (the version is in the comment). Dependabot updates them.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -26,19 +26,19 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - name: Instalar dependências
+      - name: Install dependencies
         run: npm ci --ignore-scripts
-      - name: Auditoria de dependências
+      - name: Audit dependencies
         run: npm audit --audit-level=high
       - name: Lint
         run: npm run lint
-      - name: Formatação
+      - name: Formatting
         run: npm run format:check
-      - name: Validar conteúdo
-        run: npm run validar
-      - name: Testes e cobertura mínima
+      - name: Validate content
+        run: npm run validate
+      - name: Tests and minimum coverage
         run: npm run coverage
       - name: Build
         run: npm run build
-      - name: Conferir links e segurança das páginas
+      - name: Check links and page security
         run: npm run check

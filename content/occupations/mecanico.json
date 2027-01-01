@@ -1,0 +1,186 @@
+{
+  "slug": "mecanico",
+  "occupation": "Mecânico",
+  "synonyms": [
+    "mecânico de automóveis",
+    "mecânico de manutenção industrial",
+    "mecânico diesel",
+    "mecânico de motos",
+    "auxiliar de mecânico"
+  ],
+  "area": "construcao-e-manutencao",
+  "description": "Currículo de mecânico com exemplo pronto, objetivos para oficina, frota e indústria, habilidades por sistema e os erros que o chefe de oficina não perdoa.",
+  "intro": "Chefe de oficina e supervisor de manutenção querem saber em que tipo de máquina você põe a mão. Mecânico de automóveis, de caminhões e ônibus, de motos e de manutenção industrial são carreiras distintas, e dentro de cada uma há especialidades: motor, câmbio, suspensão e freios, injeção eletrônica, hidráulica, pneumática. O currículo que funciona diz a linha, os sistemas que você diagnostica sozinho, os equipamentos que usa (scanner, por exemplo) e o volume de serviço. Curso de fabricante e tempo de oficina autorizada contam bastante, e CNH é pedida em muita vaga para teste de rodagem.",
+  "recruiter": [
+    "Linha de atuação: leve, pesada (diesel), motos, máquinas agrícolas, empilhadeiras ou manutenção industrial.",
+    "Sistemas que domina: motor, transmissão, suspensão, freios, direção, injeção eletrônica, ar-condicionado, hidráulica e pneumática.",
+    "Capacidade de diagnóstico: uso de scanner, osciloscópio, manômetros e leitura de esquemas, não só troca de peças.",
+    "Tipo de oficina: concessionária, multimarcas, frota própria de transportadora ou de ônibus, indústria.",
+    "Produtividade e qualidade: ordens de serviço por dia, horas vendidas, índice de retorno de serviço.",
+    "Formação e cursos: mecânica automotiva, mecânico de manutenção, treinamentos de montadora ou de fabricante de equipamentos.",
+    "CNH e categoria, ferramentas próprias e disponibilidade para socorro externo ou turno."
+  ],
+  "objectives": [
+    "Mecânico de automóveis em oficina multimarcas ou concessionária, com 10 anos de experiência em motor, suspensão, freios e diagnóstico de injeção eletrônica com scanner.",
+    "Mecânico diesel em transportadora ou garagem de ônibus, com experiência em manutenção preventiva de frota, motor, câmbio, diferencial e sistema de freios a ar.",
+    "Mecânico de manutenção industrial, com curso técnico em mecânica e prática em redutores, bombas, rolamentos, hidráulica e pneumática, disponível para turno.",
+    "Auxiliar de mecânico em busca da primeira vaga registrada. Fiz curso de mecânica automotiva de 400 horas e ajudo há dois anos na oficina do meu pai com revisões, freios e suspensão.",
+    "Mecânico de motocicletas em concessionária ou oficina especializada, com experiência em revisões, motor, injeção eletrônica e parte elétrica."
+  ],
+  "summaries": [
+    "Mecânico de automóveis com 10 anos de oficina, 6 deles em concessionária. Faz diagnóstico e reparo de motor, suspensão, freios, embreagem e injeção eletrônica, com uso de scanner e leitura de esquemas elétricos. Fecha em média 7 ordens de serviço por dia, com retorno abaixo de 2%. Tem curso de mecânica automotiva, treinamentos de montadora em motores turbo e em câmbio automatizado, CNH B e ferramentas próprias.",
+    "Formado em mecânica automotiva em 2026, com 400 horas de curso e prática em oficina-escola. Há dois anos ajudo na oficina da família aos sábados e nas férias, onde faço troca de óleo e filtros, pastilhas e discos, amortecedores, correias e alinhamento, sempre com conferência do mecânico responsável. Sei usar scanner para ler e apagar falhas e procuro vaga de auxiliar ou mecânico júnior, em oficina ou concessionária."
+  ],
+  "technicalSkills": [
+    "Diagnóstico com scanner automotivo",
+    "Manutenção de motores a gasolina, flex e diesel",
+    "Suspensão, direção e freios",
+    "Embreagem e transmissão",
+    "Injeção eletrônica",
+    "Sistema de arrefecimento",
+    "Troca de correias e sincronismo de motor",
+    "Leitura de esquemas elétricos e manuais técnicos",
+    "Manutenção preventiva de frota",
+    "Hidráulica e pneumática",
+    "Alinhamento e montagem de rolamentos e redutores",
+    "Uso de torquímetro e instrumentos de medição",
+    "Ar-condicionado automotivo",
+    "Preenchimento de ordem de serviço e orçamento"
+  ],
+  "softSkills": [
+    "Método para investigar a causa do defeito",
+    "Honestidade no orçamento",
+    "Limpeza e organização do box",
+    "Cuidado com o veículo do cliente",
+    "Clareza para explicar o serviço",
+    "Curiosidade por tecnologia nova",
+    "Responsabilidade com itens de segurança"
+  ],
+  "verbs": [
+    "Diagnostiquei",
+    "Reparei",
+    "Substituí",
+    "Desmontei",
+    "Montei",
+    "Regulei",
+    "Testei",
+    "Revisei",
+    "Retifiquei",
+    "Reduzi",
+    "Atendi",
+    "Treinei"
+  ],
+  "achievements": [
+    "Fechei em média 7 ordens de serviço por dia em concessionária, com índice de retorno abaixo de 2%.",
+    "Resolvi falhas intermitentes de injeção que tinham voltado à oficina mais de uma vez, usando scanner e teste de chicote.",
+    "Cumpri 98% do plano de manutenção preventiva de uma frota de 45 caminhões, o que reduziu os socorros na estrada em cerca de 30%.",
+    "Reduzi o tempo de revisão programada de 2h30 para 1h50 ao organizar o box e deixar o kit de peças separado na véspera.",
+    "Recuperei um redutor crítico da linha em 6 horas, evitando dois dias de parada à espera de peça nova.",
+    "Treinei 3 auxiliares que passaram a executar revisões sozinhos.",
+    "Concluí 5 treinamentos de montadora em três anos, entre eles motores turbo e câmbio automatizado."
+  ],
+  "mistakes": [
+    "Escrever \"mecânico geral\" e não dizer a linha (leve, diesel, motos, industrial) nem os sistemas que domina.",
+    "Não mencionar diagnóstico eletrônico. Oficina hoje precisa de quem usa scanner e lê esquema, não só de quem troca peça.",
+    "Deixar de fora cursos de montadora e treinamentos de fabricante, que são o que diferencia um mecânico de outro.",
+    "Esconder o tempo como auxiliar ou lavador que virou mecânico. A progressão dentro da oficina é argumento forte.",
+    "Omitir a CNH. Sem ela, você não pode fazer o teste de rodagem nem buscar o veículo do cliente.",
+    "Prometer que conserta qualquer coisa. Chefe de oficina prefere quem diz com clareza o que faz bem e o que ainda está aprendendo."
+  ],
+  "questions": [
+    {
+      "question": "Aprendi mecânica na prática. Preciso de curso para o currículo ficar bom?",
+      "answer": "Não precisa para ser contratado em muita oficina, mas ajuda. Sem curso, capriche na descrição da experiência: tipos de veículo, sistemas, equipamentos e volume de serviço. Concessionárias e indústrias costumam pedir curso de mecânica ou técnico, então, se o seu alvo é esse, vale fazer uma qualificação e registrar os treinamentos curtos de fabricantes de peças, que muitas vezes são gratuitos."
+    },
+    {
+      "question": "Devo listar as marcas e os modelos com que já trabalhei?",
+      "answer": "Sim, de forma resumida. Para quem contrata, saber que você conhece determinada linha de motores ou certo tipo de câmbio poupa treinamento. Cite as marcas ou famílias de veículos em uma linha de habilidades ou na experiência, sem transformar o currículo em catálogo."
+    },
+    {
+      "question": "Quero sair da oficina de carros para a manutenção industrial. O que destacar?",
+      "answer": "O que as duas áreas têm em comum: diagnóstico, leitura de manuais, hidráulica, rolamentos, torque, manutenção preventiva e registro em ordem de serviço. Inclua um curso de mecânico de manutenção industrial ou o técnico em mecânica, mesmo em andamento, e informe disponibilidade para turno. No objetivo, deixe claro que aceita começar como mecânico I."
+    }
+  ],
+  "related": ["eletricista", "motorista", "auxiliar-de-producao", "pedreiro"],
+  "example": {
+    "template": "moderno",
+    "color": "#2b3440",
+    "resume": {
+      "personal": {
+        "name": "Ulisses Padilha Medeiros",
+        "jobTitle": "Mecânico de automóveis",
+        "phone": "(51) 90000-0000",
+        "email": "ulisses.medeiros@exemplo.com",
+        "city": "Canoas, RS (Mathias Velho)",
+        "linkedin": "",
+        "site": "",
+        "age": ""
+      },
+      "objective": "Mecânico de automóveis em concessionária ou oficina multimarcas, com foco em diagnóstico de motor e injeção eletrônica.",
+      "summary": "Mecânico de automóveis com 10 anos de oficina, 6 em concessionária. Diagnóstico e reparo de motor, suspensão, freios, embreagem e injeção eletrônica, com scanner e leitura de esquemas. Média de 7 ordens de serviço por dia, com retorno abaixo de 2%.",
+      "experiences": [
+        {
+          "jobTitle": "Mecânico de automóveis",
+          "company": "Pampa Motors Concessionária (empresa fictícia)",
+          "location": "Canoas, RS",
+          "start": "01/2021",
+          "end": "",
+          "current": true,
+          "description": "Diagnóstico e reparo de motor, câmbio automatizado e injeção, média de 7 ordens por dia\nÍndice de retorno de serviço abaixo de 2%\nRevisão programada reduzida de 2h30 para 1h50 com organização do box\nTreinamento de 3 auxiliares que passaram a executar revisões sozinhos"
+        },
+        {
+          "jobTitle": "Mecânico",
+          "company": "Oficina Mecânica Três Figueiras (empresa fictícia)",
+          "location": "Porto Alegre, RS",
+          "start": "02/2017",
+          "end": "12/2020",
+          "current": false,
+          "description": "Suspensão, freios, embreagem e arrefecimento em oficina multimarcas\nDiagnóstico de falhas de injeção com scanner e teste de chicote\nOrçamento e explicação do serviço ao cliente"
+        }
+      ],
+      "education": [
+        {
+          "course": "Ensino Médio completo",
+          "institution": "Escola Estadual Guajuviras (fictícia)",
+          "start": "",
+          "end": "2014",
+          "status": "Concluído",
+          "detail": ""
+        }
+      ],
+      "courses": [
+        {
+          "name": "Mecânica Automotiva",
+          "institution": "Curso de qualificação profissional",
+          "year": "2016",
+          "hours": "400h"
+        },
+        {
+          "name": "Motores Turbo de Injeção Direta",
+          "institution": "Treinamento de montadora",
+          "year": "2024",
+          "hours": "24h"
+        },
+        {
+          "name": "Câmbio Automatizado: Diagnóstico e Reparo",
+          "institution": "Treinamento de montadora",
+          "year": "2023",
+          "hours": "16h"
+        }
+      ],
+      "languages": [],
+      "skills": [
+        "Diagnóstico com scanner",
+        "Motor flex e turbo",
+        "Injeção eletrônica",
+        "Suspensão e freios",
+        "Embreagem e câmbio",
+        "Leitura de esquemas elétricos",
+        "Arrefecimento",
+        "Ar-condicionado automotivo",
+        "Revisões programadas"
+      ],
+      "additional": "CNH categoria B\nFerramentas próprias"
+    }
+  }
+}

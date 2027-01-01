@@ -1,0 +1,184 @@
+{
+  "slug": "estagiario-de-direito",
+  "occupation": "Estagiário de Direito",
+  "synonyms": ["estagiária de direito", "estágio em direito", "estagiário jurídico", "estágio jurídico"],
+  "area": "inicio-de-carreira",
+  "description": "Currículo de estagiário de Direito com exemplo preenchido, objetivos por área, o que mostrar sem experiência e quando informar a inscrição na OAB.",
+  "intro": "Escritórios e departamentos jurídicos contratam estagiário olhando semestre, turno e escrita. O semestre diz o que você já estudou (quem ainda não cursou processo civil não vai redigir contestação) e se já pode ter a inscrição de estagiário na OAB, que algumas vagas pedem. O turno define se você consegue ir ao fórum ou acompanhar audiência. E a escrita é avaliada no próprio currículo: frase longa, erro de concordância e juridiquês forçado pesam contra. Se você já passou por núcleo de prática jurídica, monitoria, grupo de pesquisa ou outro estágio, descreva o que fazia com verbos concretos, como redigi, protocolei, pesquisei e acompanhei.",
+  "recruiter": [
+    "Semestre atual, turno das aulas e previsão de formatura.",
+    "Área de interesse (cível, trabalhista, penal, tributário, consultivo) e disciplinas de processo já cursadas.",
+    "Inscrição de estagiário na OAB, quando você já tem. Informe a seccional e o número.",
+    "Redação: clareza, correção e capacidade de resumir, percebidas no próprio currículo e depois em teste.",
+    "Experiência prática anterior: núcleo de prática jurídica, estágio em fórum, defensoria, ministério público ou escritório.",
+    "Familiaridade com processo eletrônico, pesquisa de jurisprudência e controle de prazos.",
+    "Disponibilidade para diligências externas, como idas a fóruns e cartórios."
+  ],
+  "objectives": [
+    "Estágio em Direito na área cível. Curso o 6º semestre pela manhã, já concluí Processo Civil I e II e tenho as tardes livres.",
+    "Estagiária de Direito em escritório trabalhista, com inscrição de estagiária na OAB e um ano de experiência em redação de peças e acompanhamento de audiências.",
+    "Primeiro estágio em Direito para estudante do 3º semestre, em rotinas de apoio como pesquisa de jurisprudência, organização de documentos e acompanhamento processual.",
+    "Estágio em departamento jurídico de empresa, com interesse em contratos e direito do consumidor. Estou no 7º semestre, período noturno, com disponibilidade de 6 horas diárias.",
+    "Estágio em órgão público (defensoria, ministério público ou tribunal) para estudante do 5º semestre com experiência de atendimento no núcleo de prática jurídica."
+  ],
+  "summaries": [
+    "Estudante do 7º semestre de Direito, período matutino, com inscrição de estagiária na OAB. Há um ano estagio em escritório cível, onde redijo petições simples e minutas de contestação sob supervisão, faço pesquisa de jurisprudência e acompanho cerca de 120 processos em sistemas eletrônicos. Já assisti a 15 audiências de conciliação. Tenho interesse em seguir no contencioso cível e de consumo.",
+    "Estou no 4º semestre de Direito e procuro meu primeiro estágio. No núcleo de prática jurídica da faculdade participei de 20 atendimentos à comunidade em causas de família, com triagem de documentos e redação do relato dos fatos. Fui monitor de Direito Constitucional e escrevo com facilidade. Estudo à noite e posso estagiar pela manhã ou à tarde."
+  ],
+  "technicalSkills": [
+    "Redação de petições simples e minutas",
+    "Pesquisa de jurisprudência e doutrina",
+    "Acompanhamento processual em sistemas eletrônicos",
+    "Controle de prazos em planilha ou sistema",
+    "Protocolo e peticionamento eletrônico",
+    "Elaboração de relatórios de andamento",
+    "Atendimento inicial a clientes e assistidos",
+    "Organização de documentos e provas",
+    "Diligências em fóruns e cartórios",
+    "Resumo de decisões e de autos",
+    "Editor de texto com formatação de peças",
+    "Noções de contagem de prazos processuais"
+  ],
+  "softSkills": [
+    "Escrita correta e direta",
+    "Atenção a prazos",
+    "Discrição com informações de clientes",
+    "Humildade para receber correção",
+    "Curiosidade para ler o processo inteiro",
+    "Organização",
+    "Postura em audiências e atendimentos"
+  ],
+  "verbs": [
+    "Redigi",
+    "Pesquisei",
+    "Protocolei",
+    "Acompanhei",
+    "Organizei",
+    "Resumi",
+    "Atendi",
+    "Elaborei",
+    "Conferi",
+    "Diligenciei",
+    "Indexei",
+    "Auxiliei"
+  ],
+  "achievements": [
+    "Redigi sob supervisão cerca de 8 petições por semana, entre manifestações simples, réplicas e minutas de contestação.",
+    "Acompanhei o andamento de 120 processos em sistemas eletrônicos, com relatório semanal para a advogada responsável.",
+    "Participei de 20 atendimentos no núcleo de prática jurídica, em causas de família e de consumo.",
+    "Pesquisei jurisprudência para 3 recursos de apelação, com quadro comparativo de decisões entregue em 48 horas.",
+    "Organizei a pasta digital de um processo com mais de 2 mil páginas, indexando documentos por fato e por data.",
+    "Assisti a 15 audiências de conciliação e preparei o resumo de cada uma para o cliente."
+  ],
+  "mistakes": [
+    "Não informar o semestre e o turno. São os dois dados que definem se a vaga serve para você.",
+    "Escrever com juridiquês e latim para parecer experiente. O efeito é o oposto.",
+    "Dizer que \"atuou em processos\" ou \"realizou audiências\". Estagiário redige, pesquisa e acompanha sob supervisão, e o currículo deve usar esses verbos.",
+    "Listar todas as disciplinas e todos os congressos. Destaque as de processo e as da área da vaga.",
+    "Informar número de OAB de estagiário que ainda não tem, ou omitir o que já tem quando a vaga pede.",
+    "Enviar o mesmo texto para escritório criminal, trabalhista e empresarial, sem ajustar a área de interesse."
+  ],
+  "questions": [
+    {
+      "question": "Preciso da carteira de estagiário da OAB para estagiar?",
+      "answer": "Não para todo estágio. A inscrição de estagiário na OAB é voltada ao estágio profissional de advocacia, feito nos últimos anos do curso, e permite praticar atos de advocacia em conjunto com um advogado e sob responsabilidade dele. Muitas vagas para semestres iniciais não pedem. Se o anúncio exigir, veja na seccional do seu estado a partir de quando você pode se inscrever."
+    },
+    {
+      "question": "A partir de que semestre consigo estágio em Direito?",
+      "answer": "Há vagas desde os primeiros semestres, em geral para apoio: pesquisa, organização de documentos, acompanhamento de andamentos. Tarefas de redação costumam ficar para quem já cursou as disciplinas de processo. No currículo, diga o semestre e quais disciplinas de processo você já concluiu."
+    },
+    {
+      "question": "O que colocar no currículo se nunca estagiei?",
+      "answer": "Núcleo de prática jurídica, monitoria, grupo de pesquisa, artigo ou trabalho apresentado, júri simulado, voluntariado em mutirão de atendimento. Descreva o que você fez em cada um. Um currículo bem escrito, sem erro, já é argumento para uma vaga que exige escrever."
+    },
+    {
+      "question": "Qual a carga horária do estágio em Direito?",
+      "answer": "A Lei do Estágio limita a jornada de estudantes do ensino superior a 6 horas diárias e 30 horas semanais. Informe no currículo o turno das aulas e o período que você tem livre, para a vaga ser avaliada já com o seu horário."
+    }
+  ],
+  "related": ["advogado", "estagiario-de-administracao", "jovem-aprendiz", "auxiliar-administrativo"],
+  "sources": [
+    {
+      "title": "Lei nº 8.906/1994 (Estatuto da Advocacia e da OAB), art. 3º, § 2º, e art. 9º",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8906.htm",
+      "accessedOn": "2026-12-30"
+    },
+    {
+      "title": "Lei nº 11.788/2008 (Lei do Estágio), art. 10",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm",
+      "accessedOn": "2026-12-30"
+    }
+  ],
+  "example": {
+    "template": "primeiro-emprego",
+    "color": "#4b3f8f",
+    "resume": {
+      "personal": {
+        "name": "Isadora Paixão Teles",
+        "jobTitle": "Estudante de Direito",
+        "phone": "(91) 90000-0000",
+        "email": "isadora.teles@exemplo.com",
+        "city": "Belém, PA (Marco)",
+        "linkedin": "",
+        "site": "",
+        "age": ""
+      },
+      "objective": "Estágio em Direito na área cível ou de família. Estudo à noite e tenho disponibilidade de 6 horas diárias, pela manhã ou à tarde.",
+      "summary": "Estudante de Direito com o 4º semestre concluído. No núcleo de prática jurídica da faculdade participei de 20 atendimentos à comunidade em causas de família e de consumo. Fui monitora de Direito Constitucional e tenho facilidade com escrita e pesquisa.",
+      "experiences": [
+        {
+          "jobTitle": "Estagiária voluntária",
+          "company": "Núcleo de Prática Jurídica da Faculdade Guajará (fictícia)",
+          "location": "Belém, PA",
+          "start": "03/2026",
+          "end": "",
+          "current": true,
+          "description": "Participação em 20 atendimentos à comunidade em causas de família e de consumo\nTriagem de documentos e redação do relato dos fatos para os advogados orientadores\nPesquisa de jurisprudência para 6 petições iniciais\nAcompanhamento de 4 audiências de conciliação"
+        }
+      ],
+      "education": [
+        {
+          "course": "Bacharelado em Direito",
+          "institution": "Faculdade Guajará (fictícia)",
+          "start": "2025",
+          "end": "2029",
+          "status": "Cursando",
+          "detail": "4º semestre concluído, período noturno"
+        },
+        {
+          "course": "Ensino Médio completo",
+          "institution": "Colégio Estadual Professora Dalva Moura (fictícia)",
+          "start": "",
+          "end": "2024",
+          "status": "Concluído",
+          "detail": ""
+        }
+      ],
+      "courses": [
+        {
+          "name": "Português Jurídico e Redação de Peças",
+          "institution": "Curso livre on-line",
+          "year": "2026",
+          "hours": "20h"
+        },
+        {
+          "name": "Pesquisa de Jurisprudência nos Tribunais",
+          "institution": "Curso livre on-line",
+          "year": "2025",
+          "hours": "8h"
+        }
+      ],
+      "languages": [],
+      "skills": [
+        "Redação de relatos e minutas",
+        "Pesquisa de jurisprudência",
+        "Atendimento a assistidos",
+        "Triagem de documentos",
+        "Acompanhamento processual",
+        "Editor de texto",
+        "Controle de prazos em planilha"
+      ],
+      "additional": "Monitora de Direito Constitucional I no 2º semestre de 2025\nDisponibilidade de 6 horas diárias, pela manhã ou à tarde"
+    }
+  }
+}

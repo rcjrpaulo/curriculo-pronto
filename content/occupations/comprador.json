@@ -1,0 +1,186 @@
+{
+  "slug": "comprador",
+  "occupation": "Comprador",
+  "synonyms": [
+    "compradora",
+    "analista de compras",
+    "assistente de compras",
+    "comprador técnico",
+    "analista de suprimentos"
+  ],
+  "area": "administrativo",
+  "description": "Currículo de comprador com exemplo pronto, objetivos por categoria de compra, indicadores como economia e prazo de entrega e os erros que custam a vaga.",
+  "intro": "Comprador é avaliado por três resultados: quanto economizou, se o material chegou no prazo e se a compra seguiu a regra da empresa. O gerente de suprimentos que lê o seu currículo procura primeiro o que você comprava, porque matéria-prima, embalagem, peças de manutenção, serviços e mercadoria para revenda pedem conhecimentos distintos. Depois vêm o volume (valor comprado por ano, pedidos por mês, número de fornecedores) e o sistema em que você trabalhava. Negociação todo comprador diz que sabe fazer; o que diferencia é mostrar o ganho obtido e como ele foi medido.",
+  "recruiter": [
+    "Categorias que você comprava: matéria-prima, embalagens, itens de manutenção, serviços, indiretos, revenda, importados.",
+    "Volume sob sua responsabilidade: valor anual comprado, pedidos por mês e número de fornecedores ativos.",
+    "Resultados de negociação: economia obtida sobre a última compra ou sobre o orçamento, prazo de pagamento, redução de fretes.",
+    "Garantia de abastecimento: atendimento no prazo, acompanhamento de entregas, falta de material evitada.",
+    "Sistema de gestão (ERP) e módulo de compras, cotação eletrônica e Excel para mapas comparativos.",
+    "Desenvolvimento e homologação de fornecedores, avaliação de desempenho e respeito às regras de alçada e de conduta."
+  ],
+  "objectives": [
+    "Comprador de materiais produtivos em indústria, com 6 anos de experiência em matéria-prima e embalagens e carteira de R$ 30 milhões por ano.",
+    "Comprador de itens de manutenção e indiretos, com vivência em peças de reposição, contratos de serviços e atendimento a paradas programadas.",
+    "Comprador de varejo para a categoria de mercearia, com experiência em negociação com indústrias, verbas promocionais e análise de giro e margem.",
+    "Assistente de compras em busca da primeira vaga de comprador júnior, com 3 anos de cotações, emissão de pedidos e acompanhamento de entregas.",
+    "Compradora de obras em construtora, com prática em cotação de materiais básicos e de acabamento e programação de entregas por etapa."
+  ],
+  "summaries": [
+    "Comprador com 8 anos de experiência em indústria têxtil e metalúrgica, responsável hoje por fios, químicos e embalagens, uma carteira de cerca de R$ 30 milhões por ano com 85 fornecedores. Em 2025 obtive economia de 4,2% sobre o orçamento, elevei o atendimento no prazo de 88% para 96% e homologuei 9 fornecedores alternativos para itens que dependiam de uma única fonte. Trabalho com módulo de compras de ERP, cotação eletrônica e mapas comparativos em Excel.",
+    "Assistente de compras há 3 anos em rede de restaurantes, pronta para assumir como compradora júnior. Faço cerca de 60 cotações por semana de hortifrúti, carnes e descartáveis, emito os pedidos, acompanho as entregas das 12 unidades e trato as divergências de nota com os fornecedores. Renegociei o contrato de descartáveis em 2026, com redução de 7% no preço."
+  ],
+  "technicalSkills": [
+    "Cotação e mapa comparativo de preços",
+    "Negociação de preço, prazo e frete",
+    "Emissão e acompanhamento de pedidos",
+    "Módulo de compras de ERP",
+    "Desenvolvimento e homologação de fornecedores",
+    "Análise de curva ABC e de consumo",
+    "Contratos de fornecimento e de serviços",
+    "Avaliação de desempenho de fornecedores",
+    "Noções de impostos na formação do preço",
+    "Compras de itens de manutenção",
+    "Planejamento com a produção e o almoxarifado",
+    "Excel (PROCX, tabela dinâmica)",
+    "Noções de importação"
+  ],
+  "softSkills": [
+    "Firmeza para negociar",
+    "Integridade diante de fornecedores",
+    "Organização do acompanhamento de entregas",
+    "Calma em urgência de material",
+    "Bom relacionamento com as áreas requisitantes",
+    "Atenção a especificações técnicas",
+    "Visão de custo total"
+  ],
+  "verbs": [
+    "Negociei",
+    "Cotei",
+    "Comprei",
+    "Homologuei",
+    "Desenvolvi",
+    "Reduzi",
+    "Renegociei",
+    "Acompanhei",
+    "Consolidei",
+    "Padronizei",
+    "Garanti",
+    "Avaliei"
+  ],
+  "achievements": [
+    "Obtive economia de 4,2% sobre o orçamento de 2025 em uma carteira de cerca de R$ 30 milhões por ano.",
+    "Elevei o índice de entregas no prazo de 88% para 96% com acompanhamento semanal dos pedidos críticos.",
+    "Homologuei 9 fornecedores alternativos para itens de fonte única, eliminando o risco de parada de 3 linhas.",
+    "Alonguei o prazo médio de pagamento de 28 para 42 dias em 15 contratos, sem aumento de preço.",
+    "Consolidei as compras de embalagens de 3 unidades em um contrato anual, com redução de 9% no custo.",
+    "Reduzi as compras de emergência de 18% para 6% dos pedidos ao combinar um calendário de requisições com a manutenção."
+  ],
+  "mistakes": [
+    "Escrever \"experiência em negociação\" sem nenhum resultado. Informe a economia, o prazo conquistado ou o índice de entrega.",
+    "Não dizer o que comprava. Para o gestor, comprador de matéria-prima e comprador de serviços não são intercambiáveis.",
+    "Apresentar economia sem dizer a base de comparação. Explique se foi sobre a última compra, sobre o orçamento ou sobre a cotação inicial.",
+    "Revelar preços, condições ou nomes de fornecedores do empregador anterior. Mostre os ganhos em percentual.",
+    "Esquecer o sistema. O módulo de compras do ERP costuma estar entre as primeiras palavras buscadas na triagem."
+  ],
+  "questions": [
+    {
+      "question": "Como calcular a economia que eu gerei para colocar no currículo?",
+      "answer": "Use a mesma conta que a empresa usava: diferença entre o preço pago e a referência (última compra, orçamento ou média das cotações), multiplicada pelo volume. Informe o percentual e a base, por exemplo \"economia de 4,2% sobre o orçamento\". Se a empresa não media, cite negociações específicas, como a redução obtida em um contrato, e esteja pronto para explicar na entrevista."
+    },
+    {
+      "question": "Sou assistente de compras. Como chego a comprador?",
+      "answer": "Mostre que você já faz parte do trabalho do comprador: cotações completas, negociações de itens de menor valor, acompanhamento de entregas, solução de divergências. Informe quantas cotações e pedidos passam por você e algum ganho que conseguiu. No objetivo, peça comprador júnior e diga a categoria que conhece melhor."
+    },
+    {
+      "question": "Comprador precisa de curso superior?",
+      "answer": "A maior parte das vagas pede superior completo ou em andamento em Administração, Logística, Engenharia ou áreas próximas. Para comprador técnico, a formação técnica na área do material comprado (mecânica, química, elétrica) pesa bastante. Inglês aparece quando há importação. Cursos de negociação e de gestão de suprimentos complementam, mas o histórico de resultados é o que decide."
+    }
+  ],
+  "related": [
+    "assistente-administrativo",
+    "auxiliar-administrativo",
+    "analista-financeiro",
+    "estoquista",
+    "representante-comercial"
+  ],
+  "example": {
+    "template": "compacto",
+    "color": "#2b3440",
+    "resume": {
+      "personal": {
+        "name": "Henrique Dornelles Fagundes",
+        "jobTitle": "Comprador | Materiais produtivos",
+        "phone": "(47) 90000-0000",
+        "email": "henrique.fagundes@exemplo.com",
+        "city": "Blumenau, SC (Itoupava Norte)",
+        "linkedin": "linkedin.com/in/henrique-fagundes-exemplo",
+        "site": "",
+        "age": ""
+      },
+      "objective": "Comprador de materiais produtivos ou de embalagens em indústria da região de Blumenau.",
+      "summary": "Comprador com 8 anos de experiência em indústria têxtil e metalúrgica. Carteira de cerca de R$ 30 milhões por ano em fios, químicos e embalagens, com 85 fornecedores. Em 2025, economia de 4,2% sobre o orçamento e entregas no prazo de 88% para 96%.",
+      "experiences": [
+        {
+          "jobTitle": "Comprador",
+          "company": "Têxtil Vale do Itajaí (empresa fictícia)",
+          "location": "Blumenau, SC",
+          "start": "07/2022",
+          "end": "",
+          "current": true,
+          "description": "Compra de fios, químicos e embalagens, cerca de R$ 30 milhões por ano com 85 fornecedores\nEconomia de 4,2% sobre o orçamento de 2025\nEntregas no prazo de 88% para 96% com acompanhamento dos pedidos críticos\nHomologação de 9 fornecedores alternativos para itens de fonte única"
+        },
+        {
+          "jobTitle": "Assistente de compras",
+          "company": "Metalúrgica Garcia e Filhos (empresa fictícia)",
+          "location": "Gaspar, SC",
+          "start": "02/2018",
+          "end": "06/2022",
+          "current": false,
+          "description": "Cerca de 50 cotações por semana de itens de manutenção e consumo\nEmissão de pedidos no ERP e acompanhamento de entregas\nCompras de emergência reduzidas de 18% para 6% dos pedidos"
+        }
+      ],
+      "education": [
+        {
+          "course": "Bacharelado em Administração",
+          "institution": "Universidade do Médio Vale (fictícia)",
+          "start": "2015",
+          "end": "2018",
+          "status": "Concluído",
+          "detail": ""
+        }
+      ],
+      "courses": [
+        {
+          "name": "Negociação em Compras",
+          "institution": "Curso livre presencial",
+          "year": "2023",
+          "hours": "16h"
+        },
+        {
+          "name": "Gestão de Suprimentos",
+          "institution": "Curso livre on-line",
+          "year": "2021",
+          "hours": "40h"
+        }
+      ],
+      "languages": [
+        {
+          "language": "Inglês",
+          "level": "Intermediário"
+        }
+      ],
+      "skills": [
+        "Negociação com fornecedores",
+        "Mapa comparativo de preços",
+        "Módulo de compras de ERP",
+        "Homologação de fornecedores",
+        "Curva ABC",
+        "Contratos de fornecimento",
+        "Acompanhamento de entregas",
+        "Excel com tabela dinâmica"
+      ],
+      "additional": "Disponibilidade para visitas a fornecedores em Santa Catarina e no Paraná"
+    }
+  }
+}

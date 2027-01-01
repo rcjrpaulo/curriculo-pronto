@@ -1,92 +1,93 @@
-// Script comum a todas as páginas: miniaturas de currículo, botões "Copiar" e menu do celular.
-// A privacidade (apagar dados, consentimento) fica em privacidade.js.
+// Script shared by every page: résumé miniatures, "Copiar" (copy) buttons and the mobile menu.
+// Privacy (deleting data, consent) is in privacy.js.
 //
-// Script clássico, em ES5 de propósito: as páginas de conteúdo funcionam também em navegador antigo, sem
-// suporte a módulos. Não usa innerHTML: tudo o que aparece na tela é criado com createElement/textContent.
+// Classic script, ES5 on purpose: the content pages also work in old browsers, without module support. Does not
+// use innerHTML: everything on the screen is created with createElement/textContent.
 (function () {
   'use strict';
 
-  // ---------- Currículos de exemplo nas páginas ----------
-  // A cor de cada exemplo vem em data-cor (o HTML não tem estilo em linha, por causa da CSP).
-  var COR = /^#[0-9a-fA-F]{6}$/;
-  var curriculos = document.querySelectorAll('.cv[data-cor]');
-  for (var c = 0; c < curriculos.length; c++) {
-    var cor = curriculos[c].getAttribute('data-cor');
-    if (COR.test(cor)) curriculos[c].style.setProperty('--cor', cor);
+  // ---------- Example résumés on the pages ----------
+  // The color of each example comes in data-color (the HTML has no inline styles, because of the CSP).
+  var COLOR = /^#[0-9a-fA-F]{6}$/;
+  var resumes = document.querySelectorAll('.cv[data-color]');
+  for (var c = 0; c < resumes.length; c++) {
+    var color = resumes[c].getAttribute('data-color');
+    if (COLOR.test(color)) resumes[c].style.setProperty('--color', color);
   }
 
-  // O CSS já escala a folha pela largura do contêiner. Aqui só garantimos navegadores antigos e
-  // ajustamos a altura quando o exemplo deve aparecer inteiro (data-folha="inteira").
-  var LARGURA_A4 = (210 * 96) / 25.4;
-  function ajustarFolhas() {
-    var folhas = document.querySelectorAll('.folha[data-folha]');
-    for (var i = 0; i < folhas.length; i++) {
-      var folha = folhas[i];
-      var cv = folha.querySelector('.cv');
-      if (!cv || !folha.clientWidth) continue;
-      var escala = folha.clientWidth / LARGURA_A4;
-      folha.style.setProperty('--escala', String(escala));
-      if (folha.getAttribute('data-folha') === 'inteira') {
-        folha.style.aspectRatio = 'auto';
-        folha.style.height = Math.ceil(cv.scrollHeight * escala) + 'px';
+  // The CSS already scales the sheet to the container width. Here we only cover old browsers and adjust the
+  // height when the example must appear in full (data-sheet="full").
+  var A4_WIDTH = (210 * 96) / 25.4;
+  function fitSheets() {
+    var sheets = document.querySelectorAll('.sheet[data-sheet]');
+    for (var i = 0; i < sheets.length; i++) {
+      var sheet = sheets[i];
+      var cv = sheet.querySelector('.cv');
+      if (!cv || !sheet.clientWidth) continue;
+      var scale = sheet.clientWidth / A4_WIDTH;
+      sheet.style.setProperty('--scale', String(scale));
+      if (sheet.getAttribute('data-sheet') === 'full') {
+        sheet.style.aspectRatio = 'auto';
+        sheet.style.height = Math.ceil(cv.scrollHeight * scale) + 'px';
       }
     }
   }
-  if (document.querySelector('.folha[data-folha]')) {
-    ajustarFolhas();
-    window.addEventListener('resize', ajustarFolhas);
-    window.addEventListener('load', ajustarFolhas);
+  if (document.querySelector('.sheet[data-sheet]')) {
+    fitSheets();
+    window.addEventListener('resize', fitSheets);
+    window.addEventListener('load', fitSheets);
   }
 
-  // ---------- Copiar ----------
-  function copiar(texto, botao) {
-    function feito() {
-      var antes = botao.textContent;
-      botao.textContent = 'Copiado';
-      botao.disabled = true;
+  // ---------- Copy ----------
+  function copy(text, button) {
+    function done() {
+      var before = button.textContent;
+      button.textContent = 'Copiado';
+      button.disabled = true;
       setTimeout(function () {
-        botao.textContent = antes;
-        botao.disabled = false;
+        button.textContent = before;
+        button.disabled = false;
       }, 1600);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texto).then(feito, function () {
-        copiarAntigo(texto);
-        feito();
+      navigator.clipboard.writeText(text).then(done, function () {
+        legacyCopy(text);
+        done();
       });
     } else {
-      copiarAntigo(texto);
-      feito();
+      legacyCopy(text);
+      done();
     }
   }
-  function copiarAntigo(texto) {
+  function legacyCopy(text) {
     var area = document.createElement('textarea');
-    area.value = texto;
+    area.value = text;
     area.setAttribute('readonly', '');
-    area.className = 'so-leitor';
+    area.className = 'sr-only';
     document.body.appendChild(area);
     area.select();
     try {
       document.execCommand('copy');
     } catch (e) {
-      /* sem suporte: a pessoa seleciona o texto à mão */
+      /* no support: the person selects the text by hand */
     }
     area.remove();
   }
   document.addEventListener('click', function (ev) {
-    var botao = ev.target.closest && ev.target.closest('.btn-copiar');
-    if (!botao) return;
-    var alvo = null;
-    // O seletor vem do nosso próprio HTML; aceitamos só "#id" para não virar um seletor arbitrário.
-    var seletor = botao.getAttribute('data-copiar');
-    if (seletor && /^#[A-Za-z][\w-]*$/.test(seletor)) alvo = document.querySelector(seletor);
-    else if (botao.hasAttribute('data-copiar-anterior')) alvo = botao.previousElementSibling;
-    if (!alvo) return;
-    var texto = 'value' in alvo && alvo.tagName !== 'LI' ? alvo.value : alvo.innerText;
-    copiar(String(texto || '').trim(), botao);
+    var button = ev.target.closest && ev.target.closest('.btn-copy');
+    if (!button) return;
+    var target = null;
+    // The selector comes from our own HTML; we only accept "#id" so that it does not become an arbitrary
+    // selector.
+    var selector = button.getAttribute('data-copy');
+    if (selector && /^#[A-Za-z][\w-]*$/.test(selector)) target = document.querySelector(selector);
+    else if (button.hasAttribute('data-copy-previous')) target = button.previousElementSibling;
+    if (!target) return;
+    var text = 'value' in target && target.tagName !== 'LI' ? target.value : target.innerText;
+    copy(String(text || '').trim(), button);
   });
 
-  // Fecha o menu do celular ao tocar fora ou apertar Esc.
+  // Closes the mobile menu on a tap outside or on Esc.
   var menu = document.querySelector('.menu');
   if (menu) {
     document.addEventListener('click', function (ev) {

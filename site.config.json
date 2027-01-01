@@ -1,10 +1,10 @@
 {
-  "nome": "Currículo Pronto",
+  "name": "Currículo Pronto",
   "baseUrl": "https://rcjrpaulo.github.io/curriculo-pronto",
   "basePath": "/curriculo-pronto",
-  "emailContato": "",
+  "contactEmail": "",
   "adsenseClient": "",
   "ga4Id": "",
-  "afiliados": {},
-  "pixChave": ""
+  "affiliates": {},
+  "pixKey": ""
 }

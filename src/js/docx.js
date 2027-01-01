@@ -1,16 +1,17 @@
-// Gera um .docx (Word) simples a partir do currículo: uma coluna, texto puro, títulos e marcadores.
-// É de propósito o layout mais básico possível: abre no Word, no LibreOffice e no Google Docs e é o
-// formato que os sistemas de triagem leem com menos erro. A foto e as colunas do modelo não entram.
+// Builds a simple .docx (Word) from the résumé: one column, plain text, headings and bullets.
+// The layout is the most basic one possible on purpose: it opens in Word, LibreOffice and Google Docs and is
+// the format that applicant tracking systems read with the fewest errors. The photo and the template columns
+// are left out.
 
-import { NUMERACAO, RELS, RELS_DOCUMENTO, TIPOS, estilosXml } from './docx-moldes.js';
-import { corValida, linhas, normalizarCurriculo, periodo } from './modelo.js';
-import { criarZip } from './zip.js';
+import { NUMBERING, RELS, DOCUMENT_RELS, TYPES, stylesXml } from './docx-templates.js';
+import { isValidColor, lines, normalizeResume, period } from './model.js';
+import { createZip } from './zip.js';
 
 function x(s) {
   return (
     String(s ?? '')
-      // caracteres de controle não são aceitos em XML 1.0: tirá-los é justamente o objetivo desta linha
-      // eslint-disable-next-line no-control-regex -- a regra existe para tirar esses caracteres
+      // control characters are not allowed in XML 1.0: removing them is precisely the point of this line
+      // eslint-disable-next-line no-control-regex -- the rule exists to remove these characters
       .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -19,136 +20,138 @@ function x(s) {
   );
 }
 
-function r(texto, props = '') {
-  return `<w:r>${props ? `<w:rPr>${props}</w:rPr>` : ''}<w:t xml:space="preserve">${x(texto)}</w:t></w:r>`;
+function r(text, props = '') {
+  return `<w:r>${props ? `<w:rPr>${props}</w:rPr>` : ''}<w:t xml:space="preserve">${x(text)}</w:t></w:r>`;
 }
 
-function p(estilo, conteudo) {
-  return `<w:p><w:pPr><w:pStyle w:val="${estilo}"/></w:pPr>${conteudo}</w:p>`;
+function p(style, content) {
+  return `<w:p><w:pPr><w:pStyle w:val="${style}"/></w:pPr>${content}</w:p>`;
 }
 
-const CINZA = '<w:color w:val="555F6B"/>';
+const GRAY = '<w:color w:val="555F6B"/>';
 
-function itemComPeriodo(titulo, per) {
+function itemWithPeriod(title, period) {
   return p(
     'ItemTitulo',
-    r(titulo, '<w:b/>') + (per ? `<w:r><w:tab/></w:r>${r(per, `${CINZA}<w:sz w:val="19"/>`)}` : '')
+    r(title, '<w:b/>') + (period ? `<w:r><w:tab/></w:r>${r(period, `${GRAY}<w:sz w:val="19"/>`)}` : '')
   );
 }
 
-const secao = titulo => p('Secao', r(titulo));
-const marcadores = texto => linhas(texto).map(l => p('Marcador', r(l)));
-const paragrafos = texto =>
-  String(texto)
+const section = title => p('Secao', r(title));
+const bullets = text => lines(text).map(l => p('Marcador', r(l)));
+const paragraphs = text =>
+  String(text)
     .split(/\r?\n/)
     .map(t => t.trim())
     .filter(Boolean)
     .map(t => p('Normal', r(t)));
 
-/** Seção com título, que some inteira quando não há o que mostrar. */
-const comTitulo = (titulo, partes) => (partes.length ? [secao(titulo), ...partes] : []);
-const juntar = (itens, separador) => itens.filter(Boolean).join(separador);
-const apoio = texto => (texto ? [p('ItemSub', r(texto))] : []);
+/** Section with a heading; disappears entirely when there is nothing to show. */
+const withHeading = (title, parts) => (parts.length ? [section(title), ...parts] : []);
+const join = (items, separator) => items.filter(Boolean).join(separator);
+const support = text => (text ? [p('ItemSub', r(text))] : []);
 
-function cabecalho(pes) {
-  const contato = [pes.telefone, pes.email, pes.cidade, pes.linkedin, pes.site, pes.idade].map(v => v.trim());
+function header(personal) {
+  const contact = [personal.phone, personal.email, personal.city, personal.linkedin, personal.site, personal.age].map(
+    v => v.trim()
+  );
   return [
-    ['Nome', pes.nome.trim()],
-    ['Cargo', pes.cargo.trim()],
-    ['Contato', juntar(contato, '  |  ')],
+    ['Nome', personal.name.trim()],
+    ['Cargo', personal.jobTitle.trim()],
+    ['Contato', join(contact, '  |  ')],
   ]
-    .filter(([, texto]) => texto)
-    .map(([estilo, texto]) => p(estilo, r(texto)));
+    .filter(([, text]) => text)
+    .map(([style, text]) => p(style, r(text)));
 }
 
-const experiencias = lista =>
-  lista
-    .filter(e => e.cargo.trim() || e.empresa.trim() || e.descricao.trim())
+const experiences = list =>
+  list
+    .filter(e => e.jobTitle.trim() || e.company.trim() || e.description.trim())
     .flatMap(e => [
-      itemComPeriodo(e.cargo.trim() || e.empresa.trim(), periodo(e)),
-      ...apoio(juntar([e.cargo.trim() ? e.empresa.trim() : '', e.local.trim()], ' · ')),
-      ...marcadores(e.descricao),
+      itemWithPeriod(e.jobTitle.trim() || e.company.trim(), period(e)),
+      ...support(join([e.jobTitle.trim() ? e.company.trim() : '', e.location.trim()], ' · ')),
+      ...bullets(e.description),
     ]);
 
-const formacao = lista =>
-  lista
-    .filter(f => f.curso.trim() || f.instituicao.trim())
+const education = list =>
+  list
+    .filter(f => f.course.trim() || f.institution.trim())
     .flatMap(f => {
-      const situacao = f.situacao !== 'Concluído' ? f.situacao : '';
+      const status = f.status !== 'Concluído' ? f.status : '';
       return [
-        itemComPeriodo(f.curso.trim() || f.instituicao.trim(), periodo(f)),
-        ...apoio(juntar([f.curso.trim() ? f.instituicao.trim() : '', situacao], ' · ')),
-        ...paragrafos(f.detalhe),
+        itemWithPeriod(f.course.trim() || f.institution.trim(), period(f)),
+        ...support(join([f.course.trim() ? f.institution.trim() : '', status], ' · ')),
+        ...paragraphs(f.detail),
       ];
     });
 
-const cursos = lista =>
-  lista
-    .filter(k => k.nome.trim())
+const courses = list =>
+  list
+    .filter(k => k.name.trim())
     .map(k => {
-      const extra = juntar([k.instituicao.trim(), k.ano.trim(), k.carga.trim()], ', ');
-      return p('Marcador', r(k.nome.trim()) + (extra ? r(` – ${extra}`, CINZA) : ''));
+      const extra = join([k.institution.trim(), k.year.trim(), k.hours.trim()], ', ');
+      return p('Marcador', r(k.name.trim()) + (extra ? r(` – ${extra}`, GRAY) : ''));
     });
 
-const idiomas = lista =>
-  lista.filter(k => k.idioma.trim()).map(k => p('Marcador', r(`${k.idioma.trim()}: ${k.nivel}`)));
+const languages = list =>
+  list.filter(k => k.language.trim()).map(k => p('Marcador', r(`${k.language.trim()}: ${k.level}`)));
 
-export function documentoXml(documento) {
-  const c = normalizarCurriculo(documento?.curriculo);
-  const partes = [
-    ...cabecalho(c.pessoal),
-    ...comTitulo('Objetivo', paragrafos(c.objetivo)),
-    ...comTitulo('Resumo profissional', paragrafos(c.resumo)),
-    ...comTitulo('Experiência profissional', experiencias(c.experiencias)),
-    ...comTitulo('Formação', formacao(c.formacao)),
-    ...comTitulo('Cursos e certificações', cursos(c.cursos)),
-    ...comTitulo('Idiomas', idiomas(c.idiomas)),
-    ...comTitulo(
+export function documentXml(resumeDoc) {
+  const c = normalizeResume(resumeDoc?.resume);
+  const parts = [
+    ...header(c.personal),
+    ...withHeading('Objetivo', paragraphs(c.objective)),
+    ...withHeading('Resumo profissional', paragraphs(c.summary)),
+    ...withHeading('Experiência profissional', experiences(c.experiences)),
+    ...withHeading('Formação', education(c.education)),
+    ...withHeading('Cursos e certificações', courses(c.courses)),
+    ...withHeading('Idiomas', languages(c.languages)),
+    ...withHeading(
       'Habilidades',
-      c.habilidades.map(h => p('Marcador', r(h)))
+      c.skills.map(h => p('Marcador', r(h)))
     ),
-    ...comTitulo('Informações adicionais', marcadores(c.adicionais)),
+    ...withHeading('Informações adicionais', bullets(c.additional)),
   ];
-  if (partes.length === 0) partes.push(p('Normal', r('')));
+  if (parts.length === 0) parts.push(p('Normal', r('')));
 
   return (
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
-    partes.join('') +
+    parts.join('') +
     '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1021" w:right="1134" w:bottom="1021" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>' +
     '</w:body></w:document>'
   );
 }
 
-function propriedadesXml(documento, quando) {
-  const nome = normalizarCurriculo(documento?.curriculo).pessoal.nome.trim();
-  const iso = quando.toISOString().replace(/\.\d+Z$/, 'Z');
+function propertiesXml(resumeDoc, when) {
+  const name = normalizeResume(resumeDoc?.resume).personal.name.trim();
+  const iso = when.toISOString().replace(/\.\d+Z$/, 'Z');
   return (
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" ' +
     'xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
-    `<dc:title>${x(nome ? `Currículo de ${nome}` : 'Currículo')}</dc:title>` +
-    `<dc:creator>${x(nome)}</dc:creator>` +
+    `<dc:title>${x(name ? `Currículo de ${name}` : 'Currículo')}</dc:title>` +
+    `<dc:creator>${x(name)}</dc:creator>` +
     `<dcterms:created xsi:type="dcterms:W3CDTF">${iso}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${iso}</dcterms:modified>` +
     '</cp:coreProperties>'
   );
 }
 
-export const TIPO_DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+export const DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
-// Devolve os bytes (Uint8Array) do arquivo .docx.
-export function gerarDocx(documento, quando = new Date()) {
-  const cor = corValida(documento?.cor) ? documento.cor.slice(1).toUpperCase() : '1F4E79';
-  return criarZip(
+// Returns the bytes (Uint8Array) of the .docx file.
+export function buildDocx(resumeDoc, when = new Date()) {
+  const color = isValidColor(resumeDoc?.color) ? resumeDoc.color.slice(1).toUpperCase() : '1F4E79';
+  return createZip(
     [
-      { nome: '[Content_Types].xml', dados: TIPOS },
-      { nome: '_rels/.rels', dados: RELS },
-      { nome: 'word/document.xml', dados: documentoXml(documento) },
-      { nome: 'word/styles.xml', dados: estilosXml(cor) },
-      { nome: 'word/numbering.xml', dados: NUMERACAO },
-      { nome: 'word/_rels/document.xml.rels', dados: RELS_DOCUMENTO },
-      { nome: 'docProps/core.xml', dados: propriedadesXml(documento, quando) },
+      { name: '[Content_Types].xml', data: TYPES },
+      { name: '_rels/.rels', data: RELS },
+      { name: 'word/document.xml', data: documentXml(resumeDoc) },
+      { name: 'word/styles.xml', data: stylesXml(color) },
+      { name: 'word/numbering.xml', data: NUMBERING },
+      { name: 'word/_rels/document.xml.rels', data: DOCUMENT_RELS },
+      { name: 'docProps/core.xml', data: propertiesXml(resumeDoc, when) },
     ],
-    quando
+    when
   );
 }

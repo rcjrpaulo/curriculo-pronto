@@ -1,0 +1,247 @@
+{
+  "storage": {
+    "curriculo-pronto:curriculos:v1": {
+      "versao": 1,
+      "ativo": "cantigo001",
+      "ordem": ["cantigo002", "cantigo001"],
+      "docs": {
+        "cantigo002": {
+          "id": "cantigo002",
+          "titulo": "Outro",
+          "modelo": "primeiro-emprego",
+          "cor": "#123abc",
+          "foto": "",
+          "criadoEm": "2026-02-02T10:00:00.000Z",
+          "atualizadoEm": "2026-02-03T10:00:00.000Z",
+          "curriculo": {
+            "pessoal": {
+              "nome": "Ana",
+              "cargo": "",
+              "telefone": "",
+              "email": "",
+              "cidade": "",
+              "linkedin": "",
+              "site": "",
+              "idade": ""
+            },
+            "objetivo": "",
+            "resumo": "",
+            "experiencias": [],
+            "formacao": [],
+            "cursos": [],
+            "idiomas": [],
+            "habilidades": [],
+            "adicionais": ""
+          }
+        },
+        "cantigo001": {
+          "id": "cantigo001",
+          "titulo": "Vaga de caixa",
+          "modelo": "moderno",
+          "cor": "#1f6f54",
+          "foto": "data:image/png;base64,AAAA",
+          "criadoEm": "2026-01-02T10:00:00.000Z",
+          "atualizadoEm": "2026-01-03T10:00:00.000Z",
+          "curriculo": {
+            "pessoal": {
+              "nome": "Ana Lima",
+              "cargo": "Caixa",
+              "telefone": "(11) 90000-0000",
+              "email": "ana@exemplo.com",
+              "cidade": "Santos, SP",
+              "linkedin": "linkedin.com/in/ana-exemplo",
+              "site": "exemplo.com",
+              "idade": "30 anos"
+            },
+            "objetivo": "Vaga de caixa",
+            "resumo": "Cinco anos no comércio.",
+            "experiencias": [
+              {
+                "cargo": "Caixa",
+                "empresa": "Mercado",
+                "local": "Santos",
+                "inicio": "01/2020",
+                "fim": "",
+                "atual": true,
+                "descricao": "Atendi 80 clientes\nFechei o caixa"
+              },
+              {
+                "cargo": "Repositora",
+                "empresa": "Loja",
+                "local": "Guarujá",
+                "inicio": "02/2018",
+                "fim": "12/2019",
+                "atual": false,
+                "descricao": "Repus estoque"
+              }
+            ],
+            "formacao": [
+              {
+                "curso": "Médio",
+                "instituicao": "Escola",
+                "inicio": "2010",
+                "fim": "2012",
+                "situacao": "Trancado",
+                "detalhe": "Noite"
+              }
+            ],
+            "cursos": [
+              {
+                "nome": "Excel",
+                "instituicao": "Curso",
+                "ano": "2022",
+                "carga": "20h"
+              }
+            ],
+            "idiomas": [
+              {
+                "idioma": "Inglês",
+                "nivel": "Fluente"
+              }
+            ],
+            "habilidades": ["Caixa", "Vendas"],
+            "adicionais": "CNH B"
+          }
+        }
+      }
+    },
+    "curriculo-pronto:carta:v1": {
+      "vaga": "vendedora",
+      "empresa": "Padaria",
+      "destinatario": "Carlos",
+      "ondeViu": "no jornal",
+      "situacao": "mudanca-de-area",
+      "apresentacao": "sou organizada",
+      "ponto1": "vendi muito",
+      "ponto2": "atendi bem",
+      "motivo": "gosto da marca",
+      "disponibilidade": "imediata",
+      "nome": "Bia",
+      "cidade": "Recife",
+      "telefone": "(81) 90000-0000",
+      "email": "bia@exemplo.com",
+      "tom": "direto"
+    },
+    "curriculo-pronto:mensagem:v1": {
+      "canal": "email",
+      "tipo": "indicacao",
+      "vaga": "vendedora",
+      "empresa": "Padaria",
+      "codigo": "V-12",
+      "destinatario": "Carlos",
+      "indicadoPor": "Davi",
+      "dataEnvio": "10/12/2026",
+      "nome": "Bia",
+      "apresentacao": "sou organizada",
+      "telefone": "(81) 90000-0000"
+    },
+    "curriculo-pronto:profissao": "vendedor"
+  },
+  "file": {
+    "formato": "curriculo-pronto",
+    "versao": 1,
+    "exportadoEm": "2027-01-01T00:40:55.166Z",
+    "curriculos": [
+      {
+        "id": "cantigo002",
+        "titulo": "Outro",
+        "modelo": "primeiro-emprego",
+        "cor": "#123abc",
+        "foto": "",
+        "criadoEm": "2026-02-02T10:00:00.000Z",
+        "atualizadoEm": "2026-02-03T10:00:00.000Z",
+        "curriculo": {
+          "pessoal": {
+            "nome": "Ana",
+            "cargo": "",
+            "telefone": "",
+            "email": "",
+            "cidade": "",
+            "linkedin": "",
+            "site": "",
+            "idade": ""
+          },
+          "objetivo": "",
+          "resumo": "",
+          "experiencias": [],
+          "formacao": [],
+          "cursos": [],
+          "idiomas": [],
+          "habilidades": [],
+          "adicionais": ""
+        }
+      },
+      {
+        "id": "cantigo001",
+        "titulo": "Vaga de caixa",
+        "modelo": "moderno",
+        "cor": "#1f6f54",
+        "foto": "data:image/png;base64,AAAA",
+        "criadoEm": "2026-01-02T10:00:00.000Z",
+        "atualizadoEm": "2026-01-03T10:00:00.000Z",
+        "curriculo": {
+          "pessoal": {
+            "nome": "Ana Lima",
+            "cargo": "Caixa",
+            "telefone": "(11) 90000-0000",
+            "email": "ana@exemplo.com",
+            "cidade": "Santos, SP",
+            "linkedin": "linkedin.com/in/ana-exemplo",
+            "site": "exemplo.com",
+            "idade": "30 anos"
+          },
+          "objetivo": "Vaga de caixa",
+          "resumo": "Cinco anos no comércio.",
+          "experiencias": [
+            {
+              "cargo": "Caixa",
+              "empresa": "Mercado",
+              "local": "Santos",
+              "inicio": "01/2020",
+              "fim": "",
+              "atual": true,
+              "descricao": "Atendi 80 clientes\nFechei o caixa"
+            },
+            {
+              "cargo": "Repositora",
+              "empresa": "Loja",
+              "local": "Guarujá",
+              "inicio": "02/2018",
+              "fim": "12/2019",
+              "atual": false,
+              "descricao": "Repus estoque"
+            }
+          ],
+          "formacao": [
+            {
+              "curso": "Médio",
+              "instituicao": "Escola",
+              "inicio": "2010",
+              "fim": "2012",
+              "situacao": "Trancado",
+              "detalhe": "Noite"
+            }
+          ],
+          "cursos": [
+            {
+              "nome": "Excel",
+              "instituicao": "Curso",
+              "ano": "2022",
+              "carga": "20h"
+            }
+          ],
+          "idiomas": [
+            {
+              "idioma": "Inglês",
+              "nivel": "Fluente"
+            }
+          ],
+          "habilidades": ["Caixa", "Vendas"],
+          "adicionais": "CNH B"
+        }
+      }
+    ]
+  },
+  "letterText": "Recife, 31 de dezembro de 2026\n\nOlá, Carlos.\n\nTenho interesse na vaga de vendedora na empresa Padaria, que encontrei no jornal. Venho de outra área e estou em transição de carreira. O que aprendi até aqui tem ligação direta com o que a vaga pede.\n\nSou organizada. Vendi muito. Atendi bem.\n\nQuero fazer parte da equipe porque gosto da marca.\n\nMeu currículo segue em anexo. Imediata. Fico à disposição para uma conversa pelo telefone (81) 90000-0000 ou pelo e-mail bia@exemplo.com.\n\nAgradeço a atenção.\n\nBia",
+  "messageText": "Olá, Carlos.\n\nMeu nome é Bia. Davi me indicou para a vaga de vendedora na empresa Padaria e me passou este contato.\n\nSou organizada.\n\nO currículo está em anexo, em PDF.\n\nFico à disposição para uma conversa. Meu telefone e WhatsApp é (81) 90000-0000.\n\nAgradeço a atenção.\n\nBia\n(81) 90000-0000"
+}

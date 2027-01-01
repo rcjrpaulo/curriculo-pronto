@@ -1,5 +1,5 @@
 {
-  "//": "Medimos tudo o que vai para o navegador (src/) e o que gera e confere o site (scripts/), inclusive arquivo que nenhum teste carrega. Fora da conta: e2e.mjs (é o próprio teste de ponta a ponta), servir.mjs (servidor local; a regra de caminhos tem teste), capturas.mjs, gerar-imagens.mjs e lib/chrome.mjs (dependem do Chrome instalado).",
+  "//": "We measure everything that goes to the browser (src/) and what generates and checks the site (scripts/), including files no test loads. Left out: e2e.mjs (it is the end-to-end test itself), serve.mjs (local server; its path rule has a test), screenshots.mjs, generate-images.mjs and lib/chrome.mjs (they depend on the installed Chrome).",
   "all": true,
   "lines": 99,
   "statements": 99,
@@ -8,9 +8,9 @@
   "include": ["src/**/*.js", "scripts/**/*.mjs"],
   "exclude": [
     "scripts/e2e.mjs",
-    "scripts/servir.mjs",
-    "scripts/capturas.mjs",
-    "scripts/gerar-imagens.mjs",
+    "scripts/serve.mjs",
+    "scripts/screenshots.mjs",
+    "scripts/generate-images.mjs",
     "scripts/lib/chrome.mjs"
   ],
   "reporter": ["text", "html"]

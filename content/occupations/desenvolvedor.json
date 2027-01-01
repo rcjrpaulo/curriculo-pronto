@@ -1,0 +1,193 @@
+{
+  "slug": "desenvolvedor",
+  "occupation": "Desenvolvedor",
+  "synonyms": [
+    "programador",
+    "desenvolvedor de software",
+    "desenvolvedor back-end",
+    "desenvolvedor front-end",
+    "desenvolvedor full stack",
+    "desenvolvedora"
+  ],
+  "area": "tecnologia-e-comunicacao",
+  "description": "Exemplo de currículo de desenvolvedor com stack, projetos e resultados, objetivos por nível e especialidade e os erros que derrubam na triagem técnica.",
+  "intro": "Currículo de desenvolvedor passa por dois leitores. O primeiro é o recrutador, ou um filtro automático, que procura as tecnologias da vaga escritas por extenso: linguagem, framework, banco de dados, nuvem. O segundo é alguém técnico, que quer entender o que você construiu, em que escala e qual foi a sua parte. Por isso a lista de tecnologias sozinha não basta. Convence a combinação de stack com tempo de uso real, dois ou três resultados com número (latência, tempo de deploy, usuários, cobertura de testes) e um link de código ou de projeto que funcione. Senioridade se prova pelo tamanho dos problemas descritos, não pelo título.",
+  "recruiter": [
+    "Stack principal e tempo de uso em produção: linguagem, framework, banco de dados, mensageria, nuvem.",
+    "Nível e especialidade: back-end, front-end, mobile, full stack ou dados; estágio, júnior, pleno ou sênior.",
+    "O que você construiu e em que escala: usuários, requisições, volume de dados, tamanho do time.",
+    "Práticas de engenharia: testes automatizados, revisão de código, integração e entrega contínuas, monitoramento.",
+    "Link para repositório de código ou projeto publicado, que abra e tenha um README decente.",
+    "Resultado para o negócio ou para o time, e não só a tarefa: o que ficou mais rápido, mais barato ou mais estável.",
+    "Inglês para leitura de documentação e, em vagas internacionais, para conversação."
+  ],
+  "objectives": [
+    "Desenvolvedor back-end pleno, com 4 anos de experiência em Node.js, TypeScript e PostgreSQL em produtos de pagamento.",
+    "Desenvolvedora front-end com foco em React e acessibilidade, em busca de posição plena em time de produto.",
+    "Desenvolvedor júnior em transição de carreira, com formação intensiva de 600 horas, 3 projetos publicados em Python e Django e código aberto no repositório pessoal.",
+    "Desenvolvedor mobile (Kotlin e Flutter) para atuar em aplicativo de grande base de usuários, em regime remoto.",
+    "Estágio em desenvolvimento de software para estudante do 5º semestre de Ciência da Computação, com projetos em Java e SQL."
+  ],
+  "summaries": [
+    "Desenvolvedor back-end com 5 anos de experiência em fintech e em software para logística. Trabalho com Node.js, TypeScript, PostgreSQL e filas de mensagens em serviços que processam cerca de 2 milhões de requisições por dia. Reduzi a latência do serviço de autorização de 480 ms para 190 ms e levei a cobertura de testes do módulo de cobrança de 35% para 80%. Participo da revisão de código e do plantão de sustentação do time.",
+    "Trabalhei 6 anos como analista de suporte e, desde 2025, estudo programação todos os dias. Concluí formação de 600 horas em desenvolvimento web e publiquei 3 projetos em Python e Django, entre eles um sistema de agendamento usado por uma barbearia do meu bairro, com 40 marcações por semana. Trago do suporte o hábito de investigar o erro até a causa e de escrever para o usuário entender."
+  ],
+  "technicalSkills": [
+    "JavaScript e TypeScript",
+    "Python",
+    "Java",
+    "Node.js",
+    "React",
+    "SQL e bancos relacionais (PostgreSQL, MySQL)",
+    "APIs REST",
+    "Testes automatizados",
+    "Git e revisão de código",
+    "Integração e entrega contínuas (CI/CD)",
+    "Docker",
+    "Serviços de nuvem (AWS, Azure ou GCP)",
+    "Mensageria e filas",
+    "Monitoramento e logs"
+  ],
+  "softSkills": [
+    "Clareza ao escrever (código, documentação e mensagens)",
+    "Autonomia para investigar problemas",
+    "Colaboração em revisão de código",
+    "Senso de prioridade",
+    "Franqueza sobre prazos e riscos",
+    "Aprendizado contínuo",
+    "Cuidado com quem vai manter o código depois"
+  ],
+  "verbs": [
+    "Desenvolvi",
+    "Implementei",
+    "Reduzi",
+    "Otimizei",
+    "Migrei",
+    "Automatizei",
+    "Refatorei",
+    "Projetei",
+    "Corrigi",
+    "Publiquei",
+    "Integrei",
+    "Monitorei",
+    "Documentei"
+  ],
+  "achievements": [
+    "Reduzi a latência média do serviço de autorização de 480 ms para 190 ms ao reescrever consultas e adicionar cache.",
+    "Elevei a cobertura de testes do módulo de cobrança de 35% para 80%, o que cortou pela metade os erros em produção no trimestre seguinte.",
+    "Migrei o processo de publicação para um pipeline automatizado, baixando o tempo de deploy de 40 para 8 minutos.",
+    "Implementei a integração com 3 meios de pagamento, responsável por cerca de 30% das transações do produto.",
+    "Refatorei a tela de cadastro do aplicativo, reduzindo o abandono no formulário de 42% para 27%.",
+    "Publiquei um sistema de agendamento para um pequeno negócio, em uso contínuo há 8 meses com cerca de 40 marcações por semana.",
+    "Documentei a arquitetura de 5 serviços, o que diminuiu de 3 para 1 semana o tempo de adaptação de novos desenvolvedores."
+  ],
+  "mistakes": [
+    "Listar trinta tecnologias sem dizer quais usa em produção e há quanto tempo. O entrevistador vai perguntar sobre a mais obscura.",
+    "Usar barras de progresso ou porcentagens para o \"nível\" em cada linguagem. Ninguém sabe o que é 80% de JavaScript, e filtros automáticos não leem gráfico.",
+    "Descrever a experiência como lista de tarefas (\"desenvolvimento de APIs\") sem resultado nem escala.",
+    "Colocar link de repositório vazio, sem README ou só com exercícios de curso copiados.",
+    "Fazer o currículo em duas colunas cheias de ícones, que muitos sistemas de triagem embaralham. Prefira texto simples.",
+    "Declarar-se sênior com 2 anos de experiência. O título não resiste à entrevista técnica.",
+    "Esconder a transição de carreira. A experiência anterior costuma ser um diferencial quando tem ligação com o produto da empresa."
+  ],
+  "questions": [
+    {
+      "question": "Preciso de faculdade para ser desenvolvedor?",
+      "answer": "A profissão não tem conselho nem diploma obrigatório, e há muita gente contratada com curso técnico, formação intensiva ou estudo por conta própria. Algumas empresas e concursos pedem graduação, então leia o anúncio. Sem faculdade, o currículo precisa compensar com projetos publicados e, se possível, alguma experiência real, mesmo que como freelancer ou voluntário."
+    },
+    {
+      "question": "O que colocar no currículo de desenvolvedor sem experiência?",
+      "answer": "Dois ou três projetos que funcionam, com link, descritos como se fossem trabalho: qual problema resolvem, tecnologias usadas, o que você fez sozinho. Projeto usado por alguém de verdade vale mais do que clone de site famoso. Contribuições a código aberto, monitoria e trabalhos da faculdade com entrega também contam."
+    },
+    {
+      "question": "Devo colocar o link do repositório de código?",
+      "answer": "Sim, no topo, junto do contato. Antes, arrume a casa: fixe os melhores projetos, escreva um README com o que o projeto faz e como rodar, e tire o que não representa mais o seu nível. Recrutador técnico abre o link, e um repositório bagunçado pesa contra."
+    },
+    {
+      "question": "Currículo de desenvolvedor deve ser em inglês?",
+      "answer": "Só se a vaga for em empresa estrangeira ou se o anúncio estiver em inglês. Para vagas no Brasil, mande em português e mantenha os nomes das tecnologias como são escritos. Vale ter as duas versões prontas."
+    }
+  ],
+  "related": ["designer", "social-media"],
+  "example": {
+    "template": "compacto",
+    "color": "#17616e",
+    "resume": {
+      "personal": {
+        "name": "Gabriel Antunes Sobral",
+        "jobTitle": "Desenvolvedor back-end",
+        "phone": "(48) 90000-0000",
+        "email": "gabriel.sobral@exemplo.com",
+        "city": "Florianópolis, SC",
+        "linkedin": "linkedin.com/in/gabriel-sobral-exemplo",
+        "site": "codigo.exemplo.com/gabrielsobral",
+        "age": ""
+      },
+      "objective": "Desenvolvedor back-end pleno em time de produto, com Node.js, TypeScript e PostgreSQL. Vaga remota ou híbrida em Florianópolis.",
+      "summary": "Desenvolvedor back-end com 5 anos de experiência em fintech e em software para logística. Trabalho com Node.js, TypeScript, PostgreSQL e filas de mensagens em serviços que processam cerca de 2 milhões de requisições por dia.",
+      "experiences": [
+        {
+          "jobTitle": "Desenvolvedor back-end pleno",
+          "company": "Moeda Norte Tecnologia (empresa fictícia)",
+          "location": "Florianópolis, SC",
+          "start": "05/2023",
+          "end": "",
+          "current": true,
+          "description": "Serviços de autorização e cobrança em Node.js e TypeScript, com 2 milhões de requisições por dia\nRedução da latência média de autorização de 480 ms para 190 ms\nCobertura de testes do módulo de cobrança elevada de 35% para 80%\nIntegração com 3 meios de pagamento e participação no plantão de sustentação"
+        },
+        {
+          "jobTitle": "Desenvolvedor júnior",
+          "company": "Rota Sul Sistemas (empresa fictícia)",
+          "location": "São José, SC",
+          "start": "01/2021",
+          "end": "04/2023",
+          "current": false,
+          "description": "APIs REST para roteirização de entregas em Python e PostgreSQL\nPipeline de publicação automatizado, com deploy de 40 para 8 minutos\nDocumentação da arquitetura de 5 serviços"
+        }
+      ],
+      "education": [
+        {
+          "course": "Análise e Desenvolvimento de Sistemas (tecnólogo)",
+          "institution": "Instituto Tecnológico da Ilha (fictícia)",
+          "start": "2018",
+          "end": "2020",
+          "status": "Concluído",
+          "detail": ""
+        }
+      ],
+      "courses": [
+        {
+          "name": "Arquitetura de Microsserviços",
+          "institution": "Curso livre on-line",
+          "year": "2024",
+          "hours": "40h"
+        },
+        {
+          "name": "Fundamentos de Computação em Nuvem",
+          "institution": "Curso livre on-line",
+          "year": "2022",
+          "hours": "20h"
+        }
+      ],
+      "languages": [
+        {
+          "language": "Inglês",
+          "level": "Avançado"
+        }
+      ],
+      "skills": [
+        "Node.js",
+        "TypeScript",
+        "Python",
+        "PostgreSQL",
+        "APIs REST",
+        "Testes automatizados",
+        "Docker",
+        "CI/CD",
+        "Filas de mensagens",
+        "Git"
+      ],
+      "additional": "Projetos e código em codigo.exemplo.com/gabrielsobral\nDisponibilidade para trabalho remoto e para plantão em escala"
+    }
+  }
+}

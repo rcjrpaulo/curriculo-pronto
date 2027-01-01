@@ -1,0 +1,185 @@
+{
+  "slug": "manicure",
+  "occupation": "Manicure",
+  "synonyms": ["manicure e pedicure", "nail designer", "pedicure", "designer de unhas", "manicure a domicílio"],
+  "area": "beleza-e-estetica",
+  "description": "Currículo de manicure com exemplo pronto, objetivos para salão e esmalteria, técnicas que valorizam o currículo e como mostrar clientela e higiene.",
+  "intro": "Manicure é contratada pela mão: o teste prático decide. Mas é o currículo que leva você até o teste, e ele precisa mostrar em poucas linhas o que o salão quer saber. Primeiro, as técnicas que você domina, da esmaltação tradicional ao gel, alongamentos e spa dos pés. Depois, o seu ritmo, quantas clientes atende por dia e quanto tempo leva em pé e mão. Em seguida, a clientela fixa, que mostra que as pessoas voltam. Por fim, o cuidado com a esterilização do material, ponto que a lei da categoria exige e que as clientes observam. Um perfil com fotos das unhas que você fez completa o quadro.",
+  "recruiter": [
+    "Técnicas que você domina: esmaltação tradicional, em gel, blindagem, alongamento em fibra de vidro, gel moldado ou acrílico, decoração.",
+    "Serviços de pedicure: cutilagem, esfoliação, spa dos pés, cuidados com calosidades, sem invadir o trabalho do podólogo.",
+    "Ritmo de atendimento: clientes por dia e tempo médio de pé e mão, sem perder o acabamento.",
+    "Clientela: quantas clientes fixas você tem e com que frequência elas voltam.",
+    "Esterilização e higiene: autoclave ou estufa, kits individuais, lixas e palitos descartáveis, bancada limpa.",
+    "Portfólio de fotos dos seus trabalhos, em perfil dedicado, com unhas reais.",
+    "Disponibilidade para sextas, sábados e vésperas de feriado, que são os dias de maior movimento."
+  ],
+  "objectives": [
+    "Manicure e pedicure em salão de beleza, com 5 anos de experiência, agilidade em pé e mão e disponibilidade de terça a sábado.",
+    "Nail designer em esmalteria, especializada em alongamento em fibra de vidro e esmaltação em gel, com carteira de 80 clientes de manutenção.",
+    "Manicure para atendimento em domicílio e em empresas, com material próprio esterilizado e agenda organizada por aplicativo.",
+    "Primeira oportunidade como manicure em salão. Fiz curso profissionalizante de 120 horas e atendo vizinhas e familiares há um ano.",
+    "Manicure e pedicure para spa ou hotel, com prática em spa dos pés, hidratação com parafina e atendimento a hóspedes."
+  ],
+  "summaries": [
+    "Manicure e pedicure com 5 anos de experiência em salão de bairro movimentado. Atendo em média 9 clientes por dia, com pé e mão em cerca de 1 hora e 10 minutos, e mantenho 110 clientes fixas, a maioria com horário semanal ou quinzenal. Faço esmaltação tradicional e em gel, blindagem e spa dos pés. Esterilizo os alicates em autoclave, em embalagem individual aberta na frente da cliente, e uso lixa e palito descartáveis. Nunca tive registro de reclamação por ferimento.",
+    "Concluí em 2026 o curso profissionalizante de manicure e pedicure, com 120 horas, e há um ano atendo em casa cerca de 15 clientes por semana, entre vizinhas, familiares e indicações. Faço cutilagem, esmaltação tradicional e em gel e decoração simples. Comprei autoclave própria e trabalho com kits individuais. Procuro vaga em salão para ganhar ritmo e aprender alongamento."
+  ],
+  "technicalSkills": [
+    "Cutilagem e acabamento",
+    "Esmaltação tradicional",
+    "Esmaltação em gel",
+    "Blindagem de unhas",
+    "Alongamento em fibra de vidro",
+    "Alongamento em gel moldado",
+    "Manutenção de alongamentos",
+    "Decoração e francesinha",
+    "Spa dos pés e esfoliação",
+    "Hidratação com parafina",
+    "Esterilização em autoclave",
+    "Uso de materiais descartáveis",
+    "Agenda por aplicativo e mensagem",
+    "Atendimento em domicílio"
+  ],
+  "softSkills": [
+    "Capricho",
+    "Mão leve",
+    "Agilidade",
+    "Simpatia sem invadir a conversa",
+    "Pontualidade",
+    "Higiene rigorosa",
+    "Paciência com clientes exigentes"
+  ],
+  "verbs": [
+    "Atendi",
+    "Esmaltei",
+    "Apliquei",
+    "Alonguei",
+    "Esterilizei",
+    "Fidelizei",
+    "Organizei",
+    "Decorei",
+    "Agendei",
+    "Aumentei",
+    "Conquistei",
+    "Mantive"
+  ],
+  "achievements": [
+    "Atendi em média 9 clientes por dia, com pé e mão em cerca de 1 hora e 10 minutos.",
+    "Mantive 110 clientes fixas, a maioria com horário marcado toda semana ou a cada quinze dias.",
+    "Fiz cerca de 60 manutenções de alongamento por mês, com quebra ou descolamento em menos de 5% dos casos.",
+    "Passei 5 anos sem reclamação por ferimento, com alicates esterilizados em autoclave e abertos na frente da cliente.",
+    "Aumentei meu faturamento em 35% em um ano ao incluir esmaltação em gel e blindagem no atendimento.",
+    "Conquistei cerca de 10 clientes novas por mês com fotos dos trabalhos em perfil dedicado e indicação de clientes."
+  ],
+  "mistakes": [
+    "Mandar currículo sem dizer quais técnicas faz. \"Manicure e pedicure\" não informa se você trabalha com gel e alongamento.",
+    "Esquecer de falar da esterilização. Para o salão e para a cliente, é o que separa a profissional da amadora.",
+    "Usar fotos de unhas tiradas da internet no portfólio. O teste prático mostra a diferença em minutos.",
+    "Não informar a disponibilidade para sexta e sábado, que concentram a maior parte dos atendimentos.",
+    "Omitir o atendimento em casa ou em domicílio por achar que não é experiência. É, e mostra clientela própria.",
+    "Escrever que \"trata\" unha encravada, micose ou outros problemas de saúde. Isso é com profissionais da saúde."
+  ],
+  "questions": [
+    {
+      "question": "Manicure precisa de curso ou registro para trabalhar?",
+      "answer": "A Lei nº 12.592/2012 reconhece o exercício das atividades de manicure e pedicure e exige que os profissionais obedeçam às normas sanitárias, com esterilização dos materiais e utensílios usados no atendimento. Não encontramos nela exigência de diploma ou de conselho. Os salões costumam pedir curso profissionalizante e fazer teste prático. Informe o curso, a carga horária e o ano."
+    },
+    {
+      "question": "Atendo em casa. Isso entra no currículo de manicure?",
+      "answer": "Entra como experiência, com o título \"Manicure autônoma\" e o período. Informe quantas clientes atende por semana, os serviços mais pedidos e como esteriliza o material. Se você é microempreendedora individual, pode mencionar nas informações adicionais. Para o salão, clientela própria é sinal de que o seu trabalho agrada."
+    },
+    {
+      "question": "Como me preparar para o teste prático no salão?",
+      "answer": "Leve o seu material limpo e esterilizado, em embalagem fechada, e pergunte antes se é para fazer pé e mão e em quanto tempo. O avaliador repara em cutilagem sem ferir, esmalte sem borrar, limpeza da bancada e jeito com a modelo. No currículo, informe o seu tempo médio de atendimento: ele já antecipa o que você vai mostrar."
+    }
+  ],
+  "related": ["cabeleireiro", "esteticista", "barbeiro", "recepcionista", "atendente"],
+  "sources": [
+    {
+      "title": "Lei nº 12.592/2012, sobre as atividades de cabeleireiro, barbeiro, esteticista, manicure, pedicure, depilador e maquiador (arts. 1º e 4º)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12592.htm",
+      "accessedOn": "2026-12-30"
+    }
+  ],
+  "example": {
+    "template": "classico",
+    "color": "#7a2e3b",
+    "resume": {
+      "personal": {
+        "name": "Simone Praxedes Gomes",
+        "jobTitle": "Manicure e Pedicure",
+        "phone": "(21) 90000-0000",
+        "email": "simone.gomes@exemplo.com",
+        "city": "Duque de Caxias, RJ (Jardim 25 de Agosto)",
+        "linkedin": "",
+        "site": "",
+        "age": ""
+      },
+      "objective": "Manicure e pedicure em salão de beleza ou esmalteria de Duque de Caxias e região, com disponibilidade de terça a sábado.",
+      "summary": "Manicure e pedicure com 5 anos de experiência em salão movimentado. Média de 9 clientes por dia e 110 clientes fixas. Esmaltação tradicional e em gel, blindagem e spa dos pés. Alicates esterilizados em autoclave, em embalagem individual, e uso de descartáveis.",
+      "experiences": [
+        {
+          "jobTitle": "Manicure e pedicure",
+          "company": "Salão Estrela da Baixada (empresa fictícia)",
+          "location": "Duque de Caxias, RJ",
+          "start": "02/2022",
+          "end": "",
+          "current": true,
+          "description": "Média de 9 clientes por dia, com pé e mão em cerca de 1 hora e 10 minutos\n110 clientes fixas, a maioria com horário semanal ou quinzenal\nEsmaltação em gel e blindagem, com aumento de 35% no faturamento em um ano\nEsterilização dos alicates em autoclave e uso de lixa e palito descartáveis"
+        },
+        {
+          "jobTitle": "Manicure autônoma",
+          "company": "Atendimento em domicílio (trabalho por conta própria)",
+          "location": "Duque de Caxias, RJ",
+          "start": "01/2020",
+          "end": "01/2022",
+          "current": false,
+          "description": "Cerca de 20 clientes por semana em casa e em domicílio\nAgenda organizada por mensagem, com confirmação na véspera\nMaterial próprio esterilizado e kits individuais"
+        }
+      ],
+      "education": [
+        {
+          "course": "Ensino Médio completo",
+          "institution": "Colégio Estadual Barão de Mauá (fictício)",
+          "start": "",
+          "end": "2016",
+          "status": "Concluído",
+          "detail": ""
+        }
+      ],
+      "courses": [
+        {
+          "name": "Manicure e Pedicure Profissional",
+          "institution": "Curso profissionalizante presencial",
+          "year": "2019",
+          "hours": "120h"
+        },
+        {
+          "name": "Esmaltação em Gel e Blindagem",
+          "institution": "Curso presencial",
+          "year": "2023",
+          "hours": "16h"
+        },
+        {
+          "name": "Biossegurança para Profissionais da Beleza",
+          "institution": "Curso on-line gratuito",
+          "year": "2024",
+          "hours": "10h"
+        }
+      ],
+      "languages": [],
+      "skills": [
+        "Cutilagem",
+        "Esmaltação tradicional",
+        "Esmaltação em gel",
+        "Blindagem",
+        "Spa dos pés",
+        "Decoração simples",
+        "Esterilização em autoclave",
+        "Agenda por mensagem"
+      ],
+      "additional": "Disponibilidade de terça a sábado, inclusive vésperas de feriado\nMaterial próprio e fotos dos trabalhos disponíveis para o teste"
+    }
+  }
+}

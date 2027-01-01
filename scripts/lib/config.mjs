@@ -1,40 +1,41 @@
-// Confere os campos do site.config.json que entram em HTML, CSP e scripts.
+// Checks the site.config.json fields that go into HTML, CSP and scripts.
 
-import { emailValido } from './seguranca.mjs';
+import { isValidEmail } from './security.mjs';
 
-// [vale(cfg), mensagem]. Campo opcional vazio passa.
-const REGRAS = [
-  [cfg => cfg.nome && typeof cfg.nome === 'string', '"nome" é obrigatório'],
+// [isValid(cfg), message]. An empty optional field passes.
+const RULES = [
+  [cfg => cfg.name && typeof cfg.name === 'string', '"name" is required'],
   [
     cfg => /^https:\/\/[a-z0-9.-]+(\/[A-Za-z0-9._~/-]*)?$/i.test(cfg.baseUrl || ''),
-    '"baseUrl" precisa ser uma URL https, sem barra no fim',
+    '"baseUrl" must be an https URL, without a trailing slash',
   ],
   [
     cfg => !cfg.basePath || /^\/[A-Za-z0-9._~/-]*$/.test(cfg.basePath),
-    '"basePath" precisa começar com / e ter só letras, números, ponto, traço e barra',
+    '"basePath" must start with / and have only letters, numbers, periods, hyphens and slashes',
   ],
   [
     cfg => !cfg.adsenseClient || /^ca-pub-\d{10,20}$/.test(cfg.adsenseClient),
-    '"adsenseClient" precisa ter o formato ca-pub-0000000000000000',
+    '"adsenseClient" must have the format ca-pub-0000000000000000',
   ],
-  [cfg => !cfg.ga4Id || /^G-[A-Z0-9]{4,20}$/.test(cfg.ga4Id), '"ga4Id" precisa ter o formato G-XXXXXXXXXX'],
-  [cfg => !cfg.emailContato || emailValido(cfg.emailContato), '"emailContato" não parece um e-mail válido'],
+  [cfg => !cfg.ga4Id || /^G-[A-Z0-9]{4,20}$/.test(cfg.ga4Id), '"ga4Id" must have the format G-XXXXXXXXXX'],
+  [cfg => !cfg.contactEmail || isValidEmail(cfg.contactEmail), '"contactEmail" does not look like a valid e-mail'],
 ];
 
-const afiliadoValido = a => a && typeof a === 'object' && /^https:\/\//i.test(a.url || '') && a.rotulo;
+const isValidAffiliate = a => a && typeof a === 'object' && /^https:\/\//i.test(a.url || '') && a.label;
 
-const SEM_EMAIL =
-  '"emailContato" está vazio: a política de privacidade fica sem canal direto do controlador (LGPD) e o security.txt não é gerado. Preencha antes de ligar anúncios ou estatísticas.';
+const NO_EMAIL =
+  '"contactEmail" is empty: the privacy policy has no direct channel to the controller (LGPD, the Brazilian data protection law) and security.txt is not generated. Fill it in before turning on ads or analytics.';
 
-// Devolve { erros, avisos }.
-export function validarConfig(cfg) {
-  if (!cfg || typeof cfg !== 'object') return { erros: ['site.config.json inválido'], avisos: [] };
-  const erros = REGRAS.filter(([vale]) => !vale(cfg)).map(([, mensagem]) => mensagem);
-  const avisos = [];
-  for (const [chave, a] of Object.entries(cfg.afiliados || {})) {
-    if (!afiliadoValido(a)) erros.push(`afiliados.${chave}: informe "rotulo" e "url" (https)`);
+// Returns { errors, notices }.
+export function validateConfig(cfg) {
+  if (!cfg || typeof cfg !== 'object') return { errors: ['invalid site.config.json'], notices: [] };
+  const errors = RULES.filter(([isValid]) => !isValid(cfg)).map(([, message]) => message);
+  const notices = [];
+  for (const [key, a] of Object.entries(cfg.affiliates || {})) {
+    if (!isValidAffiliate(a)) errors.push(`affiliates.${key}: give "label" and "url" (https)`);
   }
-  // Sem e-mail só avisa enquanto nada de terceiros está ligado: com anúncio ou estatística, vira erro.
-  if (!cfg.emailContato) (cfg.adsenseClient || cfg.ga4Id ? erros : avisos).push(SEM_EMAIL);
-  return { erros, avisos };
+  // Without an e-mail it is only a notice while nothing from third parties is on: with ads or analytics, it
+  // becomes an error.
+  if (!cfg.contactEmail) (cfg.adsenseClient || cfg.ga4Id ? errors : notices).push(NO_EMAIL);
+  return { errors, notices };
 }
