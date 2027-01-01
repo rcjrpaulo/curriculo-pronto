@@ -1,18 +1,19 @@
-# Conteúdo
+# Content
 
-O formato de cada arquivo está no `README.md`, seção "Conteúdo: como ampliar". Aqui, o que costuma dar errado.
+The format of each file is in `README.md`, section "Content: how to extend it". Here is what usually goes wrong. Keys are in
+English; the text is in Portuguese, because that is what the visitor reads.
 
-- **Profissão** (`conteudo/profissoes/<slug>.json`): copie uma parecida. Todos os campos do currículo de exemplo aparecem,
-  mesmo vazios. Objetivos, resumos, realizações e `intro` não podem repetir os de outra profissão.
-- **Exemplo:** pessoa e empresa inventadas, telefone `(DD) 9XXXX-0000`, e-mail `@exemplo.com`, empresa com "(empresa
-  fictícia)". Precisa passar limpo no verificador do site e caber em uma página A4, o que só o `npm run e2e` mede.
-- **Lei, norma ou conselho profissional:** cite em `fontes`, com a data da consulta, e confira o texto no site oficial. O que
-  já foi conferido e o que ficou em dúvida está em `NOTAS.md`.
-- **Guias e situações** (Markdown): pelo menos 450 palavras e 3 subtítulos `##`. HTML é recusado. Link interno parte da raiz,
-  sem o basePath: `/guias/foto-no-curriculo/`.
-- **Modelo de currículo:** lista em `src/js/modelo.js`, montagem em `src/js/render.js`, visual em `src/css/curriculo.css` e
-  texto em `conteudo/modelos.json`. Confira também o PDF.
-- **Data:** ao rever um texto, atualize `atualizadoEm`. Ela aparece na página; o sitemap usa a data do build.
-- **Promessa:** o site não garante emprego nem inventa número. Sem depoimentos ou selos.
+- **Occupation** (`content/occupations/<slug>.json`): copy a similar one. All the fields of the example résumé are present,
+  even when empty. Objectives, summaries, achievements and `intro` cannot repeat those of another occupation.
+- **Example:** invented person and company, phone `(DD) 9XXXX-0000`, e-mail `@exemplo.com`, company with "(empresa
+  fictícia)". It must pass the site's checker cleanly and fit on one A4 page, which only `npm run e2e` measures.
+- **Law, standard or professional council:** cite it in `sources`, with the date it was accessed, and check the text on the
+  official site. What has been checked and what is still in doubt is in `NOTES.md`.
+- **Guides and situations** (Markdown): at least 450 words and 3 `##` subheadings. HTML is rejected. An internal link starts
+  from the root, without the basePath: `/guias/foto-no-curriculo/`.
+- **Résumé template:** list in `src/js/model.js`, assembly in `src/js/render.js`, looks in `src/css/resume.css` and text in
+  `content/templates.json`. Check the PDF too.
+- **Date:** when reviewing a text, update `updatedAt`. It appears on the page; the sitemap uses the build date.
+- **Promise:** the site does not guarantee a job nor make up numbers. No testimonials or badges.
 
-Depois de editar: `npm run validar && npm test && npm run build && npm run check`.
+After editing: `npm run validate && npm test && npm run build && npm run check`.

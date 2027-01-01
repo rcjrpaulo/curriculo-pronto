@@ -1,101 +1,111 @@
 # AGENTS.md: Currículo Pronto
 
-Guia para agentes de código e para quem vai mexer no projeto. `CLAUDE.md` é um link para este arquivo.
+Guide for coding agents and for anyone who is going to change the project. `CLAUDE.md` is a link to this file.
 
-## Contexto do projeto
+## Project context
 
-Gerador de currículo gratuito que roda todo no navegador, com páginas de apoio por profissão. Site estático em JavaScript
-puro: um script em Node lê `conteudo/`, valida e escreve o HTML em `dist/`, que o GitHub Pages publica. Não há servidor,
-banco nem cadastro.
+Free résumé builder that runs entirely in the browser, with supporting pages per occupation. Static site in plain
+JavaScript: a Node script reads `content/`, validates it and writes the HTML to `dist/`, which GitHub Pages publishes.
+There is no server, database or sign-up.
 
-O currículo de quem usa existe só no `localStorage` daquele aparelho. Não há cópia: um erro ao ler ou gravar apaga o
-trabalho da pessoa.
+A person's résumé exists only in the `localStorage` of that device. There is no copy: a mistake when reading or writing
+erases the person's work.
 
-## Onde está cada coisa
+## Language
 
-| Arquivo | Quando ler |
+Code, comments, file names, docs and commits are in **English**. Everything the site's visitor reads is in **Brazilian
+Portuguese**: page text, labels, `aria-label`, messages, titles, downloaded files and their names. So are the public URLs
+(`/curriculo-de-vendedor/`, `#perguntas-frequentes`, `?exemplo=`, `?modelo=`), and therefore the content file names and
+the template ids (`classico`, `primeiro-emprego`…) that become part of them.
+
+## Where things are
+
+| File | When to read it |
 | --- | --- |
-| `docs/agents/architecture.md` | antes de criar arquivo, mover código ou mudar quem importa quem |
-| `docs/agents/testing.md` | antes de escrever ou rodar testes |
-| `docs/agents/content.md` | antes de mexer em profissões, guias, situações ou modelos |
-| `NOTAS.md` | decisões, fontes legais e pendências |
-| `README.md` | configuração, publicação e formato completo do conteúdo |
-| `docs/agents/skills/*.md` | guias de planejar, implementar, testar, revisar e simplificar (`/plan`, `/implement`, `/test`, `/review`, `/simplify`) |
+| `docs/agents/architecture.md` | before creating a file, moving code or changing who imports whom |
+| `docs/agents/testing.md` | before writing or running tests |
+| `docs/agents/content.md` | before touching occupations, guides, situations or templates |
+| `NOTES.md` | decisions, legal sources and open points |
+| `README.md` | configuration, publishing and the complete content format |
+| `docs/agents/skills/*.md` | guides to plan, implement, test, review and simplify (`/plan`, `/implement`, `/test`, `/review`, `/simplify`) |
 
-## Restrições absolutas
+## Absolute restrictions
 
-1. **Não mude as chaves `curriculo-pronto:` nem o formato do que é gravado** (`curriculos:v1`, `profissao`, `carta:v1`,
-   `mensagem:v1`, `consentimento`). O formato está em `normalizarEstado` e `normalizarCurriculo`. O `.json` exportado segue o mesmo.
-2. **Todo dado de fora é validado antes de usar** (`localStorage`, arquivo importado, URL) e todo texto passa por `esc()`
-   antes de virar HTML.
-3. **"Apagar" só remove chaves do site.** Nunca `localStorage.clear()`: a origem é dividida com outros sites da conta.
-4. **PDF e Word não mudam por acidente.** Texto na ordem de leitura, sem `position`, `transform` ou texto em imagem.
-5. **Nada de script, estilo ou evento embutido no HTML.** A CSP bloqueia e o `npm run check` reprova.
-6. **Nenhuma requisição a terceiros sem consentimento.** Script do Google só é carregado em `src/js/privacidade.js`.
-7. **Nenhuma dependência em `dependencies`.** Há teste.
-8. **Pessoas e empresas dos exemplos são fictícias e marcadas como tal.** E-mail só `@exemplo.com`.
-9. **URLs publicadas não mudam** (`/curriculo-de-<slug>/`, `/guias/<slug>/`): estão no Google e no sitemap.
-10. **Nada de segredo, e-mail pessoal ou caminho da sua máquina** em arquivo versionado.
+1. **Do not change the `curriculo-pronto:` keys nor the format of what is stored** (`resumes:v2`, `occupation`,
+   `letter:v2`, `message:v2`, `consent`). The format is in `normalizeState` and `normalizeResume`. The exported `.json`
+   follows the same one. The first version used keys and fields in Portuguese: **never remove `src/js/legacy-data.js`**,
+   which converts that data and those files, nor the fixture that tests it.
+2. **All outside data is validated before use** (`localStorage`, imported file, URL) and all text goes through `esc()`
+   before becoming HTML.
+3. **"Delete" only removes the site's own keys.** Never `localStorage.clear()`: the origin is shared with other sites of
+   the account.
+4. **PDF and Word do not change by accident.** Text in reading order, without `position`, `transform` or text in images.
+5. **No script, style or event embedded in the HTML.** The CSP blocks it and `npm run check` rejects it.
+6. **No third-party request without consent.** Google scripts are only loaded in `src/js/privacy.js`.
+7. **Nothing in `dependencies`.** There is a test for it.
+8. **People and companies in the examples are fictional and marked as such.** E-mail only `@exemplo.com`.
+9. **Published URLs do not change** (`/curriculo-de-<slug>/`, `/guias/<slug>/`): they are on Google and in the sitemap.
+10. **No secrets, personal e-mail or path from your machine** in a versioned file.
 
 ## Stack
 
-Node 22 (`.nvmrc`), módulos ES nativos no Node e no navegador, sem empacotador. Testes com `node:test`, `jsdom` e `c8`;
-ponta a ponta com `puppeteer-core` no Chrome instalado. ESLint, Prettier, Husky e lint-staged.
+Node 22 (`.nvmrc`), native ES modules in Node and in the browser, without a bundler. Tests with `node:test`, `jsdom` and
+`c8`; end to end with `puppeteer-core` on the installed Chrome. ESLint, Prettier, Husky and lint-staged.
 
-## Estrutura de pastas
-
-```
-conteudo/              profissões, áreas, situações, guias, textos das páginas e dos modelos
-src/js/                código do navegador (uma pasta só, sem subpastas: ver architecture.md)
-src/css/               site, editor, ferramentas e currículo (tela e impressão)
-src/estatico/          ícones e imagem de compartilhamento
-scripts/build.mjs      gera dist/; os outros scripts são os comandos do package.json
-scripts/lib/           leitura do conteúdo, validação, moldura, Markdown, segurança
-scripts/lib/paginas/   um arquivo por família de páginas
-testes/                node --test; _tela.mjs é o navegador de mentira
-```
-
-## Comandos
+## Folder structure
 
 ```
-npm ci --ignore-scripts   # instala; depois "npm run prepare" liga os hooks
-npm run lint              # ESLint (lint:fix corrige)
-npm run format:check      # Prettier (format corrige)
-npm run validar           # conteúdo
-npm test                  # testes
-npm run coverage          # testes com mínimo de 99% em linhas, funções e ramos
-npm run build             # gera dist/
-npm run check             # links, SEO básico e segurança do que foi gerado
-npm run e2e               # navegador de verdade; precisa do build e da porta 8103 livre
+content/               occupations, areas, situations, guides, page texts and template texts
+src/js/                browser code (a single folder, without subfolders: see architecture.md)
+src/css/               site, editor, tools and résumé (screen and print)
+src/static/            icons and sharing image
+scripts/build.mjs      generates dist/; the other scripts are the package.json commands
+scripts/lib/           content reading, validation, page frame, Markdown, security
+scripts/lib/pages/     one file per family of pages
+tests/                 node --test; _screen.mjs is the make-believe browser
 ```
 
-## Lint, formatação e hooks
+## Commands
 
-- Limites: 400 linhas por arquivo, 80 por função, complexidade 15. Testes e e2e ficam fora do limite de tamanho.
-- `eslint-disable` só na linha e com o motivo depois de `--`.
-- `src/js/` só aceita sintaxe até ES2021: o arquivo chega ao celular como foi escrito. `inicio.js`, `site.js` e
-  `privacidade.js` são scripts clássicos em ES5, porque rodam em todas as páginas.
-- O Prettier não toca em `conteudo/`, `docs/`, `src/estatico/`, Markdown nem HTML.
-- `commit-msg` exige Conventional Commits; `pre-commit` passa ESLint e Prettier no que mudou; `pre-push` roda lint e cobertura.
+```
+npm ci --ignore-scripts   # installs; afterwards "npm run prepare" turns the hooks on
+npm run lint              # ESLint (lint:fix corrects)
+npm run format:check      # Prettier (format corrects)
+npm run validate          # content
+npm test                  # tests
+npm run coverage          # tests with a minimum of 99% of lines, functions and branches
+npm run build             # generates dist/
+npm run check             # links, basic SEO and security of what was generated
+npm run e2e               # real browser; needs the build and port 8103 free
+```
 
-## Git e publicação
+## Lint, formatting and hooks
 
-- Push na `main` publica o site (`.github/workflows/deploy.yml`). Trabalhe em branch; `ci.yml` confere o pull request.
-- Mensagens em português: `fix(editor): mantém o foco ao mover uma experiência`.
-- `dist/`, `coverage/` e `capturas/` nunca são versionados.
-- A formatação automática fica em commit próprio, listado em `.git-blame-ignore-revs`.
+- Limits: 400 lines per file, 80 per function, complexity 15. Tests and e2e are exempt from the size limit.
+- `eslint-disable` only on the line and with the reason after `--`.
+- `src/js/` only accepts syntax up to ES2021: the file reaches the phone the way it was written. `head.js`, `site.js` and
+  `privacy.js` are classic ES5 scripts, because they run on every page.
+- Prettier does not touch `content/`, `docs/`, `src/static/`, Markdown or HTML.
+- `commit-msg` requires Conventional Commits; `pre-commit` runs ESLint and Prettier on what changed; `pre-push` runs lint and coverage.
 
-## Segurança
+## Git and publishing
 
-- Toda página leva CSP com `default-src 'self'`. Domínio do Google só entra quando o serviço está ligado (`diretivasCsp`).
-- `emailContato` vazio impede ligar anúncios ou estatísticas: a política de privacidade precisa de um canal.
-- A Política de Privacidade é montada pela configuração. Mudou o que o site guarda ou envia: mude o texto junto.
-- Actions são oficiais e fixadas pelo SHA; cada job declara só a permissão que usa.
+- A push to `main` publishes the site (`.github/workflows/deploy.yml`). Work on a branch; `ci.yml` checks the pull request.
+- Messages in English: `fix(editor): keep the focus when moving an experience`.
+- `dist/`, `coverage/` and `screenshots/` (at the root) are never versioned.
+- Automatic formatting goes in its own commit, listed in `.git-blame-ignore-revs`.
+
+## Security
+
+- Every page carries a CSP with `default-src 'self'`. A Google domain only goes in when the service is on (`cspDirectives`).
+- An empty `contactEmail` prevents turning on ads or analytics: the privacy policy needs a channel.
+- The Privacy Policy is assembled from the configuration. If what the site stores or sends changes, change the text with it.
+- Actions are official and pinned by SHA; each job declares only the permission it uses.
 
 ## Definition of Done
 
-- [ ] `lint`, `format:check`, `validar`, `coverage`, `build` e `check` passam
-- [ ] Mudou tela, CSS ou código do navegador: `npm run e2e` passa e a página foi aberta
-- [ ] Mudou `scripts/lib/`: o `dist/` de antes e o de depois foram comparados, e cada diferença tem explicação
-- [ ] Comportamento novo tem teste que falha sem ele
-- [ ] `README.md` e `docs/agents/` acompanham a mudança
+- [ ] `lint`, `format:check`, `validate`, `coverage`, `build` and `check` pass
+- [ ] Changed a screen, CSS or browser code: `npm run e2e` passes and the page was opened
+- [ ] Changed `scripts/lib/`: the `dist/` before and after were compared, and every difference has an explanation
+- [ ] New behavior has a test that fails without it
+- [ ] `README.md` and `docs/agents/` follow the change

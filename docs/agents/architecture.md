@@ -1,77 +1,88 @@
-# Arquitetura
+# Architecture
 
-Quatro partes, com um sentido só de dependência:
+Four parts, with dependencies in a single direction:
 
 ```
-conteudo/  ->  scripts/lib (validar, montar)  ->  scripts/build.mjs  ->  dist/
-                                                                          |
-src/js (navegador)  <-  roda sobre o HTML gerado e lê os exemplos em JSON <+
+content/  ->  scripts/lib (validate, assemble)  ->  scripts/build.mjs  ->  dist/
+                                                                             |
+src/js (browser)  <-  runs on the generated HTML and reads the JSON examples <+
 ```
 
-O validador do conteúdo usa os mesmos `modelo.js` e `verificador.js` do navegador: um exemplo que o editor criticaria não
-passa no build. As páginas também importam dali o que mostram: `render.js` (exemplos prontos), `modelo.js` (lista de modelos)
-e `carta.js` (situações). O sentido é um só: `scripts/` importa de `src/js/`, nunca o contrário.
+The content validator uses the same `model.js` and `checker.js` as the browser: an example that the editor would criticize
+does not pass the build. The pages also import from there what they show: `render.js` (ready-made examples), `model.js` (list
+of templates) and `letter.js` (situations). The direction is a single one: `scripts/` imports from `src/js/`, never the
+other way around.
 
-## Geração (`scripts/`)
+## Generation (`scripts/`)
 
-| Arquivo | Papel |
+| File | Role |
 | --- | --- |
-| `build.mjs` | ordem das etapas e gravação dos arquivos; nenhuma regra de conteúdo |
-| `lib/conteudo.mjs` | leitura de `conteudo/` |
-| `lib/validacao*.mjs`, `lib/regras.mjs` | profissão, exemplo e artigo; `regras.mjs` tem as checagens básicas |
-| `lib/config.mjs`, `lib/seguranca.mjs` | formato do `site.config.json`; CSP, `_headers`, `security.txt` |
-| `lib/layout.mjs` | página inteira; `criarSite` junta a configuração com as peças abaixo |
-| `lib/moldura.mjs`, `lib/blocos.mjs`, `lib/dados-estruturados.mjs` | cabeçalho e rodapé; perguntas, fontes e monetização; JSON-LD |
-| `lib/modulos.mjs` | quais módulos de `src/js/` cada página pré-carrega |
-| `lib/paginas.mjs`, `lib/paginas/*.mjs` | reúne as famílias; uma família por arquivo |
+| `build.mjs` | order of the steps and writing of the files; no content rule |
+| `lib/content.mjs` | reading of `content/` |
+| `lib/validation*.mjs`, `lib/rules.mjs` | occupation, example and article; `rules.mjs` has the basic checks |
+| `lib/config.mjs`, `lib/security.mjs` | format of `site.config.json`; CSP, `_headers`, `security.txt` |
+| `lib/layout.mjs` | the whole page; `createSite` joins the configuration with the pieces below |
+| `lib/frame.mjs`, `lib/blocks.mjs`, `lib/structured-data.mjs` | header and footer; questions, sources and monetization; JSON-LD |
+| `lib/modules.mjs` | which `src/js/` modules each page preloads |
+| `lib/pages.mjs`, `lib/pages/*.mjs` | gathers the families; one family per file |
 
-Página é função que devolve `{ caminho, html, ... }`; quem escreve em disco é só o build. Por isso os testes montam as
-páginas em memória. Página nova: função na família certa e uma linha em `montarPaginas` (`build.mjs`). O build recusa dois
-endereços iguais, e o `check` recusa título ou descrição repetidos.
+A page is a function that returns `{ path, html, ... }`; only the build writes to disk. That is why the tests assemble the
+pages in memory. New page: a function in the right family and a line in `buildPages` (`build.mjs`). The build refuses two
+equal addresses, and `check` refuses a repeated title or description.
 
-## Navegador (`src/js/`)
+## Browser (`src/js/`)
 
-| Módulo | Papel |
+| Module | Role |
 | --- | --- |
-| `modelo.js` | formato do currículo, modelos, cores e normalização. Não importa ninguém |
-| `armazenamento.js` | documentos guardados, exportar e importar |
-| `render.js`, `render-partes.js` | currículo em HTML, para a prévia, o PDF e as páginas de exemplo |
-| `docx.js`, `docx-moldes.js`, `zip.js` | arquivo do Word, carregado só quando a pessoa baixa |
-| `verificador.js` e `verificador-*.js` | avisos sobre o texto, uma regra por função |
-| `carta.js`, `ferramentas.js` | textos de carta e mensagem; tela das duas páginas |
-| `site.js`, `privacidade.js` | scripts clássicos de todas as páginas: menu e copiar; consentimento e apagar dados |
-| `inicio.js` | script clássico que só entra com anúncios ligados: reserva o espaço deles |
+| `model.js` | résumé format, templates, colors and normalization. Imports nobody |
+| `storage.js` | stored documents, export and import |
+| `legacy-data.js` | converts data and files from the first version, which had keys and fields in Portuguese |
+| `render.js`, `render-parts.js` | résumé in HTML, for the preview, the PDF and the example pages |
+| `docx.js`, `docx-templates.js`, `zip.js` | Word file, loaded only when the person downloads it |
+| `checker.js` and `checker-*.js` | notices about the text, one rule per function |
+| `letter.js`, `tools.js` | letter and message texts; screen of the two pages |
+| `site.js`, `privacy.js` | classic scripts of every page: menu and copy; consent and deleting data |
+| `head.js` | classic script that only goes in with ads on: reserves their space |
 
-O editor é um conjunto de arquivos em torno de uma sessão, o objeto `ed` criado por `criarEditor()`:
+The editor is a set of files around one session, the `ed` object created by `createEditor()`:
 
-| Arquivo | Papel |
+| File | Role |
 | --- | --- |
-| `editor.js` | abre a sessão e liga as partes |
-| `editor-nucleo.js` | sessão, salvar, avisos e confirmação |
-| `editor-campos.js`, `editor-html.js`, `editor-formulario.js` | definição dos campos; HTML do formulário; leitura e edição |
-| `editor-previa.js`, `editor-aparencia.js` | folha, escala e avisos; modelo, cor e foto |
-| `editor-documentos.js`, `editor-exemplos.js`, `editor-baixar.js` | vários currículos e importação; exemplos por profissão; PDF, Word e arquivo |
-| `editor-tela.js` | redesenha tudo ao trocar de documento |
-| `editor-acoes.js` | tabela `data-acao` do HTML -> função |
+| `editor.js` | opens the session and connects the parts |
+| `editor-core.js` | session, saving, notices and confirmation |
+| `editor-fields.js`, `editor-html.js`, `editor-form.js` | field definitions; form HTML; reading and editing |
+| `editor-preview.js`, `editor-appearance.js` | sheet, scale and notices; template, color and photo |
+| `editor-documents.js`, `editor-examples.js`, `editor-download.js` | several résumés and import; examples per occupation; PDF, Word and file |
+| `editor-screen.js` | redraws everything when the document changes |
+| `editor-actions.js` | table from the HTML `data-action` to a function |
 
-Sentido das importações: `editor-acoes` -> partes -> `editor-tela` -> `editor-formulario`/`editor-aparencia` ->
-`editor-previa` -> `editor-nucleo`. Botão novo: `data-acao="nome"` no HTML e uma linha na tabela, sem `addEventListener`.
-Regra que não precisa de tela vai para `modelo.js`, `verificador-*.js` ou `carta.js`, com teste direto no Node.
+Direction of the imports: `editor-actions` -> parts -> `editor-screen` -> `editor-form`/`editor-appearance` ->
+`editor-preview` -> `editor-core`. New button: `data-action="name"` in the HTML and a line in the table, without
+`addEventListener`. A rule that does not need a screen goes in `model.js`, `checker-*.js` or `letter.js`, with a direct test in
+Node.
 
-## Cuidados do build
+## Data from the first version
 
-- O build acrescenta `?v=<versão>` aos imports com uma expressão regular que só aceita `from './nome.js'`. **Não use
-  subpasta em `src/js/` nem `import './x.js'` sem `from`** sem mudar `escreverRecursos` em `build.mjs`. O `import()` do
-  Word monta o próprio endereço com `ed.versao`; se um dos dois ficar sem versão, o navegador carrega o módulo duas vezes.
-- A versão é o hash dos arquivos-fonte. Ao comparar dois `dist/`, troque a versão por um valor fixo antes.
-- Sem empacotador, cada `import` é uma requisição, e o navegador só descobre a próxima ao ler a anterior. A página declara
-  todos com `modulepreload`. Mesmo assim, prefira poucos módulos com papel claro a muitos arquivos pequenos.
+Until the code became English, keys and fields in the browser were in Portuguese (`curriculos:v1`, `pessoal.nome`…).
+`storage.js`, `tools.js` and `editor-core.js` read them through `legacy-data.js`; `privacy.js` and `head.js`, which cannot
+import modules, handle the old consent by themselves. The old key is only removed after the new one was written. If there is no
+space for both copies (photos), the old key itself receives the new format until there is.
 
-## Referências
+## Build precautions
 
-- [Node.js: test runner](https://nodejs.org/docs/latest-v22.x/api/test.html): um processo por arquivo, padrão entre aspas
-- [c8](https://github.com/bcoe/c8): `all` conta também arquivo que nenhum teste carregou
-- [ESLint: arquivos de configuração](https://eslint.org/docs/latest/use/configure/configuration-files): `defineConfig` e `globalIgnores`
-- [GitHub Actions: uso seguro](https://docs.github.com/en/actions/reference/security/secure-use): SHA completo e permissão mínima
-- [web.dev: CSP estrita](https://web.dev/articles/strict-csp) e [módulos e pré-carregamento](https://web.dev/articles/modulepreload)
-- [web.dev: melhorias de Core Web Vitals](https://web.dev/articles/top-cwv) e [foco e acessibilidade](https://web.dev/learn/accessibility/focus)
+- The build adds `?v=<version>` to the imports with a regular expression that only accepts `from './name.js'`. **Do not use a
+  subfolder in `src/js/` nor `import './x.js'` without `from`** without changing `writeAssets` in `build.mjs`. The Word
+  `import()` builds its own address with `ed.version`; if one of the two is left without a version, the browser loads the
+  module twice.
+- The version is the hash of the source files. When comparing two `dist/` folders, replace the version with a fixed value first.
+- Without a bundler, each `import` is a request, and the browser only discovers the next one when it reads the previous one. The
+  page declares all of them with `modulepreload`. Even so, prefer few modules with a clear role to many small files.
+
+## References
+
+- [Node.js: test runner](https://nodejs.org/docs/latest-v22.x/api/test.html): one process per file, pattern in quotes
+- [c8](https://github.com/bcoe/c8): `all` also counts a file that no test loaded
+- [ESLint: configuration files](https://eslint.org/docs/latest/use/configure/configuration-files): `defineConfig` and `globalIgnores`
+- [GitHub Actions: secure use](https://docs.github.com/en/actions/reference/security/secure-use): full SHA and minimum permission
+- [web.dev: strict CSP](https://web.dev/articles/strict-csp) and [modules and preloading](https://web.dev/articles/modulepreload)
+- [web.dev: Core Web Vitals improvements](https://web.dev/articles/top-cwv) and [focus and accessibility](https://web.dev/learn/accessibility/focus)
