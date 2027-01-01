@@ -1,6 +1,6 @@
 # Content
 
-The format of each file is in `README.md`, section "Content: how to extend it". Here is what usually goes wrong. Keys are in
+The format of each file is in `README.md`, section "Conteúdo: como ampliar". Here is what usually goes wrong. Keys are in
 English; the text is in Portuguese, because that is what the visitor reads.
 
 - **Occupation** (`content/occupations/<slug>.json`): copy a similar one. All the fields of the example résumé are present,

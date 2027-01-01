@@ -13,10 +13,11 @@ erases the person's work.
 
 ## Language
 
-Code, comments, file names, docs and commits are in **English**. Everything the site's visitor reads is in **Brazilian
-Portuguese**: page text, labels, `aria-label`, messages, titles, downloaded files and their names. So are the public URLs
-(`/curriculo-de-vendedor/`, `#perguntas-frequentes`, `?exemplo=`, `?modelo=`), and therefore the content file names and
-the template ids (`classico`, `primeiro-emprego`…) that become part of them.
+Code, comments, file names, docs and commits are in **English**, except `README.md`, which stays in Portuguese.
+Everything the site's visitor reads is in **Brazilian Portuguese**: page text, labels, `aria-label`, messages, titles,
+downloaded files and their names. So are the public URLs (`/curriculo-de-vendedor/`, `#perguntas-frequentes`,
+`?exemplo=`, `?modelo=`), and therefore the content file names and the template ids (`classico`, `primeiro-emprego`…)
+that become part of them.
 
 ## Where things are
 
@@ -26,7 +27,7 @@ the template ids (`classico`, `primeiro-emprego`…) that become part of them.
 | `docs/agents/testing.md` | before writing or running tests |
 | `docs/agents/content.md` | before touching occupations, guides, situations or templates |
 | `NOTES.md` | decisions, legal sources and open points |
-| `README.md` | configuration, publishing and the complete content format |
+| `README.md` (in Portuguese) | configuration, publishing and the complete content format |
 | `docs/agents/skills/*.md` | guides to plan, implement, test, review and simplify (`/plan`, `/implement`, `/test`, `/review`, `/simplify`) |
 
 ## Absolute restrictions
