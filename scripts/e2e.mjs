@@ -573,7 +573,7 @@ try {
     const keys = await page.evaluate(() => Object.keys(window.localStorage).sort().join());
     ok(
       keys ===
-        'curriculo-pronto:letter:v2,curriculo-pronto:message:v2,curriculo-pronto:profissao,curriculo-pronto:resumes:v2',
+        'curriculo-pronto:letter:v2,curriculo-pronto:message:v2,curriculo-pronto:occupation,curriculo-pronto:resumes:v2',
       `keys after the migration: ${keys}`
     );
     const before = await saved(page);
